@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Findlay Township PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Findlay Township PA',
   description: 'Professional plumbing services in Findlay Township, PA. Emergency plumber serving this rural community near Pittsburgh International Airport with fast, reliable service.',
   keywords: 'plumber Findlay Township PA, Findlay Township plumbing services, emergency plumber Findlay Township, water heater repair Findlay Township, drain cleaning Findlay Township',
   alternates: {

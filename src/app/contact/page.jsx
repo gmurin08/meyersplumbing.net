@@ -7,11 +7,11 @@ import data from 'globals.json'
 
 export const metadata = {
   title: 'Contact Us - Pittsburgh & Oakdale PA | 24/7 Response',
-  description: '24/7 emergency plumbing services in Pittsburgh PA. Fast response for burst pipes, sewer backups, gas leaks & plumbing disasters. Licensed emergency plumbers serving Oakdale, Moon Township, Robinson Township.',
+  description: 'Contact M. Meyers Plumbing in Oakdale, PA. Call 24/7 for emergencies or send a message to schedule plumbing service anywhere in the Pittsburgh area.',
   keywords: 'emergency plumber Pittsburgh, 24/7 plumbing service PA, burst pipe repair, sewer backup Oakdale, gas leak emergency Moon Township',
   openGraph: {
-    title: 'Emergency Plumbing Services - Pittsburgh 24/7 Plumber',
-    description: '24/7 emergency plumbing services in Pittsburgh PA. Fast response for plumbing disasters and emergencies.',
+    title: 'Contact M. Meyers Plumbing - Pittsburgh & Oakdale PA',
+    description: 'Call 24/7 for emergencies or send a message to schedule plumbing service in the Pittsburgh area.',
     url: 'https://meyersplumbing.net/contact',
   },
   alternates: {

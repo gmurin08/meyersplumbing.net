@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Bethel Park PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Bethel Park PA',
   description: 'Professional plumbing services in Bethel Park, PA. Emergency plumber serving Bethel Park residential homes and businesses in the South Hills with fast, reliable service.',
   keywords: 'plumber Bethel Park PA, Bethel Park plumbing services, emergency plumber Bethel Park, water heater repair Bethel Park, drain cleaning Bethel Park',
   alternates: {

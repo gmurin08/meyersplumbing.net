@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Coraopolis PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Coraopolis PA',
   description: 'Professional plumbing services in Coraopolis, PA. Emergency plumber serving Coraopolis residential and commercial properties near Pittsburgh International Airport with fast, reliable service.',
   keywords: 'plumber Coraopolis PA, Coraopolis plumbing services, emergency plumber Coraopolis, water heater repair Coraopolis, drain cleaning Coraopolis',
   alternates: {

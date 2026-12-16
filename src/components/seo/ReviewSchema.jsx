@@ -14,7 +14,7 @@ export default function ReviewSchema({ aggregate, reviews = [] }) {
     "@type": "LocalBusiness",
     "name": globals.business_name,
     "image": "https://meyersplumbing.net/logo/logo.webp",
-    "telephone": `+1-${globals.business_phone}`,
+    "telephone": `+${globals.business_phone}`,
     "url": "https://meyersplumbing.net",
     "address": {
       "@type": "PostalAddress",

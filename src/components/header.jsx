@@ -168,7 +168,7 @@ export default function Header() {
           <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Main">
             <Link href="/" className={navLink}>Home</Link>
             <Dropdown label="About" href="/about" width="w-52" items={about} />
-            <Dropdown label="Services" width="w-[640px]" cols={3} items={services} />
+            <Dropdown label="Services" href="/services" width="w-[640px]" cols={3} items={services} />
             <Dropdown label="Service Areas" href="/service-areas" width="w-[420px]" cols={2} items={serviceAreas} />
             <Link href="/reviews" className={navLink}>Reviews</Link>
             <Link href="/contact" className={navLink}>Contact</Link>

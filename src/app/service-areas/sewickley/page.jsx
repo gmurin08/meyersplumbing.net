@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Sewickley PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Sewickley PA',
   description: 'Professional plumbing services in Sewickley, PA. Emergency plumber serving historic Sewickley homes and businesses along the Ohio River.',
   keywords: 'plumber Sewickley PA, Sewickley plumbing services, emergency plumber Sewickley, water heater repair Sewickley, drain cleaning Sewickley',
   alternates: {

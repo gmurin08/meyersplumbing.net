@@ -10,7 +10,7 @@ export default function ServiceSchema({ serviceName, serviceDescription, service
     "provider": {
       "@type": "LocalBusiness",
       "name": globals.business_name,
-      "telephone": `+1-${globals.business_phone}`,
+      "telephone": `+${globals.business_phone}`,
       "url": "https://meyersplumbing.net",
       "address": {
         "@type": "PostalAddress",

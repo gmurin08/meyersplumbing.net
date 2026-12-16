@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Dormont PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Dormont PA',
   description: 'Professional plumbing services in Dormont, PA. Emergency plumber serving Dormont\'s historic homes and businesses with fast, reliable service for aging plumbing systems.',
   keywords: 'plumber Dormont PA, Dormont plumbing services, emergency plumber Dormont, water heater repair Dormont, drain cleaning Dormont, old home plumbing Dormont',
   alternates: {

@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Canonsburg PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Canonsburg PA',
   description: 'Professional plumbing services in Canonsburg, PA. Emergency plumber serving Canonsburg borough, North Strabane Township, and the Southpointe area with fast, reliable service.',
   keywords: 'plumber Canonsburg PA, Canonsburg plumbing services, emergency plumber Canonsburg, water heater repair Canonsburg, drain cleaning Canonsburg, Southpointe plumber',
   alternates: {

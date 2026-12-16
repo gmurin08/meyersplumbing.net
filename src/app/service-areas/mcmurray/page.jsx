@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in McMurray PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in McMurray PA',
   description: 'Professional plumbing services in McMurray, PA and Peters Township. Emergency plumber serving this upscale residential community with fast, reliable service.',
   keywords: 'plumber McMurray PA, McMurray plumbing services, emergency plumber McMurray, Peters Township plumber, water heater repair McMurray, drain cleaning McMurray',
   alternates: {

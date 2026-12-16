@@ -7,6 +7,10 @@ export const metadata = {
   description: 'Thank you for contacting M. Meyers Plumbing. We\'ll get back to you within 24 hours.',
   alternates: {
     canonical: '/thank-you'
+  },
+  robots: {
+    index: false,
+    follow: true,
   }
 };
 

@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Carnegie PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Carnegie PA',
   description: 'Professional plumbing services in Carnegie, PA. Emergency plumber serving Carnegie residential and commercial properties with fast, reliable service.',
   keywords: 'plumber Carnegie PA, Carnegie plumbing services, emergency plumber Carnegie, water heater repair Carnegie, drain cleaning Carnegie',
   alternates: {

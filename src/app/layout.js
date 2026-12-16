@@ -16,10 +16,10 @@ const montserrat = Montserrat({ subsets: ['latin'], weight: ['600', '700', '800'
 
 export const metadata = {
   title: {
-    default: 'M. Meyers Plumbing - 24/7 Emergency Plumbing Services',
+    default: '24/7 Emergency Plumber in Pittsburgh, PA | M. Meyers Plumbing',
     template: '%s | M. Meyers Plumbing'
   },
-  description: 'Professional plumbing services available 24/7. Licensed, insured plumber serving residential and commercial clients. Emergency repairs, water heaters, drain cleaning, and more.',
+  description: 'Licensed master plumber serving Pittsburgh, Oakdale and the surrounding suburbs. 24/7 emergency repairs, water heaters, drain cleaning, sewer and gas lines for homes and businesses.',
   keywords: 'plumber, plumbing, emergency plumbing, water heater, drain cleaning, residential plumbing, commercial plumbing, 24/7 plumber',
   authors: [{ name: 'M. Meyers Plumbing' }],
   creator: 'M. Meyers Plumbing',
@@ -34,8 +34,8 @@ export const metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'M. Meyers Plumbing - 24/7 Emergency Plumbing Services',
-    description: 'Professional plumbing services available 24/7. Licensed, insured plumber serving residential and commercial clients.',
+    title: '24/7 Emergency Plumber in Pittsburgh, PA | M. Meyers Plumbing',
+    description: 'Licensed master plumber serving Pittsburgh, Oakdale and the surrounding suburbs. 24/7 emergency service for homes and businesses.',
     url: 'https://meyersplumbing.net',
     siteName: 'M. Meyers Plumbing',
     images: [
@@ -51,8 +51,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'M. Meyers Plumbing - 24/7 Emergency Plumbing Services',
-    description: 'Professional plumbing services available 24/7. Licensed, insured plumber.',
+    title: '24/7 Emergency Plumber in Pittsburgh, PA | M. Meyers Plumbing',
+    description: 'Licensed master plumber serving Pittsburgh and the surrounding suburbs. 24/7 emergency service.',
     images: ['/og-image.jpg'],
   },
   robots: {

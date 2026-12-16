@@ -10,7 +10,7 @@ import PageHero from '@/components/sections/PageHero';
 export const metadata = {
   title: 'Customer Reviews',
   description:
-    'Read what customers across the greater Pittsburgh area say about Matt Meyers Plumbing. Rated 5 stars by 200+ homeowners and businesses for honest, quality plumbing work.',
+    'Read what customers across the greater Pittsburgh area say about Matt Meyers Plumbing. Rated 5 stars by 480+ homeowners and businesses for honest, quality plumbing work.',
   alternates: { canonical: '/reviews' },
 };
 

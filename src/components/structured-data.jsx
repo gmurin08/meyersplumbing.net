@@ -1,18 +1,20 @@
-'use client';
-
-import { useEffect } from 'react';
 import globals from '/globals.json';
 
-export default function StructuredData() {
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.innerHTML = JSON.stringify({
+/**
+ * Site-wide LocalBusiness (Plumber) structured data.
+ *
+ * Rendered on the server so it is in the initial HTML. It used to be injected
+ * from a useEffect, which meant crawlers only saw it if they executed the
+ * page's JavaScript.
+ */
+const schema = {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": "Plumber",
+      "@id": "https://meyersplumbing.net/#business",
       "name": globals.business_name,
-      "image": "https://meyersplumbing.net/logo/logo.webp",
-      "telephone": `+1-${globals.business_phone}`,
+      "image": "https://meyersplumbing.net/images/redesign/van-home.webp",
+      "logo": "https://meyersplumbing.net/logo/mmp-logo.png",
+      "telephone": `+${globals.business_phone}`,
       "address": {
         "@type": "PostalAddress",
         "streetAddress": globals.business_address,
@@ -157,17 +159,13 @@ export default function StructuredData() {
         "Backflow Testing",
         "Excavation Services"
       ]
-    });
-    document.head.appendChild(script);
-
-    return () => {
-      // Cleanup if component unmounts
-      const existingScript = document.querySelector('script[type="application/ld+json"]');
-      if (existingScript && existingScript.innerHTML.includes('M. Meyers Plumbing')) {
-        existingScript.remove();
-      }
     };
-  }, []);
 
-  return null;
+export default function StructuredData() {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
 }

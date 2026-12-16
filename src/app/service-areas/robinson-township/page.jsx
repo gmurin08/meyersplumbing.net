@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Robinson Township PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Robinson Township PA',
   description: 'Professional plumbing services in Robinson Township, PA. Emergency plumber serving Robinson Township residential and commercial properties.',
   keywords: 'plumber Robinson Township PA, Robinson Township plumbing services, emergency plumber Robinson Township, water heater repair Robinson Township, drain cleaning Robinson Township',
   alternates: {

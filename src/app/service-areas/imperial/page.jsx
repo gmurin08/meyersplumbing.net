@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Imperial PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Imperial PA',
   description: 'Professional plumbing services in Imperial, PA and North Fayette Township. Emergency plumber near Oakdale serving residential properties with fast, reliable service.',
   keywords: 'plumber Imperial PA, Imperial plumbing services, emergency plumber Imperial, North Fayette Township plumber, water heater repair Imperial, drain cleaning Imperial',
   alternates: {

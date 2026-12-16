@@ -5,7 +5,7 @@ import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
 export const metadata = {
-  title: 'Plumber in Bridgeville PA | Matt Meyers Plumbing Services',
+  title: 'Plumber in Bridgeville PA',
   description: 'Professional plumbing services in Bridgeville, PA. Emergency plumber serving Bridgeville and the Chartiers Valley with fast, reliable residential and commercial service.',
   keywords: 'plumber Bridgeville PA, Bridgeville plumbing services, emergency plumber Bridgeville, water heater repair Bridgeville, drain cleaning Bridgeville',
   alternates: {
