@@ -10,7 +10,7 @@ export const metadata = {
   description: 'Contact M. Meyers Plumbing in Oakdale, PA. Call 24/7 for emergencies or send a message to schedule plumbing service anywhere in the Pittsburgh area.',
   keywords: 'emergency plumber Pittsburgh, 24/7 plumbing service PA, burst pipe repair, sewer backup Oakdale, gas leak emergency Moon Township',
   openGraph: {
-    title: 'Contact M. Meyers Plumbing - Pittsburgh & Oakdale PA',
+    title: 'Contact Matt Meyers Plumbing - Pittsburgh & Oakdale PA',
     description: 'Call 24/7 for emergencies or send a message to schedule plumbing service in the Pittsburgh area.',
     url: 'https://meyersplumbing.net/contact',
   },

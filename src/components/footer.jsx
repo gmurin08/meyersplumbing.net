@@ -98,7 +98,9 @@ export default function Footer() {
             </p>
             <div className="mt-6 flex gap-3">
               <a
-                href="#"
+                href={globals.facebook_url}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Visit us on Facebook"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-gray-300 ring-1 ring-white/10 transition-colors hover:bg-brand hover:text-white"
               >
@@ -154,7 +156,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-gray-400 md:flex-row">
           <p className="text-center md:text-left">
-            © {new Date().getFullYear()} M. Meyers Plumbing. All rights reserved. | Licensed &amp; Insured | License #PA202254
+            © {new Date().getFullYear()} Matt Meyers Plumbing. All rights reserved. | Licensed &amp; Insured | License #PA202254
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>

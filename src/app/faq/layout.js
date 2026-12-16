@@ -3,7 +3,7 @@ export const metadata = {
   description: 'Get answers to common plumbing questions. Learn about our services, pricing, emergency response times, and more. M. Meyers Plumbing serves Pittsburgh, Oakdale & surrounding areas.',
   keywords: 'plumbing FAQ, plumber questions Pittsburgh, emergency plumbing cost, drain cleaning questions, water heater FAQ, Pittsburgh plumber',
   openGraph: {
-    title: 'Plumbing FAQ - M. Meyers Plumbing Pittsburgh',
+    title: 'Plumbing FAQ - Matt Meyers Plumbing Pittsburgh',
     description: 'Answers to common plumbing questions about services, pricing, scheduling, and emergency repairs in the Pittsburgh area.',
     url: 'https://meyersplumbing.net/faq',
   },

@@ -1,6 +1,7 @@
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { Phone, Clock, MapPin, Wrench, Home, Building2 } from 'lucide-react';
 import PageHero from '@/components/sections/PageHero';
+import LocalAreaContent from '@/components/sections/LocalAreaContent';
 import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
@@ -151,6 +152,9 @@ export default function UpperStClairServicePage() {
           </div>
         </div>
       </section>
+
+      {/* Local content (src/data/service-area-content.js) */}
+      <LocalAreaContent slug="upper-st-clair" />
 
       {/* Common Upper St. Clair Plumbing Issues */}
       <section className="py-16 bg-white">

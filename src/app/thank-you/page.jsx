@@ -3,7 +3,7 @@ import Link from 'next/link';
 import data from 'globals.json';
 
 export const metadata = {
-  title: 'Thank You - M. Meyers Plumbing',
+  title: 'Thank You',
   description: 'Thank you for contacting M. Meyers Plumbing. We\'ll get back to you within 24 hours.',
   alternates: {
     canonical: '/thank-you'

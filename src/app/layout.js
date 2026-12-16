@@ -16,14 +16,14 @@ const montserrat = Montserrat({ subsets: ['latin'], weight: ['600', '700', '800'
 
 export const metadata = {
   title: {
-    default: '24/7 Emergency Plumber in Pittsburgh, PA | M. Meyers Plumbing',
-    template: '%s | M. Meyers Plumbing'
+    default: '24/7 Emergency Plumber in Pittsburgh, PA | Matt Meyers Plumbing',
+    template: '%s | Matt Meyers Plumbing'
   },
   description: 'Licensed master plumber serving Pittsburgh, Oakdale and the surrounding suburbs. 24/7 emergency repairs, water heaters, drain cleaning, sewer and gas lines for homes and businesses.',
   keywords: 'plumber, plumbing, emergency plumbing, water heater, drain cleaning, residential plumbing, commercial plumbing, 24/7 plumber',
-  authors: [{ name: 'M. Meyers Plumbing' }],
-  creator: 'M. Meyers Plumbing',
-  publisher: 'M. Meyers Plumbing',
+  authors: [{ name: 'Matt Meyers Plumbing' }],
+  creator: 'Matt Meyers Plumbing',
+  publisher: 'Matt Meyers Plumbing',
   formatDetection: {
     email: false,
     address: false,
@@ -34,10 +34,10 @@ export const metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: '24/7 Emergency Plumber in Pittsburgh, PA | M. Meyers Plumbing',
+    title: '24/7 Emergency Plumber in Pittsburgh, PA | Matt Meyers Plumbing',
     description: 'Licensed master plumber serving Pittsburgh, Oakdale and the surrounding suburbs. 24/7 emergency service for homes and businesses.',
     url: 'https://meyersplumbing.net',
-    siteName: 'M. Meyers Plumbing',
+    siteName: 'Matt Meyers Plumbing',
     images: [
       {
         url: '/og-image.jpg', // You'll need to add this image
@@ -51,7 +51,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '24/7 Emergency Plumber in Pittsburgh, PA | M. Meyers Plumbing',
+    title: '24/7 Emergency Plumber in Pittsburgh, PA | Matt Meyers Plumbing',
     description: 'Licensed master plumber serving Pittsburgh and the surrounding suburbs. 24/7 emergency service.',
     images: ['/og-image.jpg'],
   },

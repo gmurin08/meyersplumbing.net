@@ -1,6 +1,7 @@
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { MapPin, Phone, Clock, CheckCircle } from 'lucide-react';
 import PageHero from '@/components/sections/PageHero';
+import LocalAreaContent from '@/components/sections/LocalAreaContent';
 import Link from 'next/link';
 import globals from '/globals.json';
 
@@ -139,6 +140,9 @@ export default function OakdalePage() {
           </div>
         </div>
       </section>
+
+      {/* Local content (src/data/service-area-content.js) */}
+      <LocalAreaContent slug="oakdale" />
 
       {/* Emergency CTA */}
       <section className="relative overflow-hidden py-16 md:py-20 bg-navy text-white">

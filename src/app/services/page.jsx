@@ -12,7 +12,7 @@ export const metadata = {
     canonical: '/services',
   },
   openGraph: {
-    title: 'Plumbing Services in Pittsburgh, PA | M. Meyers Plumbing',
+    title: 'Plumbing Services in Pittsburgh, PA | Matt Meyers Plumbing',
     description:
       'Emergency repairs, water heaters, drain cleaning, sewer and gas lines, trenchless repair and more across Greater Pittsburgh.',
     url: 'https://meyersplumbing.net/services',

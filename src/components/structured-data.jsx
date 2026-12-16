@@ -24,6 +24,8 @@ const schema = {
         "addressCountry": "US"
       },
       "url": "https://meyersplumbing.net",
+      "sameAs": [globals.google_business_url, globals.facebook_url],
+      "hasMap": globals.google_business_url,
       "email": globals.business_email,
       "description": "Professional plumbing services serving the greater Pittsburgh area. Licensed Master Plumber with 20+ years of experience. Regular hours Mon-Fri 8AM-6PM, with 24/7 emergency plumbing service available.",
       "priceRange": "$$",

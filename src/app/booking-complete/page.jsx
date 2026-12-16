@@ -4,7 +4,7 @@ import data from 'globals.json';
 import BookingConversion from '@/components/booking-conversion';
 
 export const metadata = {
-  title: 'Booking Confirmed - M. Meyers Plumbing',
+  title: 'Booking Confirmed',
   description: 'Thank you for booking with M. Meyers Plumbing. Your appointment request has been received.',
   alternates: {
     canonical: '/booking-complete'
