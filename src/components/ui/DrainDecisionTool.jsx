@@ -211,10 +211,9 @@ const DrainDecisionTool = () => {
     const bgColor = `bg-${color}-50`;
     const borderColor = `border-${color}-500`;
     const textColor = `text-${color}-700`;
-    const buttonColor = `bg-${color}-600 hover:bg-${color}-700`;
 
     return (
-      <div className="bg-white rounded-lg shadow-lg p-6">
+      <div className="bg-white rounded-2xl shadow-lg ring-1 ring-gray-200 p-6">
         <div className="text-center mb-6">
           <div className="flex items-center justify-center mb-4">
             <CheckCircle className={`h-8 w-8 text-${color}-600 mr-3`} />
@@ -290,16 +289,16 @@ const DrainDecisionTool = () => {
           {(result.recommendation === 'call-pro' || result.recommendation === 'emergency') && (
             <a 
               href="tel:4123048880"
-              className={`${buttonColor} text-white px-6 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center`}
+              className="btn btn-call"
             >
-              <Phone className="h-5 w-5 mr-2" />
+              <Phone className="h-5 w-5" />
               Call Now: (412) 304-8880
             </a>
           )}
           
           <button 
             onClick={resetTool}
-            className="bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors"
+            className="btn btn-navy"
           >
             Take Assessment Again
           </button>
@@ -307,7 +306,7 @@ const DrainDecisionTool = () => {
           {result.recommendation !== 'emergency' && (
             <a 
               href="/contact"
-              className="bg-teal-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-teal-700 transition-colors"
+              className="btn btn-brand"
             >
               Schedule Service
             </a>
@@ -318,7 +317,7 @@ const DrainDecisionTool = () => {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6">
+    <div className="bg-white rounded-2xl shadow-lg ring-1 ring-gray-200 p-6">
       <div className="text-center mb-6">
         <div className="flex items-center justify-center mb-4">
           <RefreshCw className="h-8 w-8 text-blue-600 mr-3" />

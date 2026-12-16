@@ -1,9 +1,9 @@
 'use client'
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Clock, Phone, Wrench, DollarSign } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import EmergencyCTA from '@/components/sections/emergency-cta';
+import PageHero from '@/components/sections/PageHero';
 
 const faqs = [
   {
@@ -108,26 +108,16 @@ export default function FAQPage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative h-96 bg-gradient-to-r from-blue-900 to-blue-700 text-white">
-        <div className="absolute inset-0">
-          <Image 
-            src="/images/hero/wrench-bg.webp"
-            alt="Professional plumbing tools background"
-            fill
-            className="object-cover"
-            sizes="100vw"
-          />
-        </div>
-        <div className="absolute inset-0 bg-black/40"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Frequently Asked Questions</h1>
-            <p className="text-xl max-w-2xl mx-auto">
-              Find answers to common plumbing questions. Can't find what you're looking for? Contact us directly.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Plumbing Questions Answered"
+        title="Frequently Asked"
+        highlight="Questions"
+        subtitle="Find answers to common plumbing questions. Can't find what you're looking for? Contact us directly."
+        image="/images/redesign/tech-kitchen-sink-2.webp"
+        imageAlt="M. Meyers Plumbing technician working under a kitchen sink"
+        callLabel="Call"
+        showBook={false}
+      />
 
       {/* FAQ Content */}
       <section className="py-16 bg-white">
@@ -137,7 +127,7 @@ export default function FAQPage() {
             {/* Category Navigation */}
             <div className="lg:col-span-1">
               <div className="sticky top-8">
-                <h2 className="text-xl font-bold mb-6 text-gray-900">Categories</h2>
+                <h2 className="text-xl font-extrabold mb-6 text-navy">Categories</h2>
                 <div className="space-y-2">
                   {faqs.map((category, index) => {
                     const Icon = category.icon;
@@ -145,10 +135,10 @@ export default function FAQPage() {
                       <button
                         key={index}
                         onClick={() => setActiveCategory(index)}
-                        className={`w-full text-left p-4 rounded-lg transition-colors flex items-center space-x-3 ${
+                        className={`w-full text-left p-4 rounded-xl transition-colors flex items-center space-x-3 ${
                           activeCategory === index
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                            ? 'bg-navy text-white shadow-md'
+                            : 'bg-gray-50 ring-1 ring-gray-200 hover:bg-gray-100 text-gray-700'
                         }`}
                       >
                         <Icon className="h-5 w-5" />
@@ -159,14 +149,14 @@ export default function FAQPage() {
                 </div>
                 
                 {/* Contact CTA - Desktop Only */}
-                <div className="hidden lg:block mt-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
-                  <h3 className="font-bold text-gray-900 mb-2">Still have questions?</h3>
+                <div className="hidden lg:block mt-8 p-6 bg-blue-50 rounded-2xl ring-1 ring-blue-200">
+                  <h3 className="font-extrabold text-navy mb-2">Still have questions?</h3>
                   <p className="text-sm text-gray-600 mb-4">
                     Our team is here to help with any plumbing questions or concerns.
                   </p>
-                  <Link 
+                  <Link
                     href="/contact"
-                    className="block w-full bg-blue-600 text-white text-center px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+                    className="btn btn-brand w-full"
                   >
                     Contact Us
                   </Link>
@@ -179,7 +169,7 @@ export default function FAQPage() {
               <div className="mb-8">
                 <div className="flex items-center space-x-3 mb-6">
                   {React.createElement(faqs[activeCategory].icon, { className: "h-6 w-6 text-blue-600" })}
-                  <h2 className="text-2xl font-bold text-gray-900">{faqs[activeCategory].category}</h2>
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-navy">{faqs[activeCategory].category}</h2>
                 </div>
                 
                 <div className="space-y-4">
@@ -188,12 +178,12 @@ export default function FAQPage() {
                     const isOpen = openQuestion === questionId;
                     
                     return (
-                      <div key={questionIndex} className="border border-gray-200 rounded-lg">
+                      <div key={questionIndex} className="rounded-2xl bg-white ring-1 ring-gray-200 overflow-hidden">
                         <button
                           onClick={() => toggleQuestion(activeCategory, questionIndex)}
                           className="w-full text-left p-6 flex justify-between items-center hover:bg-gray-50 transition-colors"
                         >
-                          <h3 className="font-semibold text-gray-900 pr-4">{faq.question}</h3>
+                          <h3 className="font-bold text-navy pr-4">{faq.question}</h3>
                           {isOpen ? (
                             <ChevronUp className="h-5 w-5 text-blue-600 flex-shrink-0" />
                           ) : (
@@ -215,14 +205,14 @@ export default function FAQPage() {
               </div>
               
               {/* Contact CTA - Mobile Only */}
-              <div className="lg:hidden mt-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
-                <h3 className="font-bold text-gray-900 mb-2">Still have questions?</h3>
+              <div className="lg:hidden mt-8 p-6 bg-blue-50 rounded-2xl ring-1 ring-blue-200">
+                <h3 className="font-extrabold text-navy mb-2">Still have questions?</h3>
                 <p className="text-sm text-gray-600 mb-4">
                   Our team is here to help with any plumbing questions or concerns.
                 </p>
-                <Link 
+                <Link
                   href="/contact"
-                  className="block w-full bg-blue-600 text-white text-center px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+                  className="btn btn-brand w-full"
                 >
                   Contact Us
                 </Link>

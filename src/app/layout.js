@@ -1,4 +1,4 @@
-import { Inter } from 'next/font/google'
+import { Inter, Montserrat } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import Header from '@/components/header'
@@ -11,7 +11,8 @@ import StickyCallBar from '@/components/sticky-call-bar'
 import { HCP_TOKEN, HCP_ORG_NAME } from '@/lib/gtag'
 import { Analytics } from "@vercel/analytics/next"
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const montserrat = Montserrat({ subsets: ['latin'], weight: ['600', '700', '800', '900'], variable: '--font-heading', display: 'swap' })
 
 export const metadata = {
   title: {
@@ -71,7 +72,7 @@ export default function RootLayout({
   children,
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${montserrat.variable}`}>
       <head>
         {/* Google Tag Manager */}
         <script dangerouslySetInnerHTML={{
@@ -84,7 +85,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* Emergency Phone Number for Click-to-Call */}
         <meta name="format-detection" content="telephone=yes" />
       </head>
-      <body className={`${inter.className} antialiased`}>
+      <body className="font-sans antialiased">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMR8WDHB"
@@ -112,4 +113,4 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </body>
     </html>
   )
-}
+}

@@ -1,10 +1,9 @@
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { Flame, Thermometer, AlertTriangle, CheckCircle, Clock, Shield, Wrench, Phone, Droplets, Volume2 } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from '/globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Water Heater Repair Pittsburgh PA | Same-Day Service',
@@ -89,59 +88,36 @@ export default function WaterHeaterRepairPage() {
       <ServiceSchema serviceName="Water Heater Repair" serviceDescription="Professional water heater repair services in Pittsburgh PA. Same-day service for leaks, no hot water, pilot light issues, and more." serviceUrl="/services/water-heater-repair" />
 
       {/* Hero Section */}
-      <section className="relative h-96 bg-gradient-to-r from-blue-900 to-cyan-700 text-white">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero/wrench-bg.webp"
-            alt="Water heater repair service in Pittsburgh"
-            fill
-            className="object-cover opacity-30"
-            sizes="100vw"
-            priority
-          />
-        </div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Flame className="h-12 w-12 text-cyan-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Water Heater Repair</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              No hot water? Leaking tank? Strange noises? Our licensed Pittsburgh plumbers provide same-day water heater repair so you can get back to normal fast.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`tel:${globals.business_phone}`}
-                className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-600 transition-colors"
-              >
-                Call Now: {globals.business_phone}
-              </a>
-              <Link
-                href="/contact"
-                className="bg-white text-cyan-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule Repair
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pittsburgh Water Heater Repair"
+        title="Water Heater"
+        highlight="Repair"
+        subtitle="No hot water? Leaking tank? Strange noises? Our licensed Pittsburgh plumbers provide same-day water heater repair so you can get back to normal fast."
+        icon={Flame}
+        callLabel="Call Now:"
+        secondary={{ href: '/contact', label: 'Schedule Repair' }}
+        showBook
+        image="/images/redesign/water-heater-detail.webp"
+        imageAlt="M. Meyers Plumbing technician repairing a water heater"
+      />
 
       {/* Common Problems Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Common Water Heater Problems We Fix</h2>
+          <div className="text-center">
+            <span className="eyebrow">Common problems</span>
+          </div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Common Water Heater Problems We Fix</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Pittsburgh&apos;s hard water, aging infrastructure, and harsh winters put extra stress on water heaters. Here are the most common issues we see and repair every day.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {commonProblems.map((item, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+              <div key={index} className="bg-white p-6 rounded-2xl ring-1 ring-gray-200">
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex items-center">
-                    <item.icon className="h-6 w-6 text-cyan-600 mr-2" />
-                    <h3 className="font-bold text-gray-900 text-lg">{item.problem}</h3>
+                    <item.icon className="h-6 w-6 text-brand-dark mr-2" />
+                    <h3 className="font-bold text-navy text-lg">{item.problem}</h3>
                   </div>
                   <span className={`text-xs px-2 py-1 rounded-full ${
                     item.urgency === 'High' ? 'bg-red-100 text-red-800' : 'bg-orange-100 text-orange-800'
@@ -168,9 +144,12 @@ export default function WaterHeaterRepairPage() {
       {/* Repair vs Replace */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Repair or Replace? How to Decide</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Repair or replace</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Repair or Replace? How to Decide</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <div className="bg-white p-8 rounded-lg border-2 border-green-200">
+            <div className="bg-white p-8 rounded-2xl border-2 border-green-200">
               <h3 className="text-2xl font-bold text-green-700 mb-4 flex items-center">
                 <Wrench className="h-7 w-7 mr-3" />
                 Repair Makes Sense When
@@ -194,7 +173,7 @@ export default function WaterHeaterRepairPage() {
                 </li>
               </ul>
             </div>
-            <div className="bg-white p-8 rounded-lg border-2 border-orange-200">
+            <div className="bg-white p-8 rounded-2xl border-2 border-orange-200">
               <h3 className="text-2xl font-bold text-orange-700 mb-4 flex items-center">
                 <AlertTriangle className="h-7 w-7 mr-3" />
                 Replacement May Be Better When
@@ -220,7 +199,7 @@ export default function WaterHeaterRepairPage() {
             </div>
           </div>
           <p className="text-center text-gray-600 mt-8 max-w-2xl mx-auto">
-            Not sure which option is right for you? We will always give you an honest recommendation. If a repair can get you a few more years, we will tell you. Need a new unit? Check out our <Link href="/services/water-heater-installation" className="text-cyan-600 hover:underline font-semibold">water heater installation</Link> page.
+            Not sure which option is right for you? We will always give you an honest recommendation. If a repair can get you a few more years, we will tell you. Need a new unit? Check out our <Link href="/services/water-heater-installation" className="text-brand-dark hover:underline font-semibold">water heater installation</Link> page.
           </p>
         </div>
       </section>
@@ -228,15 +207,18 @@ export default function WaterHeaterRepairPage() {
       {/* Our Repair Process */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Our Water Heater Repair Process</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Our process</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Our Water Heater Repair Process</h2>
+          </div>
           <div className="max-w-3xl mx-auto space-y-6">
             {repairProcess.map((item, index) => (
               <div key={index} className="flex items-start">
-                <div className="bg-cyan-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0 mr-4 mt-1">
+                <div className="bg-navy text-white rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0 mr-4 mt-1">
                   {item.step}
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-lg">{item.title}</h3>
+                  <h3 className="font-bold text-navy text-lg">{item.title}</h3>
                   <p className="text-gray-700">{item.description}</p>
                 </div>
               </div>
@@ -248,13 +230,14 @@ export default function WaterHeaterRepairPage() {
       {/* Brands We Service */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4 text-gray-900">Brands We Service</h2>
+          <span className="eyebrow">All major brands</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4 text-navy">Brands We Service</h2>
           <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
             Our technicians are experienced with all major water heater brands. No matter what is in your basement, we can fix it.
           </p>
           <div className="flex flex-wrap justify-center gap-4 max-w-3xl mx-auto">
             {brands.map((brand, index) => (
-              <span key={index} className="bg-white px-6 py-3 rounded-lg border border-gray-200 font-semibold text-gray-700 shadow-sm">
+              <span key={index} className="bg-white px-6 py-3 rounded-xl ring-1 ring-gray-200 font-semibold text-navy shadow-sm">
                 {brand}
               </span>
             ))}
@@ -263,27 +246,27 @@ export default function WaterHeaterRepairPage() {
       </section>
 
       {/* Emergency CTA */}
-      <section className="py-16 bg-cyan-800 text-white">
+      <section className="py-16 bg-navy-light text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <Clock className="h-16 w-16 mx-auto mb-6 text-cyan-300" />
-          <h2 className="text-3xl font-bold mb-4">Emergency Water Heater Repair</h2>
+          <Clock className="h-16 w-16 mx-auto mb-6 text-brand" />
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Emergency Water Heater Repair</h2>
           <p className="text-xl mb-4">
             Woke up to no hot water? Water heater leaking all over the floor? We offer same-day and emergency water heater repair throughout the Pittsburgh area.
           </p>
-          <p className="text-lg mb-8 text-cyan-200">
+          <p className="text-lg mb-8 text-brand-light">
             Pittsburgh winters are no time to go without hot water. Call us and we will get a plumber to your home as fast as possible.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href={`tel:${globals.business_phone}`}
-              className="bg-white text-cyan-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors inline-flex items-center justify-center"
+              className="btn btn-call text-lg"
             >
               <Phone className="h-5 w-5 mr-2" />
               Call: {globals.business_phone}
             </a>
             <Link
               href="/contact"
-              className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-400 transition-colors"
+              className="btn btn-ghost text-lg"
             >
               Request Emergency Service
             </Link>
@@ -292,23 +275,23 @@ export default function WaterHeaterRepairPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-gray-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Pittsburgh&apos;s Trusted Water Heater Repair Experts</h2>
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Pittsburgh&apos;s Trusted Water Heater Repair Experts</h2>
           <p className="text-xl mb-8">
             {globals.business_name} has been keeping Pittsburgh homes comfortable with reliable water heater repair. Licensed, insured, and committed to doing the job right.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
             <Link
               href="/contact"
-              className="bg-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              style={{ color: globals.primary_color }}
+              className="btn btn-brand text-lg"
             >
               Schedule Service
             </Link>
             <a
               href={`tel:${globals.business_phone}`}
-              className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-400 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </a>

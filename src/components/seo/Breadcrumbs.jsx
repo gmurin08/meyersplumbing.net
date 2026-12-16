@@ -21,20 +21,20 @@ export default function Breadcrumbs({ items }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <nav aria-label="Breadcrumb" className="bg-gray-100 border-b border-gray-200">
+      <nav aria-label="Breadcrumb" className="bg-gray-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 py-3">
-          <ol className="flex items-center space-x-2 text-sm">
+          <ol className="flex flex-wrap items-center gap-y-1 text-xs font-semibold uppercase tracking-wider">
             {items.map((item, index) => (
               <li key={item.href} className="flex items-center">
                 {index > 0 && (
                   <ChevronRight className="h-4 w-4 text-gray-400 mx-1 flex-shrink-0" />
                 )}
                 {index === items.length - 1 ? (
-                  <span className="text-gray-600 font-medium">{item.label}</span>
+                  <span className="text-gray-500">{item.label}</span>
                 ) : (
                   <Link
                     href={item.href}
-                    className="text-blue-600 hover:text-blue-800 transition-colors"
+                    className="text-brand-dark hover:text-navy transition-colors"
                   >
                     {item.label}
                   </Link>

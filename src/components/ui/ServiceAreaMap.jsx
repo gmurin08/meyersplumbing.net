@@ -82,17 +82,17 @@ const ServiceAreaMap = () => {
   // Don't render until component is mounted and Leaflet is loaded
   if (!isMounted || !leaflet || !businessIcon || !serviceIcon) {
     return (
-      <div className="bg-gray-300 rounded-lg h-96 flex items-center justify-center">
+      <div className="bg-gray-100 rounded-2xl ring-1 ring-gray-200 h-96 flex items-center justify-center">
         <div className="text-center text-gray-600">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-lg font-medium">Loading Map...</p>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand mx-auto mb-4"></div>
+          <p className="text-lg font-semibold text-navy">Loading Map...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="w-full h-96 rounded-lg overflow-hidden shadow-lg relative z-10">
+    <div className="w-full h-96 rounded-2xl overflow-hidden shadow-xl ring-1 ring-gray-200 relative z-10">
       <MapContainer
         center={[40.4398, -80.1664]} // Center on Oakdale, PA
         zoom={10}
@@ -113,13 +113,13 @@ const ServiceAreaMap = () => {
           >
             <Popup>
               <div className="text-center">
-                <h3 className="font-bold text-gray-900 mb-1">
+                <h3 className="font-bold text-navy mb-1">
                   {location.name}
                 </h3>
                 {location.type === 'business' ? (
                   <div>
                     <p className="text-sm text-gray-600 mb-2">{location.address}</p>
-                    <p className="text-xs text-blue-600 font-medium">Main Office</p>
+                    <p className="text-xs text-brand-dark font-bold">Main Office</p>
                   </div>
                 ) : (
                   <p className="text-xs text-gray-600">Service Area</p>

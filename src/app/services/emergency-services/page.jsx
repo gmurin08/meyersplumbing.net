@@ -5,7 +5,7 @@ import Link from 'next/link';
 import ServiceAreaMap from '@/components/ui/ServiceAreaMap';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from 'globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Emergency Plumbing Services - Pittsburgh & Oakdale PA | 24/7 Response',
@@ -108,34 +108,24 @@ export default function EmergencyServicesPage() {
       ]} />
       <ServiceSchema serviceName="24/7 Emergency Plumbing Services" serviceDescription="Round-the-clock emergency plumbing services for burst pipes, sewer backups, major leaks, and other urgent plumbing issues." serviceUrl="/services/emergency-services" />
       {/* Emergency Hero Section */}
-      <section className="relative h-96 bg-[url('/images/hero/wrench-bg.webp')] bg-gradient-to-r from-red-900 to-red-700 text-white">
-        <div className="absolute inset-0 bg-black/30"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <AlertTriangle className="h-12 w-12 text-yellow-400 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Emergency Plumbing Services</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              When plumbing disasters strike, every minute counts. Our licensed emergency plumbers are standing by 24/7.
-            </p>
-            <a 
-              href={`tel:${globals.business_phone}`}
-              className="bg-yellow-500 text-black px-8 py-4 rounded-lg text-xl font-bold hover:bg-yellow-400 transition-colors inline-flex items-center space-x-3"
-            >
-              <Phone className="h-6 w-6" />
-              <span>CALL NOW: {globals.business_phone}</span>
-            </a>
-            <BookOnlineButton className="hidden lg:inline-flex lg:ml-4 items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-xl font-bold hover:bg-green-700 transition-colors" />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="24/7 Emergency Plumber"
+        title="Emergency"
+        highlight="Plumbing Services"
+        subtitle="When plumbing disasters strike, every minute counts. Our licensed emergency plumbers are standing by 24/7."
+        icon={AlertTriangle}
+        callLabel="CALL NOW:"
+        showBook
+        emergency
+        image="/images/redesign/emergency-hero.webp"
+        imageAlt="M. Meyers Plumbing service van parked outside a brick home at dusk"
+      />
 
       {/* Emergency Alert Banner */}
-      <section className="bg-red-600 text-white py-4">
+      <section className="bg-navy text-white py-4">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-center space-x-4 text-center">
-            <Clock className="h-6 w-6 text-yellow-300" />
+            <Clock className="h-6 w-6 text-brand" />
             <p className="font-semibold">Available 24/7/365 • Average Response Time: 45 Minutes • No Additional Weekend/Holiday Fees</p>
           </div>
         </div>
@@ -144,10 +134,13 @@ export default function EmergencyServicesPage() {
       {/* What We Handle */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Common Plumbing Emergencies We Handle</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Common problems</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Common Plumbing Emergencies We Handle</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {emergencyTypes.map((emergency, index) => (
-              <div key={index} className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
+              <div key={index} className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 hover:shadow-lg transition-shadow">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-xl font-semibold text-gray-900">{emergency.title}</h3>
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${
@@ -170,11 +163,11 @@ export default function EmergencyServicesPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
-              <div className="relative bg-gray-200 rounded-lg h-96 overflow-hidden">
+              <div className="relative bg-gray-200 rounded-2xl h-96 overflow-hidden">
                 {/* Add your image URL here */}
                 {true ? ( // Change 'false' to 'true' and add image path below
                   <Image 
-                    src="/images/svc/emergency.webp" // Replace with your image path
+                    src="/images/redesign/emergency-detail.webp" // Replace with your image path
                     alt="Emergency plumbing response team in action"
                     fill
                     className="object-cover"
@@ -192,11 +185,12 @@ export default function EmergencyServicesPage() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">How Our Emergency Service Works</h2>
+              <span className="eyebrow">Our process</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">How Our Emergency Service Works</h2>
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="bg-red-100 p-3 rounded-full flex-shrink-0">
-                    <span className="text-red-600 font-bold text-lg">1</span>
+                  <div className="bg-navy p-3 rounded-full flex-shrink-0 w-12 h-12 flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">1</span>
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Call Our Emergency Line</h3>
@@ -204,8 +198,8 @@ export default function EmergencyServicesPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-red-100 p-3 rounded-full flex-shrink-0">
-                    <span className="text-red-600 font-bold text-lg">2</span>
+                  <div className="bg-navy p-3 rounded-full flex-shrink-0 w-12 h-12 flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">2</span>
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Rapid Response</h3>
@@ -213,8 +207,8 @@ export default function EmergencyServicesPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-red-100 p-3 rounded-full flex-shrink-0">
-                    <span className="text-red-600 font-bold text-lg">3</span>
+                  <div className="bg-navy p-3 rounded-full flex-shrink-0 w-12 h-12 flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">3</span>
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Assess & Price</h3>
@@ -222,8 +216,8 @@ export default function EmergencyServicesPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-red-100 p-3 rounded-full flex-shrink-0">
-                    <span className="text-red-600 font-bold text-lg">4</span>
+                  <div className="bg-navy p-3 rounded-full flex-shrink-0 w-12 h-12 flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">4</span>
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Complete Repair</h3>
@@ -239,14 +233,17 @@ export default function EmergencyServicesPage() {
       {/* Why Choose Us */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Why Choose {globals.business_name} for Emergencies?</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Why choose us</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Why Choose {globals.business_name} for Emergencies?</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {whyChooseReasons.map((reason, index) => (
               <div key={index} className="text-center">
-                <div className="bg-red-100 p-4 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                  <reason.icon className="h-10 w-10 text-red-600" />
+                <div className="bg-blue-100 p-4 rounded-2xl w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                  <reason.icon className="h-10 w-10 text-brand-dark" />
                 </div>
-                <h3 className="text-lg font-semibold mb-3 text-gray-900">{reason.title}</h3>
+                <h3 className="text-lg font-bold mb-3 text-navy">{reason.title}</h3>
                 <p className="text-gray-600 text-sm">{reason.description}</p>
               </div>
             ))}
@@ -259,32 +256,33 @@ export default function EmergencyServicesPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-1 lg:order-1">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">What to Do While You Wait</h2>
+              <span className="eyebrow">While you wait</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">What to Do While You Wait</h2>
               <div className="space-y-4">
-                <div className="bg-white p-4 rounded-lg border-l-4 border-red-500">
+                <div className="bg-white p-4 rounded-2xl ring-1 ring-gray-200 border-l-4 border-red-500">
                   <h3 className="font-semibold text-gray-900 mb-2">🚨 For Burst Pipes:</h3>
                   <p className="text-gray-700 text-sm">Turn off main water valve immediately. Remove standing water if safe. Move valuables to higher ground.</p>
                 </div>
-                <div className="bg-white p-4 rounded-lg border-l-4 border-orange-500">
+                <div className="bg-white p-4 rounded-2xl ring-1 ring-gray-200 border-l-4 border-orange-500">
                   <h3 className="font-semibold text-gray-900 mb-2">⚠️ For Gas Leaks:</h3>
                   <p className="text-gray-700 text-sm">Leave the area immediately. Don't use electrical switches. Call us from outside your home.</p>
                 </div>
-                <div className="bg-white p-4 rounded-lg border-l-4 border-blue-500">
+                <div className="bg-white p-4 rounded-2xl ring-1 ring-gray-200 border-l-4 border-blue-500">
                   <h3 className="font-semibold text-gray-900 mb-2">🚽 For Overflows:</h3>
                   <p className="text-gray-700 text-sm">Turn off water valve behind toilet. Remove excess water with towels. Ventilate the area.</p>
                 </div>
-                <div className="bg-white p-4 rounded-lg border-l-4 border-purple-500">
+                <div className="bg-white p-4 rounded-2xl ring-1 ring-gray-200 border-l-4 border-navy">
                   <h3 className="font-semibold text-gray-900 mb-2">🧊 For Frozen Pipes:</h3>
                   <p className="text-gray-700 text-sm">Turn off water supply. Open faucets to relieve pressure. Never use open flame to thaw pipes.</p>
                 </div>
               </div>
             </div>
             <div className="order-2 lg:order-2">
-              <div className="relative bg-gray-200 rounded-lg h-96 overflow-hidden">
+              <div className="relative bg-gray-200 rounded-2xl h-96 overflow-hidden">
                 {/* Add your image URL here */}
                 {true ? ( // Change 'false' to 'true' and add image path below
                   <Image 
-                    src="/images/svc/plumber.webp" // Replace with your image path
+                    src="/images/redesign/tech-carrying-bag.webp" // Replace with your image path
                     alt="Emergency plumbing checklist and tips"
                     fill
                     className="object-cover"
@@ -308,10 +306,13 @@ export default function EmergencyServicesPage() {
       {/* Customer Stories */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Real Stories from Our Customers</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Reviews</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Real Stories from Our Customers</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg">
+              <div key={index} className="bg-gray-50 p-6 rounded-2xl ring-1 ring-gray-200">
                 <div className="flex mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
@@ -336,7 +337,8 @@ export default function EmergencyServicesPage() {
               <ServiceAreaMap />
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Emergency Coverage Area</h2>
+              <span className="eyebrow">Service area</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Emergency Coverage Area</h2>
               <p className="text-gray-700 mb-6">
                 We provide 24/7 emergency plumbing services throughout the Greater Pittsburgh area. Our strategically located team ensures rapid response times to your location.
               </p>
@@ -367,32 +369,33 @@ export default function EmergencyServicesPage() {
       </section>
 
       {/* Pricing & Guarantee */}
-      <section className="py-16 bg-blue-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Emergency Service Pricing & Guarantee</h2>
-            <p className="text-xl text-blue-200">Transparent pricing with no surprise charges</p>
+            <span className="eyebrow eyebrow-light">Pricing & guarantee</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Emergency Service Pricing & Guarantee</h2>
+            <p className="text-xl text-gray-300">Transparent pricing with no surprise charges</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* <div className="text-center">
-              <div className="bg-blue-800 p-6 rounded-lg">
+              <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
                 <h3 className="text-xl font-semibold mb-3">Service Call Fee</h3>
-                <p className="text-2xl font-bold text-yellow-400 mb-2">Transparent</p>
-                <p className="text-blue-200 text-sm">Applied toward repair cost</p>
+                <p className="text-2xl font-bold text-brand mb-2">Transparent</p>
+                <p className="text-gray-300 text-sm">Applied toward repair cost</p>
               </div>
             </div> */}
             <div className="text-center">
-              <div className="bg-blue-800 p-6 rounded-lg">
+              <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
                 <h3 className="text-xl font-semibold mb-3">No Hidden Fees</h3>
-                <p className="text-2xl font-bold text-yellow-400 mb-2">Ever</p>
-                <p className="text-blue-200 text-sm">Upfront pricing before we start</p>
+                <p className="text-2xl font-bold text-brand mb-2">Ever</p>
+                <p className="text-gray-300 text-sm">Upfront pricing before we start</p>
               </div>
             </div>
             <div className="text-center">
-              <div className="bg-blue-800 p-6 rounded-lg">
+              <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
                 <h3 className="text-xl font-semibold mb-3">Work Guarantee</h3>
-                <p className="text-2xl font-bold text-yellow-400 mb-2">1 Year</p>
-                <p className="text-blue-200 text-sm">On all emergency repairs</p>
+                <p className="text-2xl font-bold text-brand mb-2">1 Year</p>
+                <p className="text-gray-300 text-sm">On all emergency repairs</p>
               </div>
             </div>
           </div>
@@ -400,16 +403,17 @@ export default function EmergencyServicesPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-red-600 text-white">
+      <section className="py-16 bg-navy-deep text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Don't Wait - Call Now!</h2>
+          <span className="eyebrow eyebrow-light">24/7 emergency service</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Don't Wait - Call Now!</h2>
           <p className="text-xl mb-8">
             Every minute counts in a plumbing emergency. Our expert team is standing by 24/7 to help.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-yellow-500 text-black px-8 py-4 rounded-lg text-xl font-bold hover:bg-yellow-400 transition-colors inline-flex items-center justify-center space-x-3"
+              className="btn btn-call text-xl"
             >
               <Phone className="h-6 w-6" />
               <span>EMERGENCY: {globals.business_phone}</span>
@@ -421,7 +425,7 @@ export default function EmergencyServicesPage() {
               Non-Emergency Contact
             </Link> */}
           </div>
-          <p className="text-sm mt-4 text-red-200">
+          <p className="text-sm mt-4 text-gray-300">
             Available 24/7/365 • Licensed & Insured • Satisfaction Guaranteed
           </p>
         </div>

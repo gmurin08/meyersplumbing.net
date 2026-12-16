@@ -8,8 +8,8 @@ export default function EmergencyCTA({
   title = "Plumbing Emergency?", 
   description = "Don't wait! Call us now for immediate assistance",
   buttonText = globals.business_phone,
-  backgroundImage = "/images/svc/emergency.webp",
-  overlayOpacity = "bg-gray-900/75",
+  backgroundImage = "/images/redesign/emergency-detail.webp",
+  overlayOpacity = "bg-navy-deep/80",
   className = "py-6"
 }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -58,11 +58,11 @@ export default function EmergencyCTA({
       {/* Overlay */}
       <div className={`absolute inset-0 ${overlayOpacity}`}></div>
       <div className="relative z-10 max-w-7xl mx-auto px-4 text-center text-white">
-        <h2 className="text-2xl font-bold mb-2">{title}</h2>
-        <p className="mb-4">{description}</p>
+        <h2 className="text-2xl md:text-3xl font-extrabold mb-2">{title}</h2>
+        <p className="mb-5 text-gray-200">{description}</p>
         <a 
           href={`tel:${globals.business_phone}`}
-          className={`inline-flex items-center space-x-2 bg-white text-red-600 px-8 py-3 rounded-lg font-bold text-lg hover:bg-red-50 transition-colors ${
+          className={`btn btn-call text-lg ${
             isVisible ? 'animate-pulse-attention' : ''
           }`}
         >

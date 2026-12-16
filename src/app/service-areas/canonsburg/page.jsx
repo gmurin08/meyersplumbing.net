@@ -1,6 +1,6 @@
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { Phone, Clock, MapPin, Wrench, Home, Building2 } from 'lucide-react';
-import Image from 'next/image';
+import PageHero from '@/components/sections/PageHero';
 import CTAButton from '@/components/ui/ctabtn';
 import globals from '/globals.json';
 
@@ -45,46 +45,29 @@ export default function CanonsburgServicePage() {
         { label: "Service Areas", href: "/service-areas" },
         { label: "Canonsburg", href: "/service-areas/canonsburg" }
       ]} />
-      {/* Hero Section */}
-      <section className="relative h-96 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-blue-700/80"></div>
-        <div className="absolute inset-0 transform-gpu">
-          <Image
-            src="/images/hero/wrench-bg.webp"
-            height={1080}
-            width={1920}
-            alt="Canonsburg plumbing services"
-            className="w-full h-full object-cover scale-110 transform-gpu will-change-transform"
-          />
-        </div>
-
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-7xl mx-auto px-4 text-center text-white">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Plumber in Canonsburg, PA
-            </h1>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              Trusted plumbing services for Canonsburg borough and surrounding townships.
-              Fast response times and quality workmanship for your home or business.
-            </p>
-            <div className="flex justify-center">
-              <CTAButton />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Serving Canonsburg, PA"
+        title="Plumber in"
+        highlight="Canonsburg, PA"
+        subtitle="Trusted plumbing services for Canonsburg borough and surrounding townships. Fast response times and quality workmanship for your home or business."
+        image="/images/redesign/van-bridge-2.webp"
+        imageAlt="Canonsburg plumbing services"
+        callLabel="Call"
+        secondary={{ href: '/contact', label: 'Schedule Service' }}
+        showBook={false}
+      />
 
       {/* Quick Contact Bar */}
-      <section className="bg-red-600 text-white py-4">
+      <section className="bg-navy text-white py-4">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <div className="flex items-center space-x-4 mb-4 md:mb-0">
-              <Clock className="h-5 w-5" />
+              <Clock className="h-5 w-5 text-brand" />
               <span className="font-medium">24/7 Emergency Service in Canonsburg</span>
             </div>
             <div className="flex items-center space-x-4">
-              <Phone className="h-5 w-5" />
-              <a href={`tel:${globals.business_phone}`} className="font-bold text-lg hover:text-red-200">
+              <Phone className="h-5 w-5 text-brand" />
+              <a href={`tel:${globals.business_phone}`} className="font-bold text-lg hover:text-brand-light">
                 {globals.business_phone}
               </a>
             </div>
@@ -96,7 +79,8 @@ export default function CanonsburgServicePage() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4 text-gray-900">
+            <span className="eyebrow">What we do</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4 text-navy">
               Canonsburg Plumbing Services
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -108,11 +92,11 @@ export default function CanonsburgServicePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <div key={index} className="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-                <div className="text-blue-600 mb-4 flex justify-center">
+              <div key={index} className="text-center p-8 rounded-2xl bg-white ring-1 ring-gray-200 hover:shadow-lg transition-shadow">
+                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-xl bg-brand text-white">
                   {service.icon}
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-gray-900">{service.title}</h3>
+                <h3 className="text-xl font-extrabold mb-3 text-navy">{service.title}</h3>
                 <p className="text-gray-600">{service.description}</p>
               </div>
             ))}
@@ -125,7 +109,8 @@ export default function CanonsburgServicePage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">
+              <span className="eyebrow">Local service</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">
                 Local Canonsburg Plumbers
               </h2>
               <p className="text-lg text-gray-700 mb-6">
@@ -135,9 +120,9 @@ export default function CanonsburgServicePage() {
                 handles the full spectrum of plumbing systems in this diverse area.
               </p>
 
-              <div className="bg-blue-50 p-6 rounded-lg mb-6">
-                <h3 className="font-bold text-gray-900 mb-3 flex items-center">
-                  <MapPin className="h-5 w-5 text-blue-600 mr-2" />
+              <div className="bg-blue-50 p-6 rounded-2xl ring-1 ring-blue-100 mb-6">
+                <h3 className="font-bold text-navy mb-3 flex items-center">
+                  <MapPin className="h-5 w-5 text-brand mr-2" />
                   Why Choose Us for Canonsburg?
                 </h3>
                 <ul className="space-y-2 text-gray-700">
@@ -151,12 +136,12 @@ export default function CanonsburgServicePage() {
             </div>
 
             <div>
-              <h3 className="text-xl font-bold mb-4 text-gray-900">
+              <h3 className="text-xl font-extrabold mb-4 text-navy">
                 Canonsburg Areas We Serve
               </h3>
               <div className="grid grid-cols-2 gap-2 text-sm">
                 {neighborhoods.map((neighborhood, index) => (
-                  <div key={index} className="bg-white p-3 rounded shadow-sm border">
+                  <div key={index} className="bg-white p-3 rounded-lg ring-1 ring-gray-200">
                     <span className="text-gray-700 font-medium">{neighborhood}</span>
                   </div>
                 ))}
@@ -172,13 +157,16 @@ export default function CanonsburgServicePage() {
       {/* Common Canonsburg Plumbing Issues */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
+          <div className="text-center">
+            <span className="eyebrow">Common problems</span>
+          </div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">
             Canonsburg Plumbing Solutions
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="p-6 bg-gray-50 rounded-lg">
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Historic Home Plumbing</h3>
+            <div className="p-6 bg-gray-50 rounded-2xl ring-1 ring-gray-200 border-t-4 border-brand">
+              <h3 className="text-xl font-extrabold mb-3 text-navy">Historic Home Plumbing</h3>
               <p className="text-gray-600">
                 Canonsburg's older borough homes often have original plumbing that
                 needs careful updating. We modernize systems while preserving the
@@ -186,8 +174,8 @@ export default function CanonsburgServicePage() {
               </p>
             </div>
 
-            <div className="p-6 bg-gray-50 rounded-lg">
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Commercial Services</h3>
+            <div className="p-6 bg-gray-50 rounded-2xl ring-1 ring-gray-200 border-t-4 border-brand">
+              <h3 className="text-xl font-extrabold mb-3 text-navy">Commercial Services</h3>
               <p className="text-gray-600">
                 From downtown Canonsburg shops to Southpointe office buildings, we
                 provide comprehensive commercial plumbing maintenance, repair, and
@@ -195,8 +183,8 @@ export default function CanonsburgServicePage() {
               </p>
             </div>
 
-            <div className="p-6 bg-gray-50 rounded-lg">
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Sewer & Drain Service</h3>
+            <div className="p-6 bg-gray-50 rounded-2xl ring-1 ring-gray-200 border-t-4 border-brand">
+              <h3 className="text-xl font-extrabold mb-3 text-navy">Sewer & Drain Service</h3>
               <p className="text-gray-600">
                 Canonsburg's mix of old clay sewer lines and modern connections means
                 drain issues are common. We provide expert cleaning, repair, and
@@ -208,24 +196,27 @@ export default function CanonsburgServicePage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-16 bg-blue-600 text-white">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">
+      <section className="relative overflow-hidden py-16 md:py-20 bg-navy text-white">
+        <div aria-hidden="true" className="wrap-stripes absolute -right-24 top-0 h-full w-72 opacity-10" />
+        <div className="relative max-w-7xl mx-auto px-4 text-center">
+          <span className="eyebrow eyebrow-light">Get on the schedule</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">
             Need a Plumber in Canonsburg?
           </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">
+          <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-200">
             For reliable plumbing service in Canonsburg borough and surrounding
             townships, trust our experienced team to handle all your plumbing needs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
               href={`tel:${globals.business_phone}`}
-              className="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors"
+              className="btn btn-call text-lg"
             >
-              Call Now: {globals.business_phone}
+              <Phone className="h-5 w-5" aria-hidden="true" />
+              <span>Call Now: {globals.business_phone}</span>
             </a>
             <div className="flex justify-center">
-              <CTAButton />
+              <CTAButton className="text-lg" />
             </div>
           </div>
         </div>

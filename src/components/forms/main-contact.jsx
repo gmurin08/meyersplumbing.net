@@ -1,6 +1,5 @@
 'use client'
 import { useState, useRef } from 'react';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import data from '/globals.json'
 import { trackFormConversion } from '@/lib/gtag'
@@ -41,12 +40,17 @@ export default function ContactForm() {
   };
 
   return (<>
-    <div>
-        <Image src='/images/meyers-contact-bg.png'
-         width={1920} height={500} className='rounded-t-lg'
-         alt="Get In Touch - We're Available 24/7. Emergency plubming service when you need it most. Call now or send us a message below."/>
+    <div className="relative overflow-hidden rounded-t-2xl bg-navy px-8 py-7 text-white">
+        <div aria-hidden="true" className="wrap-stripes absolute -right-16 top-0 h-full w-40 opacity-20" />
+        <div className="relative">
+          <span className="eyebrow eyebrow-light">We&apos;re Available 24/7</span>
+          <h2 className="mt-3 text-2xl md:text-3xl font-extrabold">Get in Touch</h2>
+          <p className="mt-2 text-gray-200">
+            Emergency plumbing service when you need it most. Call now or send us a message below.
+          </p>
+        </div>
     </div>
-    <div className="bg-white p-8 rounded-b-lg shadow-lg border">
+    <div className="bg-white p-8 rounded-b-2xl shadow-lg ring-1 ring-gray-200">
       {/* <div className="flex items-center space-x-3 mb-6">
         <MessageSquare className="h-6 w-6 text-blue-600" />
         <h2 className="text-2xl font-bold text-gray-900">Send us a Message</h2>
@@ -63,7 +67,7 @@ export default function ContactForm() {
               name="firstName"
               required
               disabled={isLoading}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors disabled:opacity-50"
+              className="w-full px-4 py-3 border border-gray-200 bg-gray-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors disabled:opacity-50"
               placeholder="Your first name"
             />
           </div>
@@ -76,7 +80,7 @@ export default function ContactForm() {
               name="lastName"
               required
               disabled={isLoading}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors disabled:opacity-50"
+              className="w-full px-4 py-3 border border-gray-200 bg-gray-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors disabled:opacity-50"
               placeholder="Your last name"
             />
           </div>
@@ -91,7 +95,7 @@ export default function ContactForm() {
             name="phone"
             required
             disabled={isLoading}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors disabled:opacity-50"
+            className="w-full px-4 py-3 border border-gray-200 bg-gray-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors disabled:opacity-50"
             placeholder="(555) 123-4567"
           />
         </div>
@@ -104,7 +108,7 @@ export default function ContactForm() {
             type="email"
             name="email"
             disabled={isLoading}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors disabled:opacity-50"
+            className="w-full px-4 py-3 border border-gray-200 bg-gray-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors disabled:opacity-50"
             placeholder="your.email@example.com"
           />
         </div>
@@ -118,7 +122,7 @@ export default function ContactForm() {
             required
             disabled={isLoading}
             rows={5}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-vertical disabled:opacity-50"
+            className="w-full px-4 py-3 border border-gray-200 bg-gray-50 rounded-lg focus:bg-white focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors resize-vertical disabled:opacity-50"
             placeholder="Please describe your plumbing issue or what service you need..."
           ></textarea>
         </div>
@@ -128,14 +132,14 @@ export default function ContactForm() {
         <button 
           type="submit"
           disabled={isLoading || !turnstileToken}
-          className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn btn-brand w-full text-lg focus:ring-2 focus:ring-brand focus:ring-offset-2 outline-none disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isLoading ? 'Sending...' : 'Send Message'}
         </button>
 
         <p className="text-sm text-gray-600 text-center">
           * Required fields. For emergencies, please call us directly at{' '}
-          <a href={`tel:${data.business_phone}`} className="text-blue-600 font-medium">
+          <a href={`tel:${data.business_phone}`} className="text-brand-dark font-bold">
             {data.business_phone}
           </a>
         </p>

@@ -1,10 +1,9 @@
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { AlertTriangle, CheckCircle, Clock, Shield, Wrench, Phone, TreePine, Camera, Shovel, ArrowDownUp } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from '/globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Sewer Line Repair Pittsburgh PA | Trenchless Options',
@@ -111,57 +110,31 @@ export default function SewerLineRepairPage() {
       <ServiceSchema serviceName="Sewer Line Repair" serviceDescription="Professional sewer line repair and replacement in Pittsburgh PA. Trenchless options, camera inspections, and expert diagnostics for residential and commercial properties." serviceUrl="/services/sewer-line-repair" />
 
       {/* Hero Section */}
-      <section className="relative h-96 bg-gradient-to-r from-blue-900 to-cyan-700 text-white">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero/wrench-bg.webp"
-            alt="Sewer line repair service in Pittsburgh"
-            fill
-            className="object-cover opacity-30"
-            sizes="100vw"
-            priority
-          />
-        </div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Wrench className="h-12 w-12 text-cyan-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Sewer Line Repair</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              Sewer backup? Slow drains? Sewage smell? We diagnose and repair sewer line problems throughout Pittsburgh with trenchless and traditional methods.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`tel:${globals.business_phone}`}
-                className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-600 transition-colors"
-              >
-                Call Now: {globals.business_phone}
-              </a>
-              <Link
-                href="/contact"
-                className="bg-white text-cyan-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule an Inspection
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pittsburgh Sewer Line Repair"
+        title="Sewer Line Repair"
+        subtitle="Sewer backup? Slow drains? Sewage smell? We diagnose and repair sewer line problems throughout Pittsburgh with trenchless and traditional methods."
+        icon={Wrench}
+        callLabel="Call Now:"
+        secondary={{ href: '/contact', label: 'Schedule an Inspection' }}
+        showBook
+        image="/images/redesign/sewer-hero.webp"
+        imageAlt="Sewer line repair service in Pittsburgh"
+      />
 
       {/* Warning Signs */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Signs You Have a Sewer Line Problem</h2>
+          <div className="text-center"><span className="eyebrow">Warning signs</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Signs You Have a Sewer Line Problem</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Sewer problems do not fix themselves. The longer you wait, the worse it gets. If you notice any of these warning signs, call us for a camera inspection.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {warningSignals.map((item, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+              <div key={index} className="bg-gray-50 p-6 rounded-2xl ring-1 ring-gray-200">
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="font-bold text-gray-900 text-lg">{item.sign}</h3>
+                  <h3 className="font-extrabold text-navy text-lg">{item.sign}</h3>
                   <span className={`text-xs px-2 py-1 rounded-full flex-shrink-0 ml-2 ${
                     item.urgency === 'Critical' ? 'bg-red-100 text-red-800' :
                     item.urgency === 'High' ? 'bg-orange-100 text-orange-800' :
@@ -182,41 +155,41 @@ export default function SewerLineRepairPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center justify-center mb-6">
-              <Camera className="h-10 w-10 text-cyan-600 mr-3" />
-              <h2 className="text-3xl font-bold text-gray-900">Sewer Camera Inspection</h2>
+              <Camera className="h-10 w-10 text-brand mr-3" />
+              <h2 className="text-3xl md:text-4xl font-extrabold text-navy">Sewer Camera Inspection</h2>
             </div>
             <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
               We never guess about sewer problems. Before recommending any repair, we run a high-definition camera through your sewer line to see exactly what is going on.
             </p>
-            <div className="bg-white rounded-lg border border-gray-200 p-8">
+            <div className="bg-white rounded-2xl ring-1 ring-gray-200 shadow-sm p-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-4">What the Camera Shows Us</h3>
+                  <h3 className="font-extrabold text-navy text-lg mb-4">What the Camera Shows Us</h3>
                   <ul className="space-y-3">
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-cyan-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-brand mr-2 mt-0.5 flex-shrink-0" />
                       <span className="text-gray-700">Exact location and depth of the problem</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-cyan-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-brand mr-2 mt-0.5 flex-shrink-0" />
                       <span className="text-gray-700">Tree root intrusion and severity</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-cyan-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-brand mr-2 mt-0.5 flex-shrink-0" />
                       <span className="text-gray-700">Cracks, breaks, and pipe collapse</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-cyan-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-brand mr-2 mt-0.5 flex-shrink-0" />
                       <span className="text-gray-700">Bellied or misaligned pipe sections</span>
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-cyan-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-brand mr-2 mt-0.5 flex-shrink-0" />
                       <span className="text-gray-700">Grease buildup and blockages</span>
                     </li>
                   </ul>
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-4">Why It Matters</h3>
+                  <h3 className="font-extrabold text-navy text-lg mb-4">Why It Matters</h3>
                   <p className="text-gray-700 mb-4">
                     A camera inspection eliminates guesswork. You will see exactly what we see, and we will explain your options clearly. No one should agree to dig up their yard based on a guess.
                   </p>
@@ -233,16 +206,17 @@ export default function SewerLineRepairPage() {
       {/* Repair Methods */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Sewer Line Repair Methods</h2>
+          <div className="text-center"><span className="eyebrow">Repair options</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Sewer Line Repair Methods</h2>
           <div className="space-y-8">
             {repairMethods.map((method, index) => (
-              <div key={index} className="bg-gray-50 rounded-lg border border-gray-200 p-8">
+              <div key={index} className="bg-gray-50 rounded-2xl ring-1 ring-gray-200 p-8">
                 <div className="flex items-center mb-4">
-                  <div className="bg-cyan-100 p-3 rounded-full mr-4">
-                    <method.icon className="h-7 w-7 text-cyan-600" />
+                  <div className="bg-brand p-3 rounded-xl mr-4">
+                    <method.icon className="h-7 w-7 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900">{method.method}</h3>
+                    <h3 className="text-xl font-extrabold text-navy">{method.method}</h3>
                     <p className="text-sm text-gray-500">Best for: {method.bestFor}</p>
                   </div>
                 </div>
@@ -267,16 +241,17 @@ export default function SewerLineRepairPage() {
       {/* Pittsburgh-Specific Causes */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Why Pittsburgh Homes Are Prone to Sewer Problems</h2>
+          <div className="text-center"><span className="eyebrow">Local factors</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Why Pittsburgh Homes Are Prone to Sewer Problems</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             The Pittsburgh area presents unique challenges for underground sewer lines. Understanding these factors helps you know when to get your line inspected.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {pittsburghCauses.map((item, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg border border-gray-200">
+              <div key={index} className="bg-white p-6 rounded-2xl ring-1 ring-gray-200">
                 <div className="flex items-center mb-3">
-                  <item.icon className="h-6 w-6 text-cyan-600 mr-3" />
-                  <h3 className="font-bold text-gray-900 text-lg">{item.cause}</h3>
+                  <item.icon className="h-6 w-6 text-brand mr-3" />
+                  <h3 className="font-extrabold text-navy text-lg">{item.cause}</h3>
                 </div>
                 <p className="text-gray-700 text-sm">{item.detail}</p>
               </div>
@@ -295,32 +270,33 @@ export default function SewerLineRepairPage() {
           </p>
           <a
             href={`tel:${globals.business_phone}`}
-            className="bg-white text-red-800 px-12 py-5 rounded-lg text-xl font-bold hover:bg-gray-100 transition-colors inline-flex items-center"
+            className="btn bg-white text-red-800 hover:bg-red-50 text-xl"
           >
-            <Phone className="h-6 w-6 mr-3" />
+            <Phone className="h-6 w-6" />
             Emergency: {globals.business_phone}
           </a>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-gray-900 text-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Expert Sewer Line Repair in Pittsburgh</h2>
+      <section className="relative overflow-hidden py-16 bg-navy text-white">
+        <div aria-hidden="true" className="wrap-stripes absolute -right-24 top-0 h-full w-72 opacity-10" />
+        <div className="relative max-w-4xl mx-auto px-4 text-center">
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Expert Sewer Line Repair in Pittsburgh</h2>
           <p className="text-xl mb-8">
             {globals.business_name} provides honest diagnostics and quality sewer line repair throughout the Pittsburgh area. We will show you exactly what is wrong and give you clear options, never pressure.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
             <Link
               href="/contact"
-              className="bg-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              style={{ color: globals.primary_color }}
+              className="btn btn-brand text-lg"
             >
               Schedule an Inspection
             </Link>
             <a
               href={`tel:${globals.business_phone}`}
-              className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-400 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </a>

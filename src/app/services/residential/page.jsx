@@ -5,7 +5,7 @@ import Link from 'next/link';
 import globals from 'globals.json';
 import ReviewsWidget from '@/components/reviews-widget';
 import ServiceSchema from '@/components/seo/ServiceSchema';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Residential Plumbing Services - Pittsburgh & Oakdale PA | Expert Home Plumbers',
@@ -26,7 +26,7 @@ export default function ResidentialPlumbingPage() {
     {
       icon: Droplets,
       title: "Kitchen Plumbing",
-      image: "/images/svc/kitchen.webp", // Add your image URL here
+      image: "/images/redesign/tech-kitchen-sink-2.webp", // Add your image URL here
       services: ["Garbage Disposal Installation", "Kitchen Sink Repair", "Dishwasher Connections", "Water Line Installation", "Faucet Replacement"],
       description: "The heart of your home deserves expert care"
     },
@@ -40,7 +40,7 @@ export default function ResidentialPlumbingPage() {
     {
       icon: Thermometer,
       title: "Water Heaters",
-      image: "/images/svc/water-heater.webp", // Add your image URL here
+      image: "/images/redesign/water-heater-detail.webp", // Add your image URL here
       services: ["Tank & Tankless Installation", "Water Heater Repair", "Maintenance Programs", "Energy Efficiency Upgrades", "Emergency Replacement"],
       description: "Reliable hot water when you need it most"
     },
@@ -136,55 +136,38 @@ export default function ResidentialPlumbingPage() {
       ]} />
       <ServiceSchema serviceName="Residential Plumbing Services" serviceDescription="Complete residential plumbing services including kitchen, bathroom, water heater, and whole-house plumbing solutions." serviceUrl="/services/residential" />
       {/* Hero Section */}
-      <section className="relative h-96 bg-[url('/images/hero/wrench-bg.webp')] bg-gradient-to-r from-blue-900 to-blue-700 text-white">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Home className="h-12 w-12 text-blue-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Residential Plumbing Services</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              Your home is your sanctuary. We provide expert plumbing services to keep your family comfortable, safe, and happy.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={`tel:${globals.business_phone}`}
-                className="bg-blue-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-blue-600 transition-colors"
-              >
-                Call for Service: {globals.business_phone}
-              </a>
-              <Link 
-                href="/contact"
-                className="bg-white text-blue-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule Service
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pittsburgh Home Plumbers"
+        title="Residential"
+        highlight="Plumbing Services"
+        subtitle="Your home is your sanctuary. We provide expert plumbing services to keep your family comfortable, safe, and happy."
+        icon={Home}
+        callLabel="Call for Service:"
+        secondary={{ href: '/contact', label: 'Schedule Service' }}
+        showBook
+        image="/images/redesign/tech-kitchen-sink.webp"
+        imageAlt="M. Meyers Plumbing technician working at a kitchen sink"
+      />
 
       {/* Trust Indicators */}
-      <section className="py-8 bg-gray-50">
+      <section className="py-8 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="flex items-center justify-center space-x-2">
-              <Shield className="h-6 w-6 text-blue-600" />
-              <span className="text-gray-700 font-medium">Licensed & Insured</span>
+              <Shield className="h-6 w-6 text-brand" />
+              <span className="text-white font-medium">Licensed & Insured</span>
             </div>
             <div className="flex items-center justify-center space-x-2">
-              <Award className="h-6 w-6 text-blue-600" />
-              <span className="text-gray-700 font-medium">20+ Years Experience</span>
+              <Award className="h-6 w-6 text-brand" />
+              <span className="text-white font-medium">20+ Years Experience</span>
             </div>
             <div className="flex items-center justify-center space-x-2">
-              <Star className="h-6 w-6 text-blue-600" />
-              <span className="text-gray-700 font-medium">5-Star Reviews</span>
+              <Star className="h-6 w-6 text-brand" />
+              <span className="text-white font-medium">5-Star Reviews</span>
             </div>
             <div className="flex items-center justify-center space-x-2">
-              <CheckCircle className="h-6 w-6 text-blue-600" />
-              <span className="text-gray-700 font-medium">Satisfaction Guaranteed</span>
+              <CheckCircle className="h-6 w-6 text-brand" />
+              <span className="text-white font-medium">Satisfaction Guaranteed</span>
             </div>
           </div>
         </div>
@@ -193,13 +176,16 @@ export default function ResidentialPlumbingPage() {
       {/* Service Categories */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Complete Home Plumbing Solutions</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">What we do</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Complete Home Plumbing Solutions</h2>
+          </div>
           
           {serviceCategories.map((category, index) => (
             <div key={index} className="mb-16 last:mb-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className={`${index % 2 === 0 ? 'order-1 lg:order-1' : 'order-1 lg:order-2'}`}>
-                  <div className="relative bg-gray-200 rounded-lg h-80 overflow-hidden">
+                  <div className="relative bg-gray-200 rounded-2xl h-80 overflow-hidden">
                     {category.image ? (
                       <Image 
                         src={category.image}
@@ -221,11 +207,11 @@ export default function ResidentialPlumbingPage() {
                 </div>
                 <div className={`${index % 2 === 0 ? 'order-2 lg:order-2' : 'order-2 lg:order-1'}`}>
                   <div className="flex items-center mb-6">
-                    <div className="bg-blue-100 p-4 rounded-full mr-4">
+                    <div className="bg-blue-100 p-4 rounded-2xl mr-4">
                       <category.icon className="h-8 w-8 text-blue-600" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold text-gray-900">{category.title}</h3>
+                      <h3 className="text-2xl font-bold text-navy">{category.title}</h3>
                       <p className="text-gray-600 italic">{category.description}</p>
                     </div>
                   </div>
@@ -247,7 +233,10 @@ export default function ResidentialPlumbingPage() {
       {/* Home Stage Solutions */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Plumbing Solutions for Every Stage of Life</h2>
+          <div className="text-center">
+            <span className="eyebrow">Every stage of homeownership</span>
+          </div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Plumbing Solutions for Every Stage of Life</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Your plumbing needs evolve with your life. We provide tailored solutions for every stage of homeownership.
           </p>
@@ -256,7 +245,7 @@ export default function ResidentialPlumbingPage() {
             <div key={index} className="mb-16 last:mb-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className={`${index % 2 === 0 ? 'order-1 lg:order-1' : 'order-1 lg:order-2'}`}>
-                  <div className="relative bg-gray-200 rounded-lg h-80 overflow-hidden">
+                  <div className="relative bg-gray-200 rounded-2xl h-80 overflow-hidden">
                     {stage.image ? (
                       <Image 
                         src={stage.image}
@@ -278,10 +267,10 @@ export default function ResidentialPlumbingPage() {
                 </div>
                 <div className={`${index % 2 === 0 ? 'order-2 lg:order-2' : 'order-2 lg:order-1'}`}>
                   <div className="flex items-center mb-6">
-                    <div className="bg-blue-100 p-4 rounded-full mr-4">
+                    <div className="bg-blue-100 p-4 rounded-2xl mr-4">
                       <stage.icon className="h-8 w-8 text-blue-600" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">{stage.title}</h3>
+                    <h3 className="text-2xl font-bold text-navy">{stage.title}</h3>
                   </div>
                   <p className="text-gray-700 mb-6 text-lg">{stage.description}</p>
                   <div className="grid grid-cols-2 gap-4 mb-6">
@@ -292,7 +281,7 @@ export default function ResidentialPlumbingPage() {
                       </div>
                     ))}
                   </div>
-                  <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                  <div className="bg-blue-50 p-4 rounded-2xl border-l-4 border-brand">
                     <p className="text-blue-800 font-medium text-sm">💡 Pro Tip: {stage.tip}</p>
                   </div>
                 </div>
@@ -307,7 +296,7 @@ export default function ResidentialPlumbingPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
-              <div className="relative bg-gray-200 rounded-lg h-96 overflow-hidden">
+              <div className="relative bg-gray-200 rounded-2xl h-96 overflow-hidden">
                 <Image 
                   src="/images/svc/calendar.webp" // Add your image URL here
                   alt="Seasonal home maintenance plumbing checklist"
@@ -318,13 +307,14 @@ export default function ResidentialPlumbingPage() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Year-Round Home Care</h2>
+              <span className="eyebrow">Seasonal maintenance</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Year-Round Home Care</h2>
               <p className="text-gray-700 mb-8">
                 Protect your investment with our seasonal maintenance checklist. A little prevention saves thousands in repairs.
               </p>
               <div className="space-y-6">
                 {seasonalTips.map((season, index) => (
-                  <div key={index} className="border border-gray-200 rounded-lg p-4">
+                  <div key={index} className="rounded-2xl ring-1 ring-gray-200 p-4">
                     <h3 className={`font-semibold text-lg mb-3 ${
                       season.color === 'green' ? 'text-green-600' :
                       season.color === 'yellow' ? 'text-yellow-600' :
@@ -352,7 +342,10 @@ export default function ResidentialPlumbingPage() {
       {/* Customer Success Stories */}
       <section className="py-16 bg-blue-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Real Projects, Real Results</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Reviews</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Real Projects, Real Results</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-1 gap-8">
             <ReviewsWidget/>
           </div>
@@ -364,11 +357,12 @@ export default function ResidentialPlumbingPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-1 lg:order-1">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Our Home Service Promise</h2>
+              <span className="eyebrow">Our process</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Our Home Service Promise</h2>
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="bg-blue-100 p-3 rounded-full flex-shrink-0">
-                    <span className="text-blue-600 font-bold text-lg">1</span>
+                  <div className="bg-navy p-3 rounded-full flex-shrink-0 w-12 h-12 flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">1</span>
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Respectful Home Visit</h3>
@@ -376,8 +370,8 @@ export default function ResidentialPlumbingPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-blue-100 p-3 rounded-full flex-shrink-0">
-                    <span className="text-blue-600 font-bold text-lg">2</span>
+                  <div className="bg-navy p-3 rounded-full flex-shrink-0 w-12 h-12 flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">2</span>
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Thorough Assessment</h3>
@@ -385,8 +379,8 @@ export default function ResidentialPlumbingPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-blue-100 p-3 rounded-full flex-shrink-0">
-                    <span className="text-blue-600 font-bold text-lg">3</span>
+                  <div className="bg-navy p-3 rounded-full flex-shrink-0 w-12 h-12 flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">3</span>
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Quality Workmanship</h3>
@@ -394,8 +388,8 @@ export default function ResidentialPlumbingPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-blue-100 p-3 rounded-full flex-shrink-0">
-                    <span className="text-blue-600 font-bold text-lg">4</span>
+                  <div className="bg-navy p-3 rounded-full flex-shrink-0 w-12 h-12 flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">4</span>
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Follow-Up Care</h3>
@@ -405,7 +399,7 @@ export default function ResidentialPlumbingPage() {
               </div>
             </div>
             <div className="order-2 lg:order-2">
-              <div className="relative overflow-hidden rounded-lg border border-black">
+              <div className="relative overflow-hidden rounded-2xl">
                 {/* Background Image */}
                 <div className="absolute inset-0">
                   <Image 
@@ -417,7 +411,7 @@ export default function ResidentialPlumbingPage() {
                   />
                 </div>
                 {/* Blue Overlay with 75% opacity */}
-                <div className="absolute inset-0 bg-gray-900/85 "></div>
+                <div className="absolute inset-0 bg-navy/90"></div>
                 <div className="relative z-10 text-white p-8">
                   <h3 className="text-2xl font-bold mb-6 text-center">Our Guarantee to You</h3>
                   <div className="space-y-4">
@@ -442,8 +436,8 @@ export default function ResidentialPlumbingPage() {
                       <span>100% satisfaction guarantee</span>
                     </div>
                   </div>
-                  <div className="mt-6 pt-6 border-t border-blue-700">
-                    <p className="text-blue-200 text-sm text-center">
+                  <div className="mt-6 pt-6 border-t border-white/15">
+                    <p className="text-gray-300 text-sm text-center">
                       If you're not completely satisfied, we'll make it right. That's our promise to your family.
                     </p>
                   </div>
@@ -467,27 +461,28 @@ export default function ResidentialPlumbingPage() {
           />
         </div>
         {/* Blue Overlay with 75% opacity */}
-        <div className="absolute inset-0 bg-blue-600/75"></div>
+        <div className="absolute inset-0 bg-navy/85"></div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center text-white">
-          <h2 className="text-3xl font-bold mb-4">Ready to Improve Your Home's Plumbing?</h2>
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Ready to Improve Your Home's Plumbing?</h2>
           <p className="text-xl mb-8">
             From small repairs to complete renovations, we're here to help your family live more comfortably.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-white text-red-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call Today: {globals.business_phone}
             </a>
             <Link 
               href="/contact"
-              className="bg-red-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-red-600 transition-colors"
+              className="btn btn-ghost text-lg"
             >
               Schedule a Consultation
             </Link>
           </div>
-          <p className="text-sm mt-6 text-blue-200">
+          <p className="text-sm mt-6 text-gray-300">
             Family-owned • Licensed & Insured • Serving Pittsburgh families since 1985
           </p>
         </div>

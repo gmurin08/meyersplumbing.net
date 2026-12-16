@@ -1,10 +1,9 @@
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { Droplets, AlertTriangle, CheckCircle, Clock, Shield, Wrench, Phone, CloudRain, Mountain, BatteryCharging, Settings } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from '/globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Sump Pump Installation & Repair Pittsburgh PA',
@@ -137,58 +136,32 @@ export default function SumpPumpPage() {
       <ServiceSchema serviceName="Sump Pump Installation & Repair" serviceDescription="Professional sump pump installation, repair, and replacement services in Pittsburgh PA. Submersible, pedestal, and battery backup systems." serviceUrl="/services/sump-pump" />
 
       {/* Hero Section */}
-      <section className="relative h-96 bg-gradient-to-r from-blue-900 to-cyan-700 text-white">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero/wrench-bg.webp"
-            alt="Sump pump installation and repair in Pittsburgh"
-            fill
-            className="object-cover opacity-30"
-            sizes="100vw"
-            priority
-          />
-        </div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Droplets className="h-12 w-12 text-cyan-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Sump Pump Services</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              Keep your Pittsburgh basement dry with professional sump pump installation, repair, and maintenance. We install submersible, pedestal, and battery backup systems.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`tel:${globals.business_phone}`}
-                className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-600 transition-colors"
-              >
-                Call Now: {globals.business_phone}
-              </a>
-              <Link
-                href="/contact"
-                className="bg-white text-cyan-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule Service
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pittsburgh Sump Pump Service"
+        title="Sump Pump Services"
+        subtitle="Keep your Pittsburgh basement dry with professional sump pump installation, repair, and maintenance. We install submersible, pedestal, and battery backup systems."
+        icon={Droplets}
+        callLabel="Call Now:"
+        secondary={{ href: '/contact', label: 'Schedule Service' }}
+        showBook
+        image="/images/redesign/sump-hero.webp"
+        imageAlt="Sump pump installation and repair in Pittsburgh"
+      />
 
       {/* Why Pittsburgh Needs Sump Pumps */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Why Pittsburgh Homes Need Sump Pumps</h2>
+          <div className="text-center"><span className="eyebrow">Local conditions</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Why Pittsburgh Homes Need Sump Pumps</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Pittsburgh&apos;s geography and climate make basement water problems extremely common. A properly installed sump pump is not optional for most homes in this area.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {whyPittsburgh.map((item, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+              <div key={index} className="bg-gray-50 p-6 rounded-2xl ring-1 ring-gray-200">
                 <div className="flex items-center mb-3">
-                  <item.icon className="h-6 w-6 text-cyan-600 mr-3" />
-                  <h3 className="font-bold text-gray-900 text-lg">{item.reason}</h3>
+                  <item.icon className="h-6 w-6 text-brand mr-3" />
+                  <h3 className="font-extrabold text-navy text-lg">{item.reason}</h3>
                 </div>
                 <p className="text-gray-700 text-sm">{item.detail}</p>
               </div>
@@ -200,18 +173,19 @@ export default function SumpPumpPage() {
       {/* Types of Sump Pumps */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Types of Sump Pumps We Install</h2>
+          <div className="text-center"><span className="eyebrow">Pump options</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Types of Sump Pumps We Install</h2>
           <div className="space-y-8">
             {pumpTypes.map((pump, index) => (
-              <div key={index} className="bg-white rounded-lg border border-gray-200 p-8">
+              <div key={index} className="bg-white rounded-2xl ring-1 ring-gray-200 shadow-sm p-8">
                 <div className="flex items-center mb-4">
-                  <div className="bg-cyan-100 p-3 rounded-full mr-4">
-                    {index === 0 && <Droplets className="h-7 w-7 text-cyan-600" />}
-                    {index === 1 && <Settings className="h-7 w-7 text-cyan-600" />}
-                    {index === 2 && <BatteryCharging className="h-7 w-7 text-cyan-600" />}
+                  <div className="bg-brand p-3 rounded-xl mr-4">
+                    {index === 0 && <Droplets className="h-7 w-7 text-white" />}
+                    {index === 1 && <Settings className="h-7 w-7 text-white" />}
+                    {index === 2 && <BatteryCharging className="h-7 w-7 text-white" />}
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900">{pump.type}</h3>
+                    <h3 className="text-xl font-extrabold text-navy">{pump.type}</h3>
                     <p className="text-sm text-gray-500">Average lifespan: {pump.lifespan}</p>
                   </div>
                 </div>
@@ -227,8 +201,8 @@ export default function SumpPumpPage() {
                     ))}
                   </ul>
                 </div>
-                <div className="bg-cyan-50 p-3 rounded border border-cyan-100">
-                  <p className="text-sm"><span className="font-semibold text-cyan-700">Best for:</span> <span className="text-gray-700">{pump.bestFor}</span></p>
+                <div className="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                  <p className="text-sm"><span className="font-semibold text-brand-dark">Best for:</span> <span className="text-gray-700">{pump.bestFor}</span></p>
                 </div>
               </div>
             ))}
@@ -239,15 +213,16 @@ export default function SumpPumpPage() {
       {/* Signs You Need Service */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Signs Your Sump Pump Needs Service</h2>
+          <div className="text-center"><span className="eyebrow">Warning signs</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Signs Your Sump Pump Needs Service</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             A sump pump that fails during a storm can mean thousands of dollars in water damage. Watch for these warning signs and address them before the next big rain.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {serviceSigns.map((item, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+              <div key={index} className="bg-gray-50 p-6 rounded-2xl ring-1 ring-gray-200">
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="font-bold text-gray-900">{item.sign}</h3>
+                  <h3 className="font-extrabold text-navy">{item.sign}</h3>
                   <span className={`text-xs px-2 py-1 rounded-full flex-shrink-0 ml-2 ${
                     item.urgency === 'High' ? 'bg-red-100 text-red-800' : 'bg-orange-100 text-orange-800'
                   }`}>
@@ -264,7 +239,8 @@ export default function SumpPumpPage() {
       {/* Our Installation Process */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Our Sump Pump Installation Process</h2>
+          <div className="text-center"><span className="eyebrow">Our process</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Our Sump Pump Installation Process</h2>
           <div className="max-w-3xl mx-auto space-y-6">
             {[
               { step: "1", title: "Basement Assessment", description: "We evaluate your basement, identify water entry points, check the existing pit (if any), and assess your water volume to recommend the right pump and setup." },
@@ -274,11 +250,11 @@ export default function SumpPumpPage() {
               { step: "5", title: "Testing & Walkthrough", description: "We test the system thoroughly, verify the float switch triggers at the right water level, and walk you through how the system works and what to watch for." }
             ].map((item, index) => (
               <div key={index} className="flex items-start">
-                <div className="bg-cyan-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0 mr-4 mt-1">
+                <div className="bg-brand text-white rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0 mr-4 mt-1">
                   {item.step}
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-lg">{item.title}</h3>
+                  <h3 className="font-extrabold text-navy text-lg">{item.title}</h3>
                   <p className="text-gray-700">{item.description}</p>
                 </div>
               </div>
@@ -290,10 +266,10 @@ export default function SumpPumpPage() {
       {/* Maintenance Tips */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="max-w-3xl mx-auto bg-blue-50 border border-blue-200 rounded-lg p-8">
+          <div className="max-w-3xl mx-auto bg-blue-50 ring-1 ring-blue-200 rounded-2xl p-8">
             <div className="flex items-center mb-4">
-              <Shield className="h-8 w-8 text-blue-600 mr-3" />
-              <h2 className="text-2xl font-bold text-gray-900">Sump Pump Maintenance Tips</h2>
+              <Shield className="h-8 w-8 text-brand mr-3" />
+              <h2 className="text-2xl md:text-3xl font-extrabold text-navy">Sump Pump Maintenance Tips</h2>
             </div>
             <p className="text-gray-700 mb-6">
               A little maintenance goes a long way. These simple checks can prevent your pump from failing when you need it most.
@@ -311,41 +287,42 @@ export default function SumpPumpPage() {
       </section>
 
       {/* Emergency CTA */}
-      <section className="py-16 bg-cyan-800 text-white">
+      <section className="py-16 bg-navy-light text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <CloudRain className="h-16 w-16 mx-auto mb-6 text-cyan-300" />
-          <h2 className="text-3xl font-bold mb-4">Sump Pump Failed? Water in the Basement?</h2>
+          <CloudRain className="h-16 w-16 mx-auto mb-6 text-brand" />
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Sump Pump Failed? Water in the Basement?</h2>
           <p className="text-xl mb-8">
             Do not wait for the water to rise. Call us now and we will get a plumber to your home to stop the flooding and get your pump working again or replaced.
           </p>
           <a
             href={`tel:${globals.business_phone}`}
-            className="bg-white text-cyan-900 px-12 py-5 rounded-lg text-xl font-bold hover:bg-gray-100 transition-colors inline-flex items-center"
+            className="btn btn-call text-xl"
           >
-            <Phone className="h-6 w-6 mr-3" />
+            <Phone className="h-6 w-6" />
             Call: {globals.business_phone}
           </a>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-gray-900 text-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Keep Your Pittsburgh Basement Dry</h2>
+      <section className="relative overflow-hidden py-16 bg-navy text-white">
+        <div aria-hidden="true" className="wrap-stripes absolute -right-24 top-0 h-full w-72 opacity-10" />
+        <div className="relative max-w-4xl mx-auto px-4 text-center">
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Keep Your Pittsburgh Basement Dry</h2>
           <p className="text-xl mb-8">
             {globals.business_name} installs and repairs sump pumps throughout the Pittsburgh area. Whether you need a new installation, a replacement, or a battery backup system, we have you covered.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
             <Link
               href="/contact"
-              className="bg-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              style={{ color: globals.primary_color }}
+              className="btn btn-brand text-lg"
             >
               Schedule Service
             </Link>
             <a
               href={`tel:${globals.business_phone}`}
-              className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-400 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </a>

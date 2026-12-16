@@ -5,7 +5,7 @@ import Link from 'next/link';
 import DrainDecisionTool from '@/components/ui/DrainDecisionTool';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from 'globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Professional Drain Cleaning Services - Pittsburgh & Oakdale PA',
@@ -26,7 +26,7 @@ export default function DrainCleaningPage() {
     {
       location: "Kitchen Drains",
       icon: Home,
-      image: "/images/svc/kitchen.webp",
+      image: "/images/redesign/tech-kitchen-sink.webp",
       commonIssues: ["Grease buildup", "Food particles", "Soap scum", "Coffee grounds"],
       prevention: ["Use sink strainers", "Dispose grease properly", "Run hot water regularly", "Monthly baking soda flush"],
       severity: "Moderate",
@@ -44,7 +44,7 @@ export default function DrainCleaningPage() {
     {
       location: "Main Sewer Line",
       icon: AlertTriangle,
-      image: "/images/svc/sewer.webp",
+      image: "/images/redesign/sewer-detail.webp",
       commonIssues: ["Tree root invasion", "Pipe collapse", "Grease blockages", "Foreign objects"],
       prevention: ["Root treatment", "Grease disposal education", "Regular inspections", "Proper disposal habits"],
       severity: "Severe",
@@ -195,46 +195,30 @@ export default function DrainCleaningPage() {
       ]} />
       <ServiceSchema serviceName="Drain Cleaning Services" serviceDescription="Professional drain cleaning and clog removal using hydro jetting, video inspection, and emergency drain service." serviceUrl="/services/drain-cleaning" />
       {/* Hero Section */}
-      <section className="relative h-96 bg-[url('/images/hero/wrench-bg.webp')] bg-gradient-to-r from-blue-900 to-teal-700 text-white">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Droplets className="h-12 w-12 text-blue-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Professional Drain Cleaning</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              From stubborn clogs to complete blockages, we&apos;ll get your drains flowing like new. Fast, clean, and guaranteed results.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={`tel:${globals.business_phone}`}
-                className="bg-teal-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-teal-600 transition-colors"
-              >
-                Emergency Service: {globals.business_phone}
-              </a>
-              <Link 
-                href="/contact"
-                className="bg-white text-teal-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule Cleaning
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pittsburgh Drain Cleaning"
+        title="Professional"
+        highlight="Drain Cleaning"
+        subtitle="From stubborn clogs to complete blockages, we'll get your drains flowing like new. Fast, clean, and guaranteed results."
+        icon={Droplets}
+        callLabel="Emergency Service:"
+        secondary={{ href: '/contact', label: 'Schedule Cleaning' }}
+        showBook
+        image="/images/redesign/drain-hero.webp"
+        imageAlt="M. Meyers Plumbing drain cleaning service"
+      />
 
       {/* Drain Health Check */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">What Zone Are Your Drains In?</h2>
+          <div className="text-center"><span className="eyebrow">Drain health check</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">What Zone Are Your Drains In?</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Like your health, drain problems have warning signs. Here&apos;s how to know when to take action.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {warningLevels.map((level, index) => (
-              <div key={index} className={`p-6 rounded-lg border-l-4 ${
+              <div key={index} className={`p-6 rounded-2xl border-l-4 ${
                 level.color === 'green' ? 'bg-green-50 border-green-500' :
                 level.color === 'yellow' ? 'bg-yellow-50 border-yellow-500' :
                 level.color === 'orange' ? 'bg-orange-50 border-orange-500' :
@@ -274,13 +258,14 @@ export default function DrainCleaningPage() {
       {/* Drain-Specific Solutions */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Every Drain Has Its Own Personality</h2>
+          <div className="text-center"><span className="eyebrow">Drain by drain</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Every Drain Has Its Own Personality</h2>
           
           {drainTypes.map((drain, index) => (
             <div key={index} className="mb-12 last:mb-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className={`${index % 2 === 0 ? 'order-1 lg:order-1' : 'order-1 lg:order-2'}`}>
-                  <div className="relative bg-gray-200 rounded-lg h-80 overflow-hidden">
+                  <div className="relative bg-gray-200 rounded-2xl h-80 overflow-hidden shadow-lg ring-1 ring-gray-200">
                     {drain.image ? (
                       <Image 
                         src={drain.image}
@@ -302,11 +287,11 @@ export default function DrainCleaningPage() {
                 </div>
                 <div className={`${index % 2 === 0 ? 'order-2 lg:order-2' : 'order-2 lg:order-1'}`}>
                   <div className="flex items-center mb-6">
-                    <div className="bg-teal-100 p-4 rounded-full mr-4">
-                      <drain.icon className="h-8 w-8 text-teal-600" />
+                    <div className="bg-brand p-4 rounded-xl mr-4">
+                      <drain.icon className="h-8 w-8 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold text-gray-900">{drain.location}</h3>
+                      <h3 className="text-2xl font-extrabold text-navy">{drain.location}</h3>
                       <div className="flex items-center space-x-4 text-sm">
                         <span className={`px-2 py-1 rounded-full ${
                           drain.severity === 'Severe' ? 'bg-red-100 text-red-700' :
@@ -360,23 +345,24 @@ export default function DrainCleaningPage() {
       {/* Cleaning Methods */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Our Professional Cleaning Arsenal</h2>
+          <div className="text-center"><span className="eyebrow">Our methods</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Our Professional Cleaning Arsenal</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {cleaningMethods.map((method, index) => (
-              <div key={index} className="bg-gradient-to-br from-teal-50 to-white p-8 rounded-lg border border-teal-100 hover:shadow-lg transition-shadow">
+              <div key={index} className="bg-white p-8 rounded-2xl ring-1 ring-gray-200 hover:shadow-lg transition-shadow">
                 <div className="flex items-center mb-6">
-                  <div className="bg-teal-100 p-3 rounded-lg mr-4">
-                    <method.icon className="h-8 w-8 text-teal-600" />
+                  <div className="bg-brand p-3 rounded-xl mr-4">
+                    <method.icon className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900">{method.method}</h3>
+                  <h3 className="text-xl font-extrabold text-navy">{method.method}</h3>
                 </div>
                 <div className="space-y-4 text-sm">
                   <div>
-                    <p className="font-medium text-teal-700">Best For:</p>
+                    <p className="font-medium text-brand-dark">Best For:</p>
                     <p className="text-gray-700">{method.bestFor}</p>
                   </div>
                   <div>
-                    <p className="font-medium text-blue-700">How It Works:</p>
+                    <p className="font-medium text-navy">How It Works:</p>
                     <p className="text-gray-700">{method.process}</p>
                   </div>
                   <div>
@@ -398,7 +384,8 @@ export default function DrainCleaningPage() {
       <section className="py-16 bg-blue-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">DIY or Call the Pros?</h2>
+            <span className="eyebrow">Decision tool</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy mb-4">DIY or Call the Pros?</h2>
             <p className="text-xl text-gray-600">Get personalized advice for your specific drain problem</p>
           </div>
           <DrainDecisionTool />
@@ -408,10 +395,11 @@ export default function DrainCleaningPage() {
       {/* Seasonal Drain Care */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Year-Round Drain Health</h2>
+          <div className="text-center"><span className="eyebrow">Seasonal care</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Year-Round Drain Health</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {seasonalIssues.map((season, index) => (
-              <div key={index} className={`p-6 rounded-lg border-2 ${
+              <div key={index} className={`p-6 rounded-2xl border-2 ${
                 season.season === 'Spring' ? 'bg-green-50 border-green-200' :
                 season.season === 'Summer' ? 'bg-yellow-50 border-yellow-200' :
                 season.season === 'Fall' ? 'bg-orange-50 border-orange-200' :
@@ -446,13 +434,14 @@ export default function DrainCleaningPage() {
       {/* Customer Success Stories */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">From Nightmare to Nice and Clean</h2>
+          <div className="text-center"><span className="eyebrow">Customer stories</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">From Nightmare to Nice and Clean</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {customerScenarios.map((scenario, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg shadow-md">
+              <div key={index} className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
                 <div className="mb-4">
-                  <h3 className="font-bold text-gray-900 mb-1">{scenario.customer}</h3>
-                  <span className="text-xs bg-teal-100 text-teal-800 px-2 py-1 rounded-full">{scenario.timeframe}</span>
+                  <h3 className="font-extrabold text-navy mb-1">{scenario.customer}</h3>
+                  <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">{scenario.timeframe}</span>
                 </div>
                 <div className="space-y-3 text-sm">
                   <div>
@@ -460,7 +449,7 @@ export default function DrainCleaningPage() {
                     <p className="text-gray-700">{scenario.problem}</p>
                   </div>
                   <div>
-                    <p className="font-medium text-blue-600">Solution:</p>
+                    <p className="font-medium text-brand-dark">Solution:</p>
                     <p className="text-gray-700">{scenario.solution}</p>
                   </div>
                   <div>
@@ -468,7 +457,7 @@ export default function DrainCleaningPage() {
                     <p className="text-gray-700">{scenario.outcome}</p>
                   </div>
                 </div>
-                <div className="mt-4 p-3 bg-teal-50 rounded border-l-4 border-teal-500">
+                <div className="mt-4 p-3 bg-blue-50 rounded border-l-4 border-brand">
                   <p className="text-gray-700 italic text-sm">&quot;{scenario.quote}&quot;</p>
                 </div>
               </div>
@@ -478,16 +467,17 @@ export default function DrainCleaningPage() {
       </section>
 
       {/* Maintenance Plans */}
-      <section className="py-16 bg-teal-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Preventive Drain Maintenance Plans</h2>
-            <p className="text-xl text-teal-200">An ounce of prevention is worth a pound of emergency calls</p>
+            <span className="eyebrow eyebrow-light">Maintenance plans</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Preventive Drain Maintenance Plans</h2>
+            <p className="text-xl text-gray-300">An ounce of prevention is worth a pound of emergency calls</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-teal-800 p-8 rounded-lg">
+            <div className="bg-white/5 ring-1 ring-white/10 p-8 rounded-2xl">
               <h3 className="text-xl font-bold mb-4">Basic Plan</h3>
-              <p className="text-2xl font-bold text-teal-300 mb-4">Budget-Friendly</p>
+              <p className="text-2xl font-bold text-brand-light mb-4">Budget-Friendly</p>
               <ul className="space-y-2 mb-6">
                 <li className="flex items-center">
                   <CheckCircle className="h-5 w-5 text-green-400 mr-2" />
@@ -506,11 +496,11 @@ export default function DrainCleaningPage() {
                   <span className="text-sm">15% off future services</span>
                 </li>
               </ul>
-              <p className="text-teal-200 text-sm">Perfect for maintenance-minded homeowners</p>
+              <p className="text-gray-300 text-sm">Perfect for maintenance-minded homeowners</p>
             </div>
-            <div className="bg-teal-700 p-8 rounded-lg border-2 border-teal-400">
+            <div className="bg-white/10 p-8 rounded-2xl ring-2 ring-brand">
               <h3 className="text-xl font-bold mb-4">Complete Plan</h3>
-              <p className="text-2xl font-bold text-teal-300 mb-4">Most Popular</p>
+              <p className="text-2xl font-bold text-brand-light mb-4">Most Popular</p>
               <ul className="space-y-2 mb-6">
                 <li className="flex items-center">
                   <CheckCircle className="h-5 w-5 text-green-400 mr-2" />
@@ -529,11 +519,11 @@ export default function DrainCleaningPage() {
                   <span className="text-sm">25% off all services</span>
                 </li>
               </ul>
-              <p className="text-teal-200 text-sm">Comprehensive protection - best value</p>
+              <p className="text-gray-300 text-sm">Comprehensive protection - best value</p>
             </div>
-            <div className="bg-teal-800 p-8 rounded-lg">
+            <div className="bg-white/5 ring-1 ring-white/10 p-8 rounded-2xl">
               <h3 className="text-xl font-bold mb-4">Commercial Plan</h3>
-              <p className="text-2xl font-bold text-teal-300 mb-4">Custom Pricing</p>
+              <p className="text-2xl font-bold text-brand-light mb-4">Custom Pricing</p>
               <ul className="space-y-2 mb-6">
                 <li className="flex items-center">
                   <CheckCircle className="h-5 w-5 text-green-400 mr-2" />
@@ -552,7 +542,7 @@ export default function DrainCleaningPage() {
                   <span className="text-sm">Detailed reporting</span>
                 </li>
               </ul>
-              <p className="text-teal-200 text-sm">Business protection and compliance focus</p>
+              <p className="text-gray-300 text-sm">Business protection and compliance focus</p>
             </div>
           </div>
         </div>
@@ -570,17 +560,17 @@ export default function DrainCleaningPage() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div className="bg-red-700 p-6 rounded-lg">
+            <div className="bg-red-700 p-6 rounded-2xl">
               <Clock className="h-12 w-12 mx-auto mb-4 text-yellow-300" />
               <h3 className="text-xl font-bold mb-2">Rapid Response</h3>
               <p className="text-red-100">Emergency drain service within 2 hours, 24/7/365</p>
             </div>
-            <div className="bg-red-700 p-6 rounded-lg">
+            <div className="bg-red-700 p-6 rounded-2xl">
               <Shield className="h-12 w-12 mx-auto mb-4 text-yellow-300" />
               <h3 className="text-xl font-bold mb-2">Health Protection</h3>
               <p className="text-red-100">Proper containment and sanitization procedures</p>
             </div>
-            <div className="bg-red-700 p-6 rounded-lg">
+            <div className="bg-red-700 p-6 rounded-2xl">
               <Zap className="h-12 w-12 mx-auto mb-4 text-yellow-300" />
               <h3 className="text-xl font-bold mb-2">Complete Resolution</h3>
               <p className="text-red-100">Fix the problem permanently, not just temporarily</p>
@@ -589,7 +579,7 @@ export default function DrainCleaningPage() {
 
           <a 
             href={`tel:${globals.business_phone}`}
-            className="bg-yellow-500 text-black px-8 py-4 rounded-lg text-xl font-bold hover:bg-yellow-400 transition-colors inline-flex items-center space-x-3"
+            className="btn bg-white text-red-700 hover:bg-red-50 text-xl"
           >
             <Droplets className="h-6 w-6" />
             <span>EMERGENCY: {globals.business_phone}</span>
@@ -598,27 +588,29 @@ export default function DrainCleaningPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-blue-950 text-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Keep Your Drains Flowing Smoothly</h2>
+      <section className="relative overflow-hidden py-16 bg-navy text-white">
+        <div aria-hidden="true" className="wrap-stripes absolute -right-24 top-0 h-full w-72 opacity-10" />
+        <div className="relative max-w-4xl mx-auto px-4 text-center">
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Keep Your Drains Flowing Smoothly</h2>
           <p className="text-xl mb-8">
             From routine maintenance to emergency cleaning, we&apos;re your drain health experts. Let&apos;s keep your home flowing properly.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               href="/contact"
-              className="bg-white text-teal-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
+              className="btn btn-brand text-lg"
             >
               Schedule Cleaning Service
             </Link>
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-teal-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-teal-400 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </a>
           </div>
-          <p className="text-sm mt-6 text-teal-200">
+          <p className="text-sm mt-6 text-brand-light">
             Same-Day Service Available • Video Inspection Technology • 100% Satisfaction Guarantee • Licensed & Insured
           </p>
         </div>

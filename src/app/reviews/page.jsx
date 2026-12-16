@@ -5,6 +5,7 @@ import reviewsData from '@/data/reviews.json';
 import ReviewsGrid from '@/components/reviews/ReviewsGrid';
 import ReviewSchema from '@/components/seo/ReviewSchema';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Customer Reviews',
@@ -21,15 +22,15 @@ export default function ReviewsPage() {
       <ReviewSchema aggregate={aggregate} reviews={reviews} />
 
       {/* Hero */}
-      <section className="relative bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Customer Reviews</h1>
-          <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-            Don&apos;t just take our word for it. See why homeowners and businesses across the
-            Pittsburgh area trust Matt Meyers Plumbing.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Verified Google Reviews"
+        title="Customer Reviews"
+        subtitle="Don't just take our word for it. See why homeowners and businesses across the Pittsburgh area trust Matt Meyers Plumbing."
+        image="/images/redesign/van-home.webp"
+        imageAlt="M. Meyers Plumbing service van outside a customer's home"
+        callLabel="Call"
+        showBook={false}
+      />
 
       <Breadcrumbs
         items={[
@@ -43,7 +44,7 @@ export default function ReviewsPage() {
         <div className="max-w-4xl mx-auto px-4">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-center sm:text-left">
             <div>
-              <div className="text-6xl font-bold text-gray-900 leading-none">
+              <div className="font-display text-6xl font-black text-navy leading-none">
                 {aggregate.ratingValue}
               </div>
               <div className="flex justify-center sm:justify-start mt-2">
@@ -53,7 +54,7 @@ export default function ReviewsPage() {
               </div>
             </div>
             <div className="sm:border-l sm:border-gray-200 sm:pl-8">
-              <p className="text-2xl font-semibold text-gray-900">
+              <p className="text-2xl font-extrabold text-navy">
                 {aggregate.reviewCount} Verified Google Reviews
               </p>
               <p className="text-gray-600 mt-1">
@@ -65,7 +66,7 @@ export default function ReviewsPage() {
                   href={writeReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block mt-3 text-blue-700 font-medium hover:text-blue-900"
+                  className="inline-block mt-3 text-brand-dark font-bold hover:text-navy"
                 >
                   Leave us a review →
                 </a>
@@ -78,9 +79,12 @@ export default function ReviewsPage() {
       {/* Reviews grid */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-4">
+            <span className="eyebrow">From our neighbors</span>
+          </div>
           <div className="flex items-center justify-center mb-10">
-            <Quote className="h-8 w-8 text-blue-200 mr-3" />
-            <h2 className="text-3xl font-bold text-gray-900 text-center">
+            <Quote className="h-8 w-8 text-brand mr-3" />
+            <h2 className="text-3xl md:text-4xl font-extrabold text-navy text-center">
               What Our Customers Say
             </h2>
           </div>
@@ -89,23 +93,24 @@ export default function ReviewsPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-blue-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Join Our Happy Customers?</h2>
-          <p className="text-xl mb-8 text-blue-100">
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Ready to Join Our Happy Customers?</h2>
+          <p className="text-xl mb-8 text-gray-200">
             Experience the honest, quality plumbing service our customers rave about.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href={`tel:${globals.business_phone}`}
-              className="bg-red-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-red-700 transition-colors inline-flex items-center justify-center space-x-2"
+              className="btn btn-call text-lg"
             >
               <Phone className="h-6 w-6" />
               <span>{globals.business_phone}</span>
             </a>
             <Link
               href="/contact"
-              className="bg-orange-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-orange-600 transition-colors"
+              className="btn btn-brand text-lg"
             >
               Schedule Service
             </Link>

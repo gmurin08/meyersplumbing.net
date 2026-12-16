@@ -1,155 +1,148 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Phone, Mail, MapPin, Clock, Facebook } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Facebook, ArrowRight } from 'lucide-react';
 import globals from 'globals.json'
+import BookOnlineButton from '@/components/book-online-button'
+
+const serviceLinks = [
+  { name: 'Emergency Plumbing', href: '/services/emergency-services' },
+  { name: 'Residential Plumbing', href: '/services/residential' },
+  { name: 'Commercial Plumbing', href: '/services/commercial' },
+  { name: 'Water Heater Services', href: '/services/water-heaters' },
+  { name: 'Drain Cleaning', href: '/services/drain-cleaning' },
+  { name: 'Leak Detection', href: '/services/leak-detection' },
+];
+
+const quickLinks = [
+  { name: 'About Us', href: '/about' },
+  { name: 'Service Areas', href: '/service-areas' },
+  { name: 'Customer Reviews', href: '/reviews' },
+  { name: 'Before & After Gallery', href: '/gallery' },
+  { name: 'FAQ', href: '/faq' },
+  { name: 'Financing Options', href: '/financing' },
+  { name: 'Careers', href: '/careers' },
+];
+
+function LinkList({ title, links }) {
+  return (
+    <div>
+      <h4 className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand">{title}</h4>
+      <ul className="mt-5 space-y-3 text-sm">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="group inline-flex items-center gap-2 text-gray-300 transition-colors hover:text-white">
+              <span className="h-px w-3 bg-brand/60 transition-all group-hover:w-5 group-hover:bg-brand" />
+              {l.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white">
-      {/* Emergency CTA Section */}
-      {/* <div className="bg-red-600 py-6">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <h3 className="text-2xl font-bold mb-2">Plumbing Emergency?</h3>
-          <p className="text-red-100 mb-4">Don't wait! Call us now for immediate assistance</p>
-          <a 
-            href={`tel:${globals.business_phone}`}
-            className="inline-flex items-center space-x-2 bg-white text-red-600 px-8 py-3 rounded-lg font-bold text-lg hover:bg-red-50 transition-colors"
-          >
-            <Phone className="h-6 w-6" />
-            <span>{globals.business_phone}</span>
-          </a>
+    <footer className="bg-navy-deep text-white">
+      {/* Closing CTA, shown on every page */}
+      <section className="relative overflow-hidden bg-navy">
+        <div className="absolute inset-0 md:left-1/2">
+          <Image
+            src="/images/redesign/van-home.webp"
+            alt="M. Meyers Plumbing van parked at a customer's home"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-navy/80 md:bg-transparent md:bg-gradient-to-r md:from-navy md:via-navy/30 md:to-transparent" />
         </div>
-      </div> */}
-
-      {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div className="space-y-4">
-            <div className="text-2xl font-bold w-1/2">
-              <Image src='/logo/logo-flat.webp' width={500} height={243} alt="Matt Meyers Plumbing Logo"/>
+        <div aria-hidden="true" className="absolute inset-y-0 left-1/2 hidden md:block">
+          <div className="absolute -inset-y-10 -left-4 w-3 -skew-x-[22deg] bg-brand" />
+          <div className="absolute -inset-y-10 left-2 w-1.5 -skew-x-[22deg] bg-white/70" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-16 md:py-20">
+          <div className="max-w-xl">
+            <span className="eyebrow eyebrow-light">Day or night, we answer</span>
+            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+              Plumbing problem?
+              <span className="block text-brand">We&apos;re on the way.</span>
+            </h2>
+            <p className="mt-5 text-lg text-gray-300">
+              Licensed, insured Pittsburgh plumbers ready around the clock. Call now or book a time that works for you.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={`tel:${globals.business_phone}`} className="btn btn-call text-lg">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                <span>{globals.business_phone}</span>
+              </a>
+              <BookOnlineButton className="btn btn-brand text-lg" />
             </div>
-            <h4 className="text-lg font-semibold">M. MEYERS PLUMBING</h4>
-            <div className='flex justify-center'>
-            <p className="text-gray-400 text-sm leading-relaxed">
+          </div>
+        </div>
+        <div aria-hidden="true" className="wrap-stripes relative h-2 bg-navy-deep" />
+      </section>
+
+      {/* Main footer */}
+      <div className="mx-auto max-w-7xl px-4 py-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+          <div>
+            <Image
+              src="/logo/mmp-logo-reverse.png"
+              alt="M. Meyers Plumbing logo"
+              width={800}
+              height={441}
+              className="h-auto w-48"
+            />
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-gray-400">
               Professional plumbing services available 24/7. Licensed, insured, and committed to quality workmanship.
-            </p></div>
-            <div className="flex space-x-4">
-              <a href="#" alt="Visit us on facebook" className="text-gray-400 hover:text-blue-400 transition-colors">
+            </p>
+            <div className="mt-6 flex gap-3">
+              <a
+                href="#"
+                aria-label="Visit us on Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-gray-300 ring-1 ring-white/10 transition-colors hover:bg-brand hover:text-white"
+              >
                 <Facebook className="h-5 w-5" />
-                {/* <Google className="h-5 w-5"/> */}
               </a>
             </div>
           </div>
 
-          {/* Services */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-blue-400">Services</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/services/emergency-services" className="text-gray-400 hover:text-white transition-colors">
-                  Emergency Plumbing
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/residential-plumbing" className="text-gray-400 hover:text-white transition-colors">
-                  Residential Plumbing
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/commercial-plumbing" className="text-gray-400 hover:text-white transition-colors">
-                  Commercial Plumbing
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/water-heaters" className="text-gray-400 hover:text-white transition-colors">
-                  Water Heater Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/drain-cleaning" className="text-gray-400 hover:text-white transition-colors">
-                  Drain Cleaning
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/leak-detection" className="text-gray-400 hover:text-white transition-colors">
-                  Leak Detection
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <LinkList title="Services" links={serviceLinks} />
+          <LinkList title="Quick Links" links={quickLinks} />
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-blue-400">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/about" className="text-gray-400 hover:text-white transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/service-areas" className="text-gray-400 hover:text-white transition-colors">
-                  Service Areas
-                </Link>
-              </li>
-              <li>
-                <Link href="/reviews" className="text-gray-400 hover:text-white transition-colors">
-                  Customer Reviews
-                </Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="text-gray-400 hover:text-white transition-colors">
-                  Before & After Gallery
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="text-gray-400 hover:text-white transition-colors">
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/financing" className="text-gray-400 hover:text-white transition-colors">
-                  Financing Options
-                </Link>
-              </li>
-              <li>
-                <Link href="/careers" className="text-gray-400 hover:text-white transition-colors">
-                  Careers
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-blue-400">Contact Info</h4>
-            <div className="space-y-3 text-sm">
-              <div className="flex items-start space-x-3">
-                <Phone className="h-5 w-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <a href={`tel:${globals.business_phone}`} className="text-white hover:text-blue-400 transition-colors font-medium">
-                    {globals.business_phone}
-                  </a>
-                  <p className="text-gray-400 text-xs">24/7 Emergency Line</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <Mail className="h-5 w-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                <a href={`mailto:${globals.business_email}`} className="text-gray-400 hover:text-white transition-colors">
+          <div>
+            <h4 className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand">Contact Info</h4>
+            <div className="mt-5 space-y-5 text-sm">
+              <a href={`tel:${globals.business_phone}`} className="group flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-alert">
+                  <Phone className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block font-display text-lg font-extrabold group-hover:text-brand-light">{globals.business_phone}</span>
+                  <span className="text-xs text-gray-400">24/7 Emergency Line</span>
+                </span>
+              </a>
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+                  <Mail className="h-5 w-5 text-brand" />
+                </span>
+                <a href={`mailto:${globals.business_email}`} className="pt-2.5 text-gray-300 hover:text-white">
                   {globals.business_email}
                 </a>
               </div>
-              <div className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                <div className="text-gray-400">
-                  <p>Proudly Serving Pittsburgh, PA</p>
-                </div>
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+                  <MapPin className="h-5 w-5 text-brand" />
+                </span>
+                <p className="pt-2.5 text-gray-300">Proudly Serving Pittsburgh, PA</p>
               </div>
-              <div className="flex items-start space-x-3">
-                <Clock className="h-5 w-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                <div className="text-gray-400">
-                  <p className="text-orange-400 font-medium">24/7 Emergency</p>
-                  <p className="text-xs">Regular hours: Mon-Fri 8AM-6PM</p>
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+                  <Clock className="h-5 w-5 text-brand" />
+                </span>
+                <div className="pt-1 text-gray-300">
+                  <p className="font-semibold text-white">24/7 Emergency</p>
+                  <p className="text-xs text-gray-400">Regular hours: Mon-Fri 8AM-6PM</p>
                 </div>
               </div>
             </div>
@@ -157,25 +150,22 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Footer */}
-      <div className="border-t border-gray-800 py-6">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-sm text-gray-400">
-              © 2025 M. Meyers Plumbing. All rights reserved. | Licensed & Insured | License #PA202254
-            </div>
-            <div className="flex space-x-6 text-sm">
-              <Link href="/privacy-policy" className="text-gray-400 hover:text-white transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="/terms-of-service" className="text-gray-400 hover:text-white transition-colors">
-                Terms of Service
-              </Link>
-            </div>
-          </div>
-          <div className="text-center mt-4">
-            <a href="https://www.aldercreekdigital.com" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-400 hover:text-white transition-colors">
-              Website By Alder Creek Digital
+      {/* Bottom bar */}
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-gray-400 md:flex-row">
+          <p className="text-center md:text-left">
+            © {new Date().getFullYear()} M. Meyers Plumbing. All rights reserved. | Licensed &amp; Insured | License #PA202254
+          </p>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="hover:text-white">Terms of Service</Link>
+            <a
+              href="https://www.aldercreekdigital.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-white"
+            >
+              Website By Alder Creek Digital <ArrowRight className="h-3 w-3" />
             </a>
           </div>
         </div>

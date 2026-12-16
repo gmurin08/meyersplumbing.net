@@ -50,10 +50,10 @@ export default function ReviewsGrid({ reviews }) {
                 setFilter(s);
                 setVisible(9);
               }}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
                 filter === s
-                  ? 'bg-blue-700 text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? 'bg-navy text-white'
+                  : 'bg-white text-navy ring-1 ring-gray-200 hover:bg-navy hover:text-white'
               }`}
             >
               {s}
@@ -67,7 +67,7 @@ export default function ReviewsGrid({ reviews }) {
         {shown.map((r) => (
           <article
             key={r.id}
-            className="bg-white rounded-lg shadow-md p-6 flex flex-col h-full border border-gray-100"
+            className="bg-white rounded-2xl shadow-sm p-6 flex flex-col h-full ring-1 ring-gray-200"
           >
             <div className="flex items-center justify-between mb-3">
               <Stars rating={r.rating} />
@@ -78,8 +78,8 @@ export default function ReviewsGrid({ reviews }) {
             <p className="text-gray-700 whitespace-pre-line leading-relaxed">&ldquo;{r.text}&rdquo;</p>
 
             {r.response && (
-              <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 rounded-r p-3">
-                <p className="text-xs font-semibold text-blue-800 mb-1">
+              <div className="mt-4 bg-blue-50 border-l-4 border-brand rounded-r-lg p-3">
+                <p className="text-xs font-bold text-navy mb-1">
                   Response from Meyers Plumbing
                 </p>
                 <p className="text-sm text-gray-700 whitespace-pre-line leading-relaxed">
@@ -89,12 +89,12 @@ export default function ReviewsGrid({ reviews }) {
             )}
 
             <div className="mt-auto pt-4 border-t border-gray-100">
-              <p className="font-semibold text-gray-900">{r.name}</p>
+              <p className="font-bold text-navy">{r.name}</p>
               <p className="text-sm text-gray-500">
                 {[r.location, formatDate(r.date)].filter(Boolean).join(' · ')}
               </p>
               {r.service && (
-                <span className="inline-block mt-2 text-xs font-medium text-blue-700 bg-blue-50 px-2 py-1 rounded">
+                <span className="inline-block mt-2 text-xs font-semibold text-brand-dark bg-blue-50 px-2 py-1 rounded-md">
                   {r.service}
                 </span>
               )}
@@ -111,7 +111,7 @@ export default function ReviewsGrid({ reviews }) {
         <div className="text-center mt-10">
           <button
             onClick={() => setVisible((v) => v + 9)}
-            className="bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors"
+            className="btn btn-navy"
           >
             Show More Reviews
           </button>

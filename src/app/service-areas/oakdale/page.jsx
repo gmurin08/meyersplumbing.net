@@ -1,6 +1,6 @@
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { MapPin, Phone, Clock, CheckCircle } from 'lucide-react';
-import Image from 'next/image';
+import PageHero from '@/components/sections/PageHero';
 import Link from 'next/link';
 import globals from '/globals.json';
 
@@ -46,52 +46,25 @@ export default function OakdalePage() {
         { label: "Service Areas", href: "/service-areas" },
         { label: "Oakdale", href: "/service-areas/oakdale" }
       ]} />
-      {/* Hero Section */}
-      <section className="relative h-96 overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero/wrench-bg.webp"
-            height={1080}
-            width={1920}
-            alt="Oakdale plumber service area"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-blue-900 bg-opacity-60"></div>
-        </div>
-        
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center text-white">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Oakdale's Local Plumber
-            </h1>
-            <p className="text-xl mb-6">
-              Based right here in Oakdale, PA - Your trusted neighborhood plumbing experts
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={`tel:${globals.business_phone}`}
-                className="bg-red-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-red-700 transition-colors inline-flex items-center justify-center space-x-2"
-              >
-                <Phone className="h-6 w-6" />
-                <span>Call Now: {globals.business_phone}</span>
-              </a>
-              <Link 
-                href="/contact"
-                className="bg-orange-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-orange-600 transition-colors"
-              >
-                Schedule Service
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Serving Oakdale, PA"
+        title="Oakdale's"
+        highlight="Local Plumber"
+        subtitle="Based right here in Oakdale, PA - Your trusted neighborhood plumbing experts"
+        image="/images/redesign/van-home.webp"
+        imageAlt="Oakdale plumber service area"
+        callLabel="Call Now:"
+        secondary={{ href: '/contact', label: 'Schedule Service' }}
+        showBook={false}
+      />
 
       {/* Local Advantage */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">
+              <span className="eyebrow">Local service</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">
                 Your Local Oakdale Plumbing Company
               </h2>
               <p className="text-lg text-gray-700 mb-6">
@@ -100,10 +73,10 @@ export default function OakdalePage() {
                 you get with Matt Meyers Plumbing - we're based right here in Oakdale.
               </p>
               
-              <div className="bg-blue-50 p-6 rounded-lg mb-6">
+              <div className="bg-blue-50 p-6 rounded-2xl ring-1 ring-blue-100 mb-6">
                 <div className="flex items-center mb-3">
-                  <MapPin className="h-6 w-6 text-blue-600 mr-3" />
-                  <h3 className="font-bold text-gray-900">Our Oakdale Location</h3>
+                  <MapPin className="h-6 w-6 text-brand mr-3" />
+                  <h3 className="font-bold text-navy">Our Oakdale Location</h3>
                 </div>
                 <p className="text-gray-700">
                   <strong>Address:</strong> {globals.business_address}<br/>
@@ -117,8 +90,8 @@ export default function OakdalePage() {
               </div>
             </div>
             
-            <div className="bg-gray-50 p-8 rounded-lg">
-              <h3 className="text-xl font-bold mb-4 text-gray-900">Why Choose Local?</h3>
+            <div className="bg-gray-50 p-8 rounded-2xl ring-1 ring-gray-200">
+              <h3 className="text-xl font-extrabold mb-4 text-navy">Why Choose Local?</h3>
               <ul className="space-y-3">
                 {whyChooseUs.map((reason, index) => (
                   <li key={index} className="flex items-start">
@@ -135,16 +108,19 @@ export default function OakdalePage() {
       {/* Services */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
+          <div className="text-center">
+            <span className="eyebrow">What we do</span>
+          </div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">
             Complete Plumbing Services in Oakdale
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             {services.map((service, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+              <div key={index} className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 hover:shadow-lg transition-shadow">
                 <div className="flex items-center">
-                  <CheckCircle className="h-6 w-6 text-blue-600 mr-3 flex-shrink-0" />
-                  <h3 className="text-lg font-semibold text-gray-900">{service}</h3>
+                  <CheckCircle className="h-6 w-6 text-brand mr-3 flex-shrink-0" />
+                  <h3 className="text-lg font-bold text-navy">{service}</h3>
                 </div>
               </div>
             ))}
@@ -156,7 +132,7 @@ export default function OakdalePage() {
             </p>
             <Link 
               href="/services"
-              className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              className="btn btn-navy"
             >
               View All Services
             </Link>
@@ -165,19 +141,21 @@ export default function OakdalePage() {
       </section>
 
       {/* Emergency CTA */}
-      <section className="py-16 bg-red-600 text-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">
+      <section className="relative overflow-hidden py-16 md:py-20 bg-navy text-white">
+        <div aria-hidden="true" className="wrap-stripes absolute -right-24 top-0 h-full w-72 opacity-10" />
+        <div className="relative max-w-4xl mx-auto px-4 text-center">
+          <span className="eyebrow eyebrow-light">Emergency service</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">
             Plumbing Emergency in Oakdale?
           </h2>
-          <p className="text-xl mb-8">
+          <p className="text-xl mb-8 text-gray-200">
             Don't wait! We're just minutes away and available 24/7 for emergency plumbing service.
           </p>
           <a 
             href={`tel:${globals.business_phone}`}
-            className="bg-white text-red-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-red-50 transition-colors inline-flex items-center justify-center space-x-2"
+            className="btn btn-call text-lg"
           >
-            <Phone className="h-6 w-6" />
+            <Phone className="h-5 w-5" aria-hidden="true" />
             <span>Call Now: {globals.business_phone}</span>
           </a>
         </div>
@@ -186,34 +164,37 @@ export default function OakdalePage() {
       {/* Local Area Info */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
+          <div className="text-center">
+            <span className="eyebrow">Our community</span>
+          </div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">
             Serving Oakdale & Surrounding Communities
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <MapPin className="h-8 w-8 text-blue-600" />
+              <div className="bg-brand w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <MapPin className="h-8 w-8 text-white" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Oakdale Coverage</h3>
+              <h3 className="text-xl font-extrabold mb-2 text-navy">Oakdale Coverage</h3>
               <p className="text-gray-600">
                 Complete coverage throughout Oakdale, including residential neighborhoods and commercial districts.
               </p>
             </div>
             <div className="text-center">
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Clock className="h-8 w-8 text-blue-600" />
+              <div className="bg-brand w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Clock className="h-8 w-8 text-white" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Fast Response</h3>
+              <h3 className="text-xl font-extrabold mb-2 text-navy">Fast Response</h3>
               <p className="text-gray-600">
                 Being local means faster response times - usually within 30 minutes for emergency calls.
               </p>
             </div>
             <div className="text-center">
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle className="h-8 w-8 text-blue-600" />
+              <div className="bg-brand w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <CheckCircle className="h-8 w-8 text-white" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Local Knowledge</h3>
+              <h3 className="text-xl font-extrabold mb-2 text-navy">Local Knowledge</h3>
               <p className="text-gray-600">
                 We know Oakdale's infrastructure, common plumbing issues, and local building requirements.
               </p>

@@ -51,13 +51,16 @@ export default function Certifications({
   title = 'Licensed, Certified & Trusted',
   subtitle = 'Our credentials reflect our commitment to safe, code-compliant, professional work on every job.',
   items = DEFAULT_CERTS,
-  className = 'bg-white',
+  className = 'bg-gray-50',
 }) {
   return (
-    <section className={`py-14 border-y border-gray-100 ${className}`}>
+    <section className={`py-20 ${className}`}>
       <div className="max-w-7xl mx-auto px-4">
         {title && (
-          <h2 className="text-3xl font-bold text-center text-gray-900">{title}</h2>
+          <div className="text-center">
+            <span className="eyebrow">Credentials</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">{title}</h2>
+          </div>
         )}
         {subtitle && (
           <p className="text-center text-gray-600 mt-3 max-w-2xl mx-auto">{subtitle}</p>
@@ -67,8 +70,9 @@ export default function Certifications({
           {items.map(({ id, name, issuer, Icon, logo }) => (
             <div
               key={id}
-              className="flex flex-col items-center text-center p-5 rounded-lg border border-gray-100 hover:shadow-md transition-shadow"
+              className="group relative flex flex-col items-center overflow-hidden text-center p-6 rounded-2xl bg-white ring-1 ring-gray-200 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:ring-brand/40"
             >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-brand scale-x-0 origin-left transition-transform group-hover:scale-x-100" />
               <div
                 className={`h-20 w-20 flex items-center justify-center rounded-full mb-4 overflow-hidden ${
                   logo ? 'bg-white border border-gray-100 p-2' : 'bg-blue-50'

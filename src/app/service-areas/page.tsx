@@ -1,5 +1,5 @@
 import { MapPin, Phone, Clock } from 'lucide-react';
-import Image from 'next/image';
+import PageHero from '@/components/sections/PageHero';
 import ServiceAreaMap from '@/components/ui/ServiceAreaMap';
 import CTAButton from '@/components/ui/ctabtn';
 
@@ -103,44 +103,34 @@ export default function ServiceAreasPage() {
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative h-96 overflow-hidden">
-        <div className="absolute inset-0 transform-gpu">
-          <Image 
-            src="/images/hero/wrench-bg.webp" 
-            height={1080} 
-            width={1920}
-            alt="Service areas background"
-            className="w-full h-full object-cover scale-110 transform-gpu will-change-transform"
-          />
-        </div>
-        
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-7xl mx-auto px-4 text-center text-white">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Service Areas</h1>
-            <p className="text-xl max-w-2xl mx-auto">
-              Comprehensive plumbing services throughout western Pittsburgh and surrounding communities
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Serving Western Pittsburgh"
+        title="Our"
+        highlight="Service Areas"
+        subtitle="Comprehensive plumbing services throughout western Pittsburgh and surrounding communities"
+        image="/images/redesign/van-bridge-2.webp"
+        imageAlt="Service areas background"
+        callLabel="Call"
+        showBook={false}
+      />
 
       {/* Coverage Overview */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Comprehensive Service Coverage</h2>
+              <span className="eyebrow">Where we work</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Comprehensive Service Coverage</h2>
               <p className="text-lg text-gray-700 mb-6">
                 Based in Oakdale, Matt Meyers Plumbing provides exceptional service throughout 
                 western Pittsburgh and surrounding communities. Our strategic location ensures 
                 rapid response times and comprehensive coverage across the region.
               </p>
               
-              <div className="bg-blue-50 p-6 rounded-lg">
+              <div className="bg-blue-50 p-6 rounded-2xl ring-1 ring-blue-100">
                 <div className="flex items-center mb-3">
-                  <MapPin className="h-6 w-6 text-blue-600 mr-3" />
-                  <h3 className="font-bold text-gray-900">Service Coverage Area</h3>
+                  <MapPin className="h-6 w-6 text-brand mr-3" />
+                  <h3 className="font-bold text-navy">Service Coverage Area</h3>
                 </div>
                 <p className="text-gray-600">
                   From our Oakdale headquarters, we serve communities throughout western Pittsburgh, 
@@ -160,20 +150,23 @@ export default function ServiceAreasPage() {
       {/* Service Areas Grid */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
+          <div className="text-center">
+            <span className="eyebrow">Our communities</span>
+          </div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">
             Communities We Serve
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {serviceAreas.map((area, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
-                <h3 className="text-xl font-bold mb-2 text-gray-900">{area.name}</h3>
+              <div key={index} className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 hover:shadow-lg transition-shadow">
+                <h3 className="text-xl font-extrabold mb-2 text-navy">{area.name}</h3>
                 <p className="text-gray-600 text-sm mb-3">{area.description}</p>
                 <div className="flex items-center">
                   <span className={`inline-block w-3 h-3 rounded-full mr-2 ${
-                    area.coverage === 'Both locations' ? 'bg-purple-500' :
+                    area.coverage === 'Both locations' ? 'bg-navy' :
                     area.coverage === 'Primary hub' ? 'bg-red-500' :
-                    area.coverage === 'Moon Township area' ? 'bg-green-500' : 'bg-blue-500'
+                    area.coverage === 'Moon Township area' ? 'bg-green-500' : 'bg-brand'
                   }`}></span>
                   <span className="text-xs text-gray-500">{area.coverage}</span>
                 </div>
@@ -187,7 +180,7 @@ export default function ServiceAreasPage() {
               Contact us to discuss service availability in your location.
             </p>
             <div className="flex justify-center">
-              <CTAButton />
+              <CTAButton className="text-lg" />
             </div>
           </div>
         </div>
@@ -197,26 +190,33 @@ export default function ServiceAreasPage() {
       <section className="relative py-16 overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/images/vans/van-mockup.webp')" }}
+          style={{ backgroundImage: "url('/images/redesign/van-street-2.webp')" }}
         />
-        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }} />
+        <div className="absolute inset-0 bg-navy-deep/85" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 text-center text-white">
-          <h2 className="text-3xl font-bold mb-6">Fast Response Times Guaranteed</h2>
+          <span className="eyebrow eyebrow-light">Always nearby</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-10">Fast Response Times Guaranteed</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <Clock className="h-12 w-12 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">Emergency Service</h3>
-              <p>24/7 emergency response within our service areas</p>
+            <div className="rounded-2xl bg-white/5 p-8 ring-1 ring-white/10">
+              <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-xl bg-brand">
+                <Clock className="h-8 w-8" />
+              </span>
+              <h3 className="text-xl font-extrabold mb-2">Emergency Service</h3>
+              <p className="text-gray-300">24/7 emergency response within our service areas</p>
             </div>
-            <div>
-              <Phone className="h-12 w-12 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">Quick Response</h3>
-              <p>Same-day service available for most routine calls</p>
+            <div className="rounded-2xl bg-white/5 p-8 ring-1 ring-white/10">
+              <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-xl bg-brand">
+                <Phone className="h-8 w-8" />
+              </span>
+              <h3 className="text-xl font-extrabold mb-2">Quick Response</h3>
+              <p className="text-gray-300">Same-day service available for most routine calls</p>
             </div>
-            <div>
-              <MapPin className="h-12 w-12 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">Local Coverage</h3>
-              <p>Our central location ensures we're always nearby</p>
+            <div className="rounded-2xl bg-white/5 p-8 ring-1 ring-white/10">
+              <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-xl bg-brand">
+                <MapPin className="h-8 w-8" />
+              </span>
+              <h3 className="text-xl font-extrabold mb-2">Local Coverage</h3>
+              <p className="text-gray-300">Our central location ensures we're always nearby</p>
             </div>
           </div>
         </div>

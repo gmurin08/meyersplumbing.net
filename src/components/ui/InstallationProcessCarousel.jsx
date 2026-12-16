@@ -63,16 +63,16 @@ const InstallationProcessCarousel = ({ steps }) => {
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden">
       {/* Header with Step Counter and Auto-play Control */}
-      <div className="bg-red-600 text-white p-4">
+      <div className="bg-navy text-white p-4">
         <div className="flex justify-between items-center">
           <div>
             <h3 className="text-xl font-bold">Installation Process</h3>
-            <p className="text-red-200 text-sm">Step {currentStep + 1} of {steps.length}</p>
+            <p className="text-blue-200 text-sm">Step {currentStep + 1} of {steps.length}</p>
           </div>
           <div className="flex items-center space-x-4">
             <button
               onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-              className="bg-red-700 hover:bg-red-800 p-2 rounded-full transition-colors"
+              className="bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors"
               title={isAutoPlaying ? 'Pause auto-advance' : 'Resume auto-advance'}
             >
               {isAutoPlaying ? (
@@ -88,7 +88,7 @@ const InstallationProcessCarousel = ({ steps }) => {
       {/* Progress Bar */}
       <div className="bg-gray-200 h-1">
         <div 
-          className="bg-red-600 h-1 transition-all duration-300"
+          className="bg-brand h-1 transition-all duration-300"
           style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
         ></div>
       </div>
@@ -113,8 +113,8 @@ const InstallationProcessCarousel = ({ steps }) => {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-red-100">
-                    <span className="text-red-600 font-bold text-2xl md:text-4xl">{currentStepData.step}</span>
+                  <div className="w-full h-full flex items-center justify-center bg-blue-100">
+                    <span className="text-blue-600 font-bold text-2xl md:text-4xl">{currentStepData.step}</span>
                   </div>
                 )}
               </div>
@@ -129,7 +129,7 @@ const InstallationProcessCarousel = ({ steps }) => {
               <div className="space-y-1 md:space-y-2">
                 {currentStepData.details.slice(0, 4).map((detail, index) => (
                   <div key={index} className="flex items-start">
-                    <CheckCircle className="h-3 w-3 md:h-4 md:w-4 text-red-500 mr-2 md:mr-3 mt-0.5 flex-shrink-0" />
+                    <CheckCircle className="h-3 w-3 md:h-4 md:w-4 text-blue-500 mr-2 md:mr-3 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-600 text-xs md:text-sm">{detail}</span>
                   </div>
                 ))}
@@ -141,9 +141,9 @@ const InstallationProcessCarousel = ({ steps }) => {
               </div>
 
               {/* Duration Badge */}
-              <div className="mt-3 md:mt-4 inline-flex items-center bg-red-50 border border-red-200 rounded-full px-3 md:px-4 py-1 md:py-2">
-                <Clock className="h-3 w-3 md:h-4 md:w-4 text-red-600 mr-1 md:mr-2" />
-                <span className="text-red-700 font-medium text-xs md:text-sm">{currentStepData.duration}</span>
+              <div className="mt-3 md:mt-4 inline-flex items-center bg-blue-50 border border-blue-200 rounded-full px-3 md:px-4 py-1 md:py-2">
+                <Clock className="h-3 w-3 md:h-4 md:w-4 text-blue-600 mr-1 md:mr-2" />
+                <span className="text-blue-700 font-medium text-xs md:text-sm">{currentStepData.duration}</span>
               </div>
             </div>
           </div>
@@ -170,9 +170,9 @@ const InstallationProcessCarousel = ({ steps }) => {
                 onClick={() => goToStep(index)}
                 className={`w-3 h-3 rounded-full transition-all duration-200 ${
                   index === currentStep
-                    ? 'bg-red-600 transform scale-125'
+                    ? 'bg-brand transform scale-125'
                     : index < currentStep
-                    ? 'bg-red-300'
+                    ? 'bg-blue-300'
                     : 'bg-gray-300 hover:bg-gray-400'
                 }`}
                 title={`Step ${index + 1}: ${steps[index].title}`}

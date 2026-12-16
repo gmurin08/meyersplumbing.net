@@ -1,10 +1,9 @@
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { Flame, Thermometer, CheckCircle, Clock, Shield, Wrench, Phone, Zap, Gauge, FileCheck } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from '/globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Water Heater Installation Pittsburgh | Tank & Tankless',
@@ -102,49 +101,26 @@ export default function WaterHeaterInstallationPage() {
       <ServiceSchema serviceName="Water Heater Installation" serviceDescription="Professional water heater installation and replacement services in Pittsburgh PA. Tank, tankless, and hybrid options with full permit handling." serviceUrl="/services/water-heater-installation" />
 
       {/* Hero Section */}
-      <section className="relative h-96 bg-gradient-to-r from-blue-900 to-cyan-700 text-white">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero/wrench-bg.webp"
-            alt="Water heater installation service in Pittsburgh"
-            fill
-            className="object-cover opacity-30"
-            sizes="100vw"
-            priority
-          />
-        </div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Flame className="h-12 w-12 text-cyan-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Water Heater Installation</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              Time for a new water heater? We install tank, tankless, and hybrid systems throughout Pittsburgh. Licensed plumbers, proper permits, and quality you can count on.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`tel:${globals.business_phone}`}
-                className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-600 transition-colors"
-              >
-                Call Now: {globals.business_phone}
-              </a>
-              <Link
-                href="/contact"
-                className="bg-white text-cyan-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule Service
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pittsburgh Water Heater Installation"
+        title="Water Heater"
+        highlight="Installation"
+        subtitle="Time for a new water heater? We install tank, tankless, and hybrid systems throughout Pittsburgh. Licensed plumbers, proper permits, and quality you can count on."
+        icon={Flame}
+        callLabel="Call Now:"
+        secondary={{ href: '/contact', label: 'Schedule Service' }}
+        showBook
+        image="/images/redesign/water-heater-hero.webp"
+        imageAlt="New water heater installed by M. Meyers Plumbing"
+      />
 
       {/* When to Replace */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">When Should You Replace Your Water Heater?</h2>
+          <div className="text-center">
+            <span className="eyebrow">Signs it's time</span>
+          </div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">When Should You Replace Your Water Heater?</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Most water heaters last 8-12 years. If yours is showing any of these signs, it may be time for a new one rather than another repair.
           </p>
@@ -157,14 +133,14 @@ export default function WaterHeaterInstallationPage() {
               "Your energy bills have been climbing steadily",
               "You are not getting enough hot water for your household"
             ].map((sign, index) => (
-              <div key={index} className="flex items-start bg-gray-50 p-4 rounded-lg">
-                <CheckCircle className="h-5 w-5 text-cyan-500 mr-3 mt-0.5 flex-shrink-0" />
+              <div key={index} className="flex items-start bg-gray-50 p-4 rounded-2xl ring-1 ring-gray-200">
+                <CheckCircle className="h-5 w-5 text-brand mr-3 mt-0.5 flex-shrink-0" />
                 <span className="text-gray-700">{sign}</span>
               </div>
             ))}
           </div>
           <p className="text-center text-gray-600 mt-8">
-            Not sure if your unit needs repair instead? Visit our <Link href="/services/water-heater-repair" className="text-cyan-600 hover:underline font-semibold">water heater repair</Link> page for more guidance.
+            Not sure if your unit needs repair instead? Visit our <Link href="/services/water-heater-repair" className="text-brand-dark hover:underline font-semibold">water heater repair</Link> page for more guidance.
           </p>
         </div>
       </section>
@@ -172,17 +148,20 @@ export default function WaterHeaterInstallationPage() {
       {/* Types We Install */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Types of Water Heaters We Install</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">What we install</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Types of Water Heaters We Install</h2>
+          </div>
           <div className="space-y-12">
             {heaterTypes.map((heater, index) => (
-              <div key={index} className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+              <div key={index} className="bg-white rounded-2xl ring-1 ring-gray-200 overflow-hidden">
                 <div className="p-8">
                   <div className="flex items-center mb-6">
-                    <div className="bg-cyan-100 p-4 rounded-full mr-4">
-                      <heater.icon className="h-8 w-8 text-cyan-600" />
+                    <div className="bg-blue-100 p-4 rounded-2xl mr-4">
+                      <heater.icon className="h-8 w-8 text-brand-dark" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold text-gray-900">{heater.type}</h3>
+                      <h3 className="text-2xl font-bold text-navy">{heater.type}</h3>
                       <p className="text-gray-500">Capacity: {heater.capacity} &bull; Lifespan: {heater.lifespan}</p>
                     </div>
                   </div>
@@ -221,13 +200,16 @@ export default function WaterHeaterInstallationPage() {
       {/* Sizing Guide */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Water Heater Sizing Guide</h2>
+          <div className="text-center">
+            <span className="eyebrow">Sizing guide</span>
+          </div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Water Heater Sizing Guide</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Picking the right size is critical. Too small and you will run out of hot water. Too large and you are wasting energy every month.
           </p>
           <div className="max-w-2xl mx-auto">
-            <div className="bg-gray-50 rounded-lg overflow-hidden border border-gray-200">
-              <div className="grid grid-cols-3 bg-cyan-700 text-white font-bold text-sm">
+            <div className="bg-gray-50 rounded-2xl overflow-hidden ring-1 ring-gray-200">
+              <div className="grid grid-cols-3 bg-navy text-white font-bold text-sm">
                 <div className="p-4">Household Size</div>
                 <div className="p-4">Tank Size</div>
                 <div className="p-4">Tankless Flow Rate</div>
@@ -247,15 +229,18 @@ export default function WaterHeaterInstallationPage() {
       {/* Installation Process */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Our Installation Process</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Our process</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Our Installation Process</h2>
+          </div>
           <div className="max-w-3xl mx-auto space-y-6">
             {installProcess.map((item, index) => (
               <div key={index} className="flex items-start">
-                <div className="bg-cyan-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0 mr-4 mt-1">
+                <div className="bg-navy text-white rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0 mr-4 mt-1">
                   {item.step}
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-lg">{item.title}</h3>
+                  <h3 className="font-bold text-navy text-lg">{item.title}</h3>
                   <p className="text-gray-700">{item.description}</p>
                 </div>
               </div>
@@ -267,10 +252,10 @@ export default function WaterHeaterInstallationPage() {
       {/* Permits & Code */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="max-w-3xl mx-auto bg-blue-50 border border-blue-200 rounded-lg p-8">
+          <div className="max-w-3xl mx-auto bg-blue-50 ring-1 ring-blue-200 rounded-2xl p-8">
             <div className="flex items-center mb-4">
-              <FileCheck className="h-8 w-8 text-blue-600 mr-3" />
-              <h2 className="text-2xl font-bold text-gray-900">Permits &amp; Code Compliance in Pennsylvania</h2>
+              <FileCheck className="h-8 w-8 text-brand-dark mr-3" />
+              <h2 className="text-2xl md:text-3xl font-extrabold text-navy">Permits &amp; Code Compliance in Pennsylvania</h2>
             </div>
             <p className="text-gray-700 mb-4">
               Water heater installation in Allegheny County requires proper permits and must meet Pennsylvania Uniform Construction Code standards. This is not something you want to cut corners on.
@@ -301,23 +286,23 @@ export default function WaterHeaterInstallationPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-gray-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready for a New Water Heater?</h2>
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Ready for a New Water Heater?</h2>
           <p className="text-xl mb-8">
             {globals.business_name} makes water heater installation easy. Expert sizing advice, professional installation, and we handle the permits. Serving Pittsburgh, {globals.business_city}, and all surrounding communities.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
             <Link
               href="/contact"
-              className="bg-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              style={{ color: globals.primary_color }}
+              className="btn btn-brand text-lg"
             >
               Schedule Service
             </Link>
             <a
               href={`tel:${globals.business_phone}`}
-              className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-400 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </a>

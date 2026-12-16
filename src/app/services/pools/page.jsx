@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from 'globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Pool Installation Pittsburgh PA | Swimming Pool Contractor Oakdale, Moon Township',
@@ -301,57 +301,26 @@ export default function PoolsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       {/* Hero Section */}
-      <section className="relative h-129 text-white">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image 
-            src="/images/pools/pool_1.webp"
-            alt="Beautiful pool installation showcase"
-            fill
-            className="object-cover"
-            priority
-            sizes="100vw"
-          />
-        </div>
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/70 to-cyan-500/70"></div>
-        {/* Additional darkening for text readability */}
-        <div className="absolute inset-0 bg-black/30"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Waves className="h-12 w-12 text-cyan-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold drop-shadow-lg">Pool Installation Pittsburgh PA</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6 drop-shadow-lg">
-              Your complete pool installation solution. From excavation to your first swim, we handle every step of creating your backyard oasis.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={`tel:${globals.business_phone}`}
-                className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-600 transition-colors shadow-lg"
-              >
-                Call for Consultation: {globals.business_phone}
-              </a>
-              <Link 
-                href="/contact"
-                className="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors shadow-lg"
-              >
-                Schedule Service
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pool Installation & Plumbing"
+        title="Pool Installation"
+        highlight="Pittsburgh PA"
+        subtitle="Your complete pool installation solution. From excavation to your first swim, we handle every step of creating your backyard oasis."
+        icon={Waves}
+        image="/images/pools/pool_1.webp"
+        imageAlt="Beautiful pool installation showcase"
+        callLabel="Call for Consultation:"
+        secondary={{ href: '/contact', label: 'Schedule Service' }}
+        showBook
+      />
 
       {/* Summer Ready Banner with Local Areas */}
-      <section className="py-6 bg-gradient-to-r from-yellow-400 to-orange-400 text-white">
+      <section className="py-6 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <div className="flex items-center justify-center space-x-4">
-            <Sun className="h-6 w-6" />
+            <Sun className="h-6 w-6 text-brand" />
             <p className="font-bold">NOW BOOKING POOL INSTALLATIONS in Pittsburgh, Oakdale, Moon Township & Robinson Township!</p>
-            <Sun className="h-6 w-6" />
+            <Sun className="h-6 w-6 text-brand" />
           </div>
         </div>
       </section>
@@ -361,7 +330,8 @@ export default function PoolsPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Pittsburgh's Complete Pool Installation Service</h2>
+              <span className="eyebrow">Why Meyers</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Pittsburgh's Complete Pool Installation Service</h2>
               <p className="text-gray-700 mb-4">
                 Serving Pittsburgh, Oakdale, Moon Township, Robinson Township, and surrounding areas, Matt Meyers Plumbing brings professional pool installation to Western Pennsylvania. Pool installation is a natural extension of our excavation and plumbing expertise.
               </p>
@@ -371,13 +341,13 @@ export default function PoolsPage() {
               <p className="text-gray-700 mb-6">
                 Our master plumbers ensure your pool's circulation, filtration, and heating systems are installed perfectly, while our excavation experts prepare your site with precision. The result? A beautiful pool installed efficiently and built to last.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4">
+              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl">
                 <p className="text-blue-800 font-medium">
                   <strong>Why Choose a Plumbing Company for Your Pool?</strong> Pool systems are essentially complex plumbing projects. Who better to install them than master plumbers who understand water flow, pressure, and system integration?
                 </p>
               </div>
             </div>
-            <div className="relative h-96 rounded-lg overflow-hidden">
+            <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5">
               <Image 
                 src="/images/pools/pool_1.webp"
                 alt="Professional pool installation by Matt Meyers Plumbing"
@@ -393,13 +363,14 @@ export default function PoolsPage() {
       {/* Our Services */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Complete Pool Installation Services</h2>
+          <div className="text-center"><span className="eyebrow">What we do</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Complete Pool Installation Services</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             We manage every aspect of your pool installation project, ensuring seamless coordination and exceptional results.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {poolServices.map((service, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg shadow-md">
+              <div key={index} className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
                 <div className="flex items-start space-x-4">
                   <div className="bg-blue-100 p-3 rounded-full flex-shrink-0">
                     <service.icon className="h-6 w-6 text-blue-600" />
@@ -426,13 +397,13 @@ export default function PoolsPage() {
       {/* Pool Styles & Options */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Pool Styles & Design Options</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Pool Styles & Design Options</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             We work with quality manufacturers to bring you a variety of pool styles. Whether you want a classic family pool or a modern showpiece, we'll help you find the perfect fit.
           </p>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {poolFeatures.map((feature, index) => (
-              <div key={index} className="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+              <div key={index} className="bg-gray-50 rounded-2xl overflow-hidden ring-1 ring-gray-200 shadow-lg hover:shadow-xl transition-shadow">
                 <div className="relative h-48">
                   <Image 
                     src={feature.image}
@@ -471,9 +442,9 @@ export default function PoolsPage() {
               </div>
             ))}
           </div>
-          <div className="mt-12 bg-amber-50 border border-amber-200 rounded-lg p-6">
+          <div className="mt-12 bg-blue-50 ring-1 ring-blue-100 rounded-2xl p-6">
             <div className="flex items-start space-x-3">
-              <Sparkles className="h-6 w-6 text-amber-600 flex-shrink-0 mt-1" />
+              <Sparkles className="h-6 w-6 text-blue-600 flex-shrink-0 mt-1" />
               <div>
                 <h3 className="font-bold text-gray-900 mb-2">Customization Available</h3>
                 <p className="text-gray-700 text-sm">
@@ -487,17 +458,18 @@ export default function PoolsPage() {
       </section>
 
       {/* Installation Process */}
-      <section className="py-16 bg-gradient-to-br from-blue-50 to-cyan-50">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Our Installation Process</h2>
+          <div className="text-center"><span className="eyebrow">Our process</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Our Installation Process</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             A systematic approach ensures your pool is installed efficiently and built to last for generations.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {processSteps.map((step, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg shadow-md">
+              <div key={index} className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
                 <div className="flex items-center mb-4">
-                  <div className="bg-blue-500 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                  <div className="bg-navy text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
                     {step.step}
                   </div>
                   <h3 className="font-bold text-lg text-gray-900">{step.title}</h3>
@@ -513,7 +485,7 @@ export default function PoolsPage() {
       {/* Why Choose Us */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Why Choose Matt Meyers Plumbing for Your Pool?</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Why Choose Matt Meyers Plumbing for Your Pool?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {whyChooseUs.map((item, index) => (
               <div key={index} className="text-center">
@@ -531,13 +503,13 @@ export default function PoolsPage() {
       {/* Gallery */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Our Recent Pool Projects</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Our Recent Pool Projects</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Take a look at some of the beautiful pools we've installed this summer. Each project showcases our attention to detail and commitment to quality.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {galleryImages.slice(0, 6).map((image, index) => (
-              <div key={index} className="relative h-64 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+              <div key={index} className="relative h-64 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
                 <Image 
                   src={image.src}
                   alt={image.alt}
@@ -552,11 +524,12 @@ export default function PoolsPage() {
       </section>
 
       {/* Service Benefits */}
-      <section className="py-16 bg-blue-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6">The Complete Pool Solution</h2>
+              <span className="eyebrow eyebrow-light">The Meyers difference</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6">The Complete Pool Solution</h2>
               <div className="space-y-4">
                 <div className="flex items-start">
                   <CheckCircle className="h-6 w-6 text-green-400 mr-3 flex-shrink-0 mt-0.5" />
@@ -595,7 +568,7 @@ export default function PoolsPage() {
                 </div>
               </div>
             </div>
-            <div className="relative h-96 rounded-lg overflow-hidden">
+            <div className="relative h-96 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10">
               <Image 
                 src="/images/pools/pool_7.webp"
                 alt="Beautiful finished pool installation"
@@ -609,14 +582,14 @@ export default function PoolsPage() {
       </section>
 
       {/* Local Service Areas */}
-      <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Pool Installation Service Areas in Western PA</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Pool Installation Service Areas in Western PA</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             We proudly serve Pittsburgh and surrounding communities with professional pool installation services. Licensed, insured, and locally owned.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <div className="flex items-center mb-4">
                 <MapPin className="h-6 w-6 text-blue-600 mr-2" />
                 <h3 className="font-bold text-lg text-gray-900">North Areas</h3>
@@ -628,7 +601,7 @@ export default function PoolsPage() {
                 <li>• Inground Pools Coraopolis PA</li>
               </ul>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <div className="flex items-center mb-4">
                 <MapPin className="h-6 w-6 text-blue-600 mr-2" />
                 <h3 className="font-bold text-lg text-gray-900">South Areas</h3>
@@ -640,7 +613,7 @@ export default function PoolsPage() {
                 <li>• Inground Pools Bethel Park PA</li>
               </ul>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <div className="flex items-center mb-4">
                 <MapPin className="h-6 w-6 text-blue-600 mr-2" />
                 <h3 className="font-bold text-lg text-gray-900">West Areas</h3>
@@ -670,8 +643,8 @@ export default function PoolsPage() {
       {/* Maintenance & Support */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-8 rounded-lg">
-            <h2 className="text-3xl font-bold text-center mb-8 text-gray-900">Ongoing Support & Maintenance</h2>
+          <div className="bg-gray-50 ring-1 ring-gray-200 p-8 rounded-2xl">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-8 text-navy">Ongoing Support & Maintenance</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="text-center">
                 <Droplets className="h-12 w-12 text-blue-600 mx-auto mb-4" />
@@ -696,25 +669,25 @@ export default function PoolsPage() {
       {/* FAQ Section */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Frequently Asked Questions</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Frequently Asked Questions</h2>
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <h3 className="font-bold text-lg mb-2 text-gray-900">How long does pool installation take in Pittsburgh PA?</h3>
               <p className="text-gray-700">In the Pittsburgh area, pool installation typically takes 1-8 weeks depending on the type of pool and weather conditions. Fiberglass pools in Oakdale or Moon Township can be installed in 1-2 weeks, while custom gunite pools may take 6-8 weeks.</p>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <h3 className="font-bold text-lg mb-2 text-gray-900">Do you handle permits in Allegheny County?</h3>
               <p className="text-gray-700">Yes, we handle all necessary permits and inspections for pools in Pittsburgh, Oakdale, Moon Township, and throughout Allegheny County. Our team is familiar with local township requirements and ensures your pool meets all Pennsylvania codes and regulations.</p>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <h3 className="font-bold text-lg mb-2 text-gray-900">What's included in your installation?</h3>
               <p className="text-gray-700">Our complete installation includes excavation, pool shell/liner installation, all plumbing and equipment, electrical coordination, decking, and final inspection. We handle everything except electrical work (we coordinate with licensed electricians).</p>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <h3 className="font-bold text-lg mb-2 text-gray-900">Can you work with my pool manufacturer?</h3>
               <p className="text-gray-700">We work with several quality pool manufacturers and can likely work with your preferred supplier. We'll ensure compatibility and maintain all manufacturer warranties.</p>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <h3 className="font-bold text-lg mb-2 text-gray-900">What makes you different from other pool contractors?</h3>
               <p className="text-gray-700">As master plumbers with excavation expertise, we handle everything in-house. No subcontractors means better coordination, consistent quality, and one point of contact throughout your project.</p>
             </div>
@@ -723,27 +696,28 @@ export default function PoolsPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-gradient-to-r from-blue-600 to-cyan-500 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready for Your Pittsburgh Area Pool Installation?</h2>
+          <span className="eyebrow eyebrow-light">Get on the schedule</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Ready for Your Pittsburgh Area Pool Installation?</h2>
           <p className="text-xl mb-8">
             Serving Oakdale, Moon Township, Robinson Township, Mt. Lebanon, and all of Greater Pittsburgh. Let's create the perfect pool for your Western PA home.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               href="/contact"
-              className="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
+              className="btn btn-ghost text-lg"
             >
               Schedule Your Pittsburgh Pool Project
             </Link>
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-400 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </a>
           </div>
-          <p className="text-sm mt-6 text-cyan-100">
+          <p className="text-sm mt-6 text-blue-100">
             Licensed PA Contractor • Serving Allegheny County • Local Family Owned • Full Warranty
           </p>
         </div>

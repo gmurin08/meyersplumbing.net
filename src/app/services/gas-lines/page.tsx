@@ -5,7 +5,7 @@ import Link from 'next/link';
 import InstallationProcessCarousel from '@/components/ui/InstallationProcessCarousel';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from 'globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Gas Line Installation & Repair Services - Pittsburgh & Oakdale PA | Licensed Gas Fitters',
@@ -70,7 +70,7 @@ export default function GasLinesPage() {
     {
       service: "Emergency Gas Services",
       icon: AlertTriangle,
-      image: "/images/svc/emergency.webp", // Add your image URL here
+      image: "/images/redesign/emergency-detail.webp",
       description: "24/7 emergency response for gas leaks and safety concerns",
       features: [
         "Immediate emergency response",
@@ -411,58 +411,25 @@ export default function GasLinesPage() {
       ]} />
       <ServiceSchema serviceName="Gas Line Installation & Repair" serviceDescription="Licensed gas line installation, repair, and leak detection services for residential and commercial properties." serviceUrl="/services/gas-lines" />
       {/* Hero Section */}
-      <section className="relative h-96 bg-gradient-to-r from-red-900 to-orange-700 text-white">
-        {/* Background Image - Add heroImage property to enable */}
-        {true && ( // Change to true and add heroImage when ready
-          <div className="absolute inset-0">
-            <Image 
-              src="/images/hero/gas-lines-hero.webp" // Replace with actual image path
-              alt="Professional gas line installation"
-              fill
-              className="object-cover"
-              sizes="100vw"
-            />
-          </div>
-        )}
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-red-900/80 to-orange-700/80"></div>
-        {/* Dark Overlay for better text contrast */}
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Flame className="h-12 w-12 text-orange-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Gas Line Services</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              Professional gas line installation, repair, and emergency services. Safety, reliability, and code compliance guaranteed.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={`tel:${globals.business_phone}`}
-                className="bg-red-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-red-600 transition-colors"
-              >
-                Emergency: {globals.business_phone}
-              </a>
-              <Link 
-                href="/contact"
-                className="bg-white text-red-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule Service
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Licensed Gas Fitters"
+        title="Gas Line Services"
+        subtitle="Professional gas line installation, repair, and emergency services. Safety, reliability, and code compliance guaranteed."
+        icon={Flame}
+        image="/images/redesign/gas-hero.webp"
+        imageAlt="Professional gas line installation"
+        callLabel="Emergency:"
+        secondary={{ href: '/contact', label: 'Schedule Service' }}
+        showBook
+      />
 
       {/* Emergency Alert Banner */}
-      <section className="py-4 bg-red-600 text-white">
+      <section className="py-4 bg-alert text-white">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <div className="flex items-center justify-center space-x-4">
-            <AlertTriangle className="h-6 w-6 text-red-300" />
+            <AlertTriangle className="h-6 w-6 text-yellow-300" />
             <p className="font-bold">GAS EMERGENCY? Call {globals.business_phone} • Available 24/7 • Licensed & Insured</p>
-            <AlertTriangle className="h-6 w-6 text-red-300" />
+            <AlertTriangle className="h-6 w-6 text-yellow-300" />
           </div>
         </div>
       </section>
@@ -470,13 +437,14 @@ export default function GasLinesPage() {
       {/* Warning Signs Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Know the Warning Signs</h2>
+          <div className="text-center"><span className="eyebrow">Safety first</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Know the Warning Signs</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Gas leaks can be dangerous. Recognize these warning signs and call us immediately if you notice any of them.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {warningSignsData.map((category, index) => (
-              <div key={index} className={`p-6 rounded-lg border-l-4 ${
+              <div key={index} className={`p-6 rounded-2xl border-l-4 ${
                 category.color === 'red' ? 'bg-red-50 border-red-500' :
                 category.color === 'orange' ? 'bg-orange-50 border-orange-500' :
                 'bg-yellow-50 border-yellow-500'
@@ -507,12 +475,12 @@ export default function GasLinesPage() {
             ))}
           </div>
           <div className="text-center">
-            <div className="bg-white border border-red-300 rounded-lg p-6 max-w-2xl mx-auto">
+            <div className="bg-white border border-red-300 rounded-2xl p-6 max-w-2xl mx-auto">
               <h3 className="font-bold text-red-800 mb-2">If You Detect Gas:</h3>
               <p className="text-red-700 mb-4">Leave immediately, call 911, then call us.</p>
               <a 
                 href={`tel:${globals.business_phone}`}
-                className="bg-red-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-red-700 transition-colors"
+                className="btn btn-call"
               >
                 Emergency Line: {globals.business_phone}
               </a>
@@ -524,13 +492,14 @@ export default function GasLinesPage() {
       {/* Services Overview */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Our Gas Line Services</h2>
+          <div className="text-center"><span className="eyebrow">What we do</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Our Gas Line Services</h2>
           
           {gasLineServices.map((service, index) => (
             <div key={index} className="mb-16 last:mb-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className={`${index % 2 === 0 ? 'order-1 lg:order-1' : 'order-1 lg:order-2'}`}>
-                  <div className="relative bg-gray-200 rounded-lg h-80 overflow-hidden">
+                  <div className="relative bg-gray-200 rounded-2xl h-80 overflow-hidden shadow-xl ring-1 ring-black/5">
                     {service.image ? (
                       <Image 
                         src={service.image}
@@ -541,7 +510,7 @@ export default function GasLinesPage() {
                       />
                     ) : (
                       <div className="h-full flex items-center justify-center">
-                        <div className="text-center text-orange-600">
+                        <div className="text-center text-blue-600">
                           <service.icon className="h-16 w-16 mx-auto mb-4" />
                           <p className="text-lg font-medium">{service.service}</p>
                           <p className="text-sm">Professional gas line services</p>
@@ -552,8 +521,8 @@ export default function GasLinesPage() {
                 </div>
                 <div className={`${index % 2 === 0 ? 'order-2 lg:order-2' : 'order-2 lg:order-1'}`}>
                   <div className="flex items-center mb-6">
-                    <div className="bg-red-100 p-4 rounded-full mr-4">
-                      <service.icon className="h-8 w-8 text-red-600" />
+                    <div className="bg-blue-50 ring-1 ring-blue-100 p-4 rounded-full mr-4">
+                      <service.icon className="h-8 w-8 text-blue-600" />
                     </div>
                     <div>
                       <h3 className="text-2xl font-bold text-gray-900">{service.service}</h3>
@@ -563,11 +532,11 @@ export default function GasLinesPage() {
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
-                      <h4 className="font-semibold text-red-600 mb-3">Service Features:</h4>
+                      <h4 className="font-semibold text-navy mb-3">Service Features:</h4>
                       <ul className="space-y-2">
                         {service.features.map((feature, featureIndex) => (
                           <li key={featureIndex} className="flex items-start">
-                            <CheckCircle className="h-4 w-4 text-red-500 mr-2 mt-0.5 flex-shrink-0" />
+                            <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
                             <span className="text-gray-700 text-sm">{feature}</span>
                           </li>
                         ))}
@@ -586,14 +555,14 @@ export default function GasLinesPage() {
                     </div>
                   </div>
                   
-                  <div className="bg-white p-4 rounded-lg border border-red-200">
+                  <div className="bg-white p-4 rounded-2xl ring-1 ring-gray-200">
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div>
-                        <p className="font-medium text-red-700">Timeline:</p>
+                        <p className="font-medium text-navy">Timeline:</p>
                         <p className="text-gray-700">{service.timeline}</p>
                       </div>
                       <div>
-                        <p className="font-medium text-red-700">Warranty:</p>
+                        <p className="font-medium text-navy">Warranty:</p>
                         <p className="text-gray-700">{service.warranty}</p>
                       </div>
                     </div>
@@ -608,13 +577,13 @@ export default function GasLinesPage() {
       {/* Safety Features */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Safety is Our Top Priority</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Safety is Our Top Priority</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {safetyFeatures.map((feature, index) => (
-              <div key={index} className="bg-gray-50 p-8 rounded-lg">
+              <div key={index} className="bg-gray-50 p-8 rounded-2xl ring-1 ring-gray-200">
                 <div className="flex items-center mb-6">
-                  <div className="bg-red-100 p-4 rounded-full mr-4">
-                    <feature.icon className="h-8 w-8 text-red-600" />
+                  <div className="bg-blue-50 ring-1 ring-blue-100 p-4 rounded-full mr-4">
+                    <feature.icon className="h-8 w-8 text-blue-600" />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-gray-900">{feature.feature}</h3>
@@ -624,7 +593,7 @@ export default function GasLinesPage() {
                 <ul className="space-y-2">
                   {feature.details.map((detail, detailIndex) => (
                     <li key={detailIndex} className="flex items-start">
-                      <Shield className="h-4 w-4 text-red-500 mr-2 mt-0.5 flex-shrink-0" />
+                      <Shield className="h-4 w-4 text-brand mr-2 mt-0.5 flex-shrink-0" />
                       <span className="text-gray-700 text-sm">{detail}</span>
                     </li>
                   ))}
@@ -639,7 +608,7 @@ export default function GasLinesPage() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Installation Process</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-navy mb-4">Our Installation Process</h2>
             <p className="text-xl text-gray-600">Experience our step-by-step professional gas line installation process</p>
           </div>
           <InstallationProcessCarousel steps={installationProcess} />
@@ -649,10 +618,10 @@ export default function GasLinesPage() {
       {/* Materials Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Gas Line Materials We Use</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Gas Line Materials We Use</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {gasLineMaterials.map((material, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+              <div key={index} className="bg-gray-50 p-6 rounded-2xl border border-gray-200">
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{material.material}</h3>
                 <p className="text-gray-700 mb-4">{material.description}</p>
                 
@@ -702,10 +671,10 @@ export default function GasLinesPage() {
       {/* Appliance Connections */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Appliance Connection Services</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Appliance Connection Services</h2>
           <div className="space-y-6">
             {applianceConnections.map((appliance, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg border border-gray-200">
+              <div key={index} className="bg-white p-6 rounded-2xl border border-gray-200">
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
                   <div>
                     <h3 className="font-bold text-gray-900 mb-2">{appliance.appliance}</h3>
@@ -735,10 +704,10 @@ export default function GasLinesPage() {
       {/* Emergency Procedures */}
       <section className="py-16 bg-red-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Gas Emergency Procedures</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Gas Emergency Procedures</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {emergencySteps.map((emergency, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg border-l-4 border-red-500">
+              <div key={index} className="bg-white p-6 rounded-2xl border-l-4 border-red-500">
                 <div className="flex items-center mb-4">
                   <emergency.icon className="h-8 w-8 text-red-600 mr-3" />
                   <div>
@@ -764,11 +733,11 @@ export default function GasLinesPage() {
             ))}
           </div>
           <div className="text-center mt-12">
-            <div className="bg-white border-2 border-red-500 rounded-lg p-6 max-w-lg mx-auto">
+            <div className="bg-white border-2 border-red-500 rounded-2xl p-6 max-w-lg mx-auto">
               <h3 className="font-bold text-red-800 text-lg mb-4">24/7 Emergency Response</h3>
               <a 
                 href={`tel:${globals.business_phone}`}
-                className="bg-red-600 text-white px-8 py-4 rounded-lg text-xl font-bold hover:bg-red-700 transition-colors block"
+                className="btn btn-call w-full text-xl"
               >
                 {globals.business_phone}
               </a>
@@ -781,10 +750,10 @@ export default function GasLinesPage() {
       {/* Cost Information */}
       {/* <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Gas Line Service Pricing</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Gas Line Service Pricing</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {costFactors.map((factor, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+              <div key={index} className="bg-gray-50 p-6 rounded-2xl border border-gray-200">
                 <h3 className="font-bold text-gray-900 mb-4">{factor.factor}</h3>
                 <ul className="space-y-2">
                   {factor.details.map((detail, detailIndex) => (
@@ -825,9 +794,9 @@ export default function GasLinesPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
-              <div className="relative bg-gray-200 rounded-lg h-96 overflow-hidden">
+              <div className="relative bg-gray-200 rounded-2xl h-96 overflow-hidden shadow-xl ring-1 ring-black/5">
                 <Image 
-                  src="/images/svc/maintenance.webp" // Add your image URL here
+                  src="/images/redesign/gas-detail.webp"
                   alt="Gas line maintenance and safety inspection"
                   fill
                   className="object-cover"
@@ -836,14 +805,15 @@ export default function GasLinesPage() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Gas Line Maintenance & Safety</h2>
+              <span className="eyebrow">Homeowner tips</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Gas Line Maintenance & Safety</h2>
               <p className="text-gray-700 mb-8">
                 Regular maintenance and awareness are key to gas line safety. Here&apos;s what every property owner should know.
               </p>
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="bg-red-100 p-3 rounded-full flex-shrink-0">
-                    <Eye className="h-6 w-6 text-red-600" />
+                  <div className="bg-blue-50 ring-1 ring-blue-100 p-3 rounded-full flex-shrink-0">
+                    <Eye className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Annual Inspections</h3>
@@ -851,8 +821,8 @@ export default function GasLinesPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-red-100 p-3 rounded-full flex-shrink-0">
-                    <Shield className="h-6 w-6 text-red-600" />
+                  <div className="bg-blue-50 ring-1 ring-blue-100 p-3 rounded-full flex-shrink-0">
+                    <Shield className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Appliance Maintenance</h3>
@@ -860,8 +830,8 @@ export default function GasLinesPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-red-100 p-3 rounded-full flex-shrink-0">
-                    <AlertTriangle className="h-6 w-6 text-red-600" />
+                  <div className="bg-blue-50 ring-1 ring-blue-100 p-3 rounded-full flex-shrink-0">
+                    <AlertTriangle className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Know Your Shutoffs</h3>
@@ -869,8 +839,8 @@ export default function GasLinesPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-red-100 p-3 rounded-full flex-shrink-0">
-                    <Phone className="h-6 w-6 text-red-600" />
+                  <div className="bg-blue-50 ring-1 ring-blue-100 p-3 rounded-full flex-shrink-0">
+                    <Phone className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Emergency Preparedness</h3>
@@ -886,10 +856,11 @@ export default function GasLinesPage() {
       {/* Why Choose Us */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-8 text-gray-900">Why Choose Our Gas Line Services?</h2>
+          <span className="eyebrow">Why Meyers</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-8 text-navy">Why Choose Our Gas Line Services?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-            <div className="bg-red-50 p-6 rounded-lg border border-red-200">
-              <HardHat className="h-12 w-12 text-red-600 mx-auto mb-4" />
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
+              <HardHat className="h-12 w-12 text-blue-600 mx-auto mb-4" />
               <h3 className="font-semibold text-gray-900 mb-2">Licensed Experts</h3>
               <ul className="text-sm text-gray-700 space-y-1">
                 <li>• State-licensed gas fitters</li>
@@ -898,8 +869,8 @@ export default function GasLinesPage() {
                 <li>• Fully insured team</li>
               </ul>
             </div>
-            <div className="bg-orange-50 p-6 rounded-lg border border-orange-200">
-              <Clock className="h-12 w-12 text-orange-600 mx-auto mb-4" />
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
+              <Clock className="h-12 w-12 text-blue-600 mx-auto mb-4" />
               <h3 className="font-semibold text-gray-900 mb-2">24/7 Emergency</h3>
               <ul className="text-sm text-gray-700 space-y-1">
                 <li>• 24/7 emergency response</li>
@@ -908,7 +879,7 @@ export default function GasLinesPage() {
                 <li>• Safety-first approach</li>
               </ul>
             </div>
-            <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <FileCheck className="h-12 w-12 text-blue-600 mx-auto mb-4" />
               <h3 className="font-semibold text-gray-900 mb-2">Code Compliant</h3>
               <ul className="text-sm text-gray-700 space-y-1">
@@ -918,8 +889,8 @@ export default function GasLinesPage() {
                 <li>• Documentation provided</li>
               </ul>
             </div>
-            <div className="bg-green-50 p-6 rounded-lg border border-green-200">
-              <Award className="h-12 w-12 text-green-600 mx-auto mb-4" />
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
+              <Award className="h-12 w-12 text-blue-600 mx-auto mb-4" />
               <h3 className="font-semibold text-gray-900 mb-2">Quality Guaranteed</h3>
               <ul className="text-sm text-gray-700 space-y-1">
                 <li>• Premium materials only</li>
@@ -935,13 +906,13 @@ export default function GasLinesPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-red-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-red-700 transition-colors"
+              className="btn btn-call text-lg"
             >
               Emergency: {globals.business_phone}
             </a>
             <Link 
               href="/contact"
-              className="bg-white border-2 border-red-600 text-red-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-red-50 transition-colors"
+              className="btn btn-navy text-lg"
             >
               Schedule Service
             </Link>
@@ -950,27 +921,28 @@ export default function GasLinesPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-blue-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Professional Gas Line Services You Can Trust</h2>
+          <span className="eyebrow eyebrow-light">Get on the schedule</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Professional Gas Line Services You Can Trust</h2>
           <p className="text-xl mb-8">
             From emergency repairs to new installations, we handle all your gas line needs with safety, expertise, and reliability.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-white text-red-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
+              className="btn btn-call text-lg"
             >
               24/7 Emergency: {globals.business_phone}
             </a>
             <Link 
               href="/contact"
-              className="bg-red-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-red-400 transition-colors"
+              className="btn btn-ghost text-lg"
             >
               Schedule Service
             </Link>
           </div>
-          <p className="text-sm text-red-200">
+          <p className="text-sm text-blue-200">
             Licensed Gas Fitters • 24/7 Emergency Service • Code Compliant • Fully Insured
           </p>
         </div>

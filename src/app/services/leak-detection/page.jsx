@@ -1,10 +1,9 @@
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { Droplets, Search, AlertTriangle, CheckCircle, Clock, Shield, Wrench, Phone, DollarSign, Ear, Thermometer } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from '/globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Leak Detection Pittsburgh PA | Find & Fix Hidden Leaks',
@@ -108,58 +107,32 @@ export default function LeakDetectionPage() {
       <ServiceSchema serviceName="Leak Detection" serviceDescription="Professional leak detection services in Pittsburgh PA. Advanced acoustic, thermal, and camera technology to find and fix hidden water leaks." serviceUrl="/services/leak-detection" />
 
       {/* Hero Section */}
-      <section className="relative h-96 bg-gradient-to-r from-blue-900 to-cyan-700 text-white">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero/wrench-bg.webp"
-            alt="Leak detection service in Pittsburgh"
-            fill
-            className="object-cover opacity-30"
-            sizes="100vw"
-            priority
-          />
-        </div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Search className="h-12 w-12 text-cyan-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Leak Detection</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              Hidden leaks waste water, damage your home, and cost you money every day they go undetected. Our advanced technology finds leaks fast so we can fix them before the damage spreads.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`tel:${globals.business_phone}`}
-                className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-600 transition-colors"
-              >
-                Call Now: {globals.business_phone}
-              </a>
-              <Link
-                href="/contact"
-                className="bg-white text-cyan-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule Detection Service
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pittsburgh Leak Detection"
+        title="Leak Detection"
+        subtitle="Hidden leaks waste water, damage your home, and cost you money every day they go undetected. Our advanced technology finds leaks fast so we can fix them before the damage spreads."
+        icon={Search}
+        callLabel="Call Now:"
+        secondary={{ href: '/contact', label: 'Schedule Detection Service' }}
+        showBook
+        image="/images/redesign/leak-hero.webp"
+        imageAlt="Leak detection service in Pittsburgh"
+      />
 
       {/* Signs of Hidden Leaks */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Signs You May Have a Hidden Leak</h2>
+          <div className="text-center"><span className="eyebrow">Warning signs</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Signs You May Have a Hidden Leak</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Most leaks are not obvious. They hide behind walls, under floors, and underground. Here is how to tell if you might have one.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {leakSigns.map((item, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+              <div key={index} className="bg-gray-50 p-6 rounded-2xl ring-1 ring-gray-200">
                 <div className="flex items-center mb-3">
-                  <item.icon className="h-6 w-6 text-cyan-600 mr-2" />
-                  <h3 className="font-bold text-gray-900">{item.sign}</h3>
+                  <item.icon className="h-6 w-6 text-brand mr-2" />
+                  <h3 className="font-extrabold text-navy">{item.sign}</h3>
                 </div>
                 <p className="text-gray-700 text-sm">{item.description}</p>
               </div>
@@ -171,21 +144,22 @@ export default function LeakDetectionPage() {
       {/* Detection Technology */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">How We Find Hidden Leaks</h2>
+          <div className="text-center"><span className="eyebrow">Our technology</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">How We Find Hidden Leaks</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             We do not tear apart your home looking for leaks. Our advanced technology lets us find the exact source of a leak with minimal disruption to your walls, floors, and landscaping.
           </p>
           <div className="space-y-8 max-w-4xl mx-auto">
             {detectionMethods.map((item, index) => (
-              <div key={index} className="bg-white rounded-lg border border-gray-200 p-8">
+              <div key={index} className="bg-white rounded-2xl ring-1 ring-gray-200 shadow-sm p-8">
                 <div className="flex items-center mb-4">
-                  <div className="bg-cyan-100 p-3 rounded-full mr-4">
-                    <item.icon className="h-7 w-7 text-cyan-600" />
+                  <div className="bg-brand p-3 rounded-xl mr-4">
+                    <item.icon className="h-7 w-7 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900">{item.method}</h3>
+                  <h3 className="text-xl font-extrabold text-navy">{item.method}</h3>
                 </div>
                 <p className="text-gray-700 mb-3">{item.description}</p>
-                <p className="text-sm text-cyan-700 font-medium">{item.accuracy}</p>
+                <p className="text-sm text-brand-dark font-medium">{item.accuracy}</p>
               </div>
             ))}
           </div>
@@ -195,14 +169,15 @@ export default function LeakDetectionPage() {
       {/* Types of Leaks */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Types of Leaks We Find and Fix</h2>
+          <div className="text-center"><span className="eyebrow">Leak types</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Types of Leaks We Find and Fix</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {leakTypes.map((item, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg border border-gray-200">
-                <h3 className="font-bold text-gray-900 text-xl mb-3">{item.type}</h3>
+              <div key={index} className="bg-gray-50 p-6 rounded-2xl ring-1 ring-gray-200">
+                <h3 className="font-extrabold text-navy text-xl mb-3">{item.type}</h3>
                 <p className="text-gray-700 text-sm mb-4">{item.description}</p>
                 <div className="bg-white p-3 rounded border border-gray-100">
-                  <p className="text-sm"><span className="font-semibold text-cyan-700">Watch for:</span> <span className="text-gray-600">{item.signs}</span></p>
+                  <p className="text-sm"><span className="font-semibold text-brand-dark">Watch for:</span> <span className="text-gray-600">{item.signs}</span></p>
                 </div>
               </div>
             ))}
@@ -211,28 +186,28 @@ export default function LeakDetectionPage() {
       </section>
 
       {/* Why Early Detection Saves Money */}
-      <section className="py-16 bg-cyan-800 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-4xl mx-auto px-4">
           <div className="text-center mb-12">
-            <DollarSign className="h-12 w-12 mx-auto mb-4 text-cyan-300" />
-            <h2 className="text-3xl font-bold mb-4">Why Early Leak Detection Saves You Money</h2>
+            <DollarSign className="h-12 w-12 mx-auto mb-4 text-brand" />
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Why Early Leak Detection Saves You Money</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <h3 className="text-xl font-bold mb-3 text-cyan-200">Water Bill Savings</h3>
-              <p className="text-cyan-100">
+            <div className="text-center rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+              <h3 className="text-xl font-bold mb-3 text-brand-light">Water Bill Savings</h3>
+              <p className="text-gray-300">
                 A leak the width of a pencil tip can waste over 900 gallons per month. Finding and fixing it immediately saves you money on every water bill going forward.
               </p>
             </div>
-            <div className="text-center">
-              <h3 className="text-xl font-bold mb-3 text-cyan-200">Prevent Structural Damage</h3>
-              <p className="text-cyan-100">
+            <div className="text-center rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+              <h3 className="text-xl font-bold mb-3 text-brand-light">Prevent Structural Damage</h3>
+              <p className="text-gray-300">
                 Water behind walls rots framing, destroys drywall, and weakens your home. A leak that costs a few hundred to fix today can cause thousands in structural damage tomorrow.
               </p>
             </div>
-            <div className="text-center">
-              <h3 className="text-xl font-bold mb-3 text-cyan-200">Avoid Mold Remediation</h3>
-              <p className="text-cyan-100">
+            <div className="text-center rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+              <h3 className="text-xl font-bold mb-3 text-brand-light">Avoid Mold Remediation</h3>
+              <p className="text-gray-300">
                 Mold can grow within 24-48 hours of water exposure. Professional mold remediation can cost $1,000-$10,000 or more. Fixing the leak early prevents this entirely.
               </p>
             </div>
@@ -243,26 +218,26 @@ export default function LeakDetectionPage() {
       {/* Quick Check */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="max-w-3xl mx-auto bg-blue-50 border border-blue-200 rounded-lg p-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Quick DIY Leak Check: Read Your Water Meter</h2>
+          <div className="max-w-3xl mx-auto bg-blue-50 ring-1 ring-blue-200 rounded-2xl p-8">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-navy mb-4">Quick DIY Leak Check: Read Your Water Meter</h2>
             <p className="text-gray-700 mb-6">
               Before calling us, you can confirm whether you have a leak with this simple test:
             </p>
             <ol className="space-y-4">
               <li className="flex items-start">
-                <span className="bg-cyan-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold flex-shrink-0 mr-3 text-sm">1</span>
+                <span className="bg-brand text-white rounded-full w-7 h-7 flex items-center justify-center font-bold flex-shrink-0 mr-3 text-sm">1</span>
                 <span className="text-gray-700">Turn off every faucet, appliance, and fixture that uses water in your home.</span>
               </li>
               <li className="flex items-start">
-                <span className="bg-cyan-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold flex-shrink-0 mr-3 text-sm">2</span>
+                <span className="bg-brand text-white rounded-full w-7 h-7 flex items-center justify-center font-bold flex-shrink-0 mr-3 text-sm">2</span>
                 <span className="text-gray-700">Find your water meter (usually near the street or sidewalk) and check the flow indicator or read the numbers.</span>
               </li>
               <li className="flex items-start">
-                <span className="bg-cyan-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold flex-shrink-0 mr-3 text-sm">3</span>
+                <span className="bg-brand text-white rounded-full w-7 h-7 flex items-center justify-center font-bold flex-shrink-0 mr-3 text-sm">3</span>
                 <span className="text-gray-700">Wait 15-30 minutes without using any water.</span>
               </li>
               <li className="flex items-start">
-                <span className="bg-cyan-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold flex-shrink-0 mr-3 text-sm">4</span>
+                <span className="bg-brand text-white rounded-full w-7 h-7 flex items-center justify-center font-bold flex-shrink-0 mr-3 text-sm">4</span>
                 <span className="text-gray-700">Check the meter again. If it has moved, you have a leak somewhere in your system. Give us a call.</span>
               </li>
             </ol>
@@ -271,23 +246,24 @@ export default function LeakDetectionPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-gray-900 text-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Stop Hidden Leaks Before They Stop You</h2>
+      <section className="relative overflow-hidden py-16 bg-navy text-white">
+        <div aria-hidden="true" className="wrap-stripes absolute -right-24 top-0 h-full w-72 opacity-10" />
+        <div className="relative max-w-4xl mx-auto px-4 text-center">
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Stop Hidden Leaks Before They Stop You</h2>
           <p className="text-xl mb-8">
             {globals.business_name} uses professional-grade detection technology to find leaks fast and fix them right. Serving Pittsburgh, {globals.business_city}, and all surrounding communities.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
             <Link
               href="/contact"
-              className="bg-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              style={{ color: globals.primary_color }}
+              className="btn btn-brand text-lg"
             >
               Schedule Leak Detection
             </Link>
             <a
               href={`tel:${globals.business_phone}`}
-              className="bg-cyan-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-cyan-400 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </a>

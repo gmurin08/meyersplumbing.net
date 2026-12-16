@@ -62,7 +62,7 @@ const CompactContactForm = () => {
   };
 
   return (
-    <section className="py-12 bg-gradient-to-r from-blue-50 to-gray-50 border border-gray-200 rounded-lg">
+    <section className="relative overflow-hidden py-12 bg-white rounded-2xl shadow-2xl ring-1 ring-black/5 before:absolute before:inset-x-0 before:top-0 before:h-1.5 before:bg-brand">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
           
@@ -77,7 +77,7 @@ const CompactContactForm = () => {
                 className="object-contain"
               />
             </div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">Schedule Service</h3>
+            <h3 className="text-3xl font-extrabold text-navy mb-2">Schedule Service</h3>
             <p className="text-gray-600 text-sm mb-4">Professional plumbing services you can trust</p>
             <div className="flex flex-col space-y-2 text-sm text-gray-700">
               <div className="flex items-center justify-center lg:justify-start">
@@ -106,7 +106,7 @@ const CompactContactForm = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Your name"
                   />
                 </div>
@@ -121,7 +121,7 @@ const CompactContactForm = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="your@email.com"
                   />
                 </div>
@@ -136,7 +136,7 @@ const CompactContactForm = () => {
                     value={formData.phone}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="(555) 123-4567"
                   />
                 </div>
@@ -153,7 +153,7 @@ const CompactContactForm = () => {
                     value={formData.details}
                     onChange={handleChange}
                     rows="2"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                    className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
                     placeholder="Brief description of your plumbing needs..."
                   />
                 </div>
@@ -161,7 +161,7 @@ const CompactContactForm = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting || !turnstileToken}
-                    className="w-full bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 font-medium"
+                    className="w-full bg-brand text-white px-6 py-3 rounded-lg font-extrabold hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 font-medium"
                   >
                     {isSubmitting ? (
                       <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></div>

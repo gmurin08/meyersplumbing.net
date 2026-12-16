@@ -6,7 +6,7 @@ import EnergySavingsCalculator from '@/components/ui/EnergySavingsCalculator';
 import ReviewsWidget from '@/components/reviews-widget';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from 'globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Water Heater Installation & Repair - Pittsburgh Plumbing Services',
@@ -27,7 +27,7 @@ export default function WaterHeatersPage() {
     {
       type: "Traditional Tank",
       icon: Home,
-      image: "/images/svc/water-heater.webp",
+      image: "/images/redesign/water-heater-detail.webp",
       bestFor: "Budget-conscious families, consistent hot water needs",
       capacity: "30-80 gallons",
       lifespan: "8-12 years",
@@ -202,41 +202,24 @@ export default function WaterHeatersPage() {
       ]} />
       <ServiceSchema serviceName="Water Heater Installation & Repair" serviceDescription="Professional water heater installation, repair, and replacement services including tankless and traditional units." serviceUrl="/services/water-heaters" />
       {/* Hero Section */}
-      <section className="relative h-150 bg-[url('/images/hero/wrench-bg.webp')] bg-gradient-to-r from-orange-900 to-red-700 text-white">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Thermometer className="h-12 w-12 text-orange-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Water Heater Services</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              From emergency replacements to energy-efficient upgrades, we&apos;ll keep your hot water flowing and your energy bills low.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={`tel:${globals.business_phone}`}
-                className="bg-orange-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-orange-600 transition-colors"
-              >
-                Emergency Service: {globals.business_phone}
-              </a>
-              <Link 
-                href="/contact"
-                className="bg-white text-orange-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Energy Consultation
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pittsburgh Water Heater Experts"
+        title="Water Heater"
+        highlight="Services"
+        subtitle="From emergency replacements to energy-efficient upgrades, we'll keep your hot water flowing and your energy bills low."
+        icon={Thermometer}
+        callLabel="Emergency Service:"
+        secondary={{ href: '/contact', label: 'Energy Consultation' }}
+        showBook
+        image="/images/redesign/water-heater-hero.webp"
+        imageAlt="M. Meyers Plumbing water heater installation"
+      />
 
       {/* Emergency Banner */}
-      <section className="py-4 bg-red-600 text-white">
+      <section className="py-4 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <div className="flex items-center justify-center space-x-4">
-            <AlertTriangle className="h-5 w-5 text-yellow-300" />
+            <AlertTriangle className="h-5 w-5 text-brand" />
             <p className="font-medium">Water Heater Emergency? We stock all major brands and can install same-day in most cases!</p>
           </div>
         </div>
@@ -247,7 +230,7 @@ export default function WaterHeatersPage() {
         {/* Background Image */}
         <div className="absolute inset-0">
           <Image 
-            src="/images/svc/technician.webp"
+            src="/images/redesign/tech-kitchen-sink-2.webp"
             alt="Professional technician inspecting water heater"
             fill
             className="object-cover"
@@ -257,10 +240,13 @@ export default function WaterHeatersPage() {
         {/* White Linear Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/80 to-white/100"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Is Your Water Heater Trying to Tell You Something?</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Warning signs</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Is Your Water Heater Trying to Tell You Something?</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {warningSigns.map((warning, index) => (
-              <div key={index} className={`p-6 rounded-lg border-l-4 ${
+              <div key={index} className={`p-6 rounded-2xl border-l-4 ${
                 warning.urgency === 'Emergency' ? 'bg-red-50 border-red-500' :
                 warning.urgency === 'Urgent' ? 'bg-orange-50 border-orange-500' :
                 warning.urgency === 'Moderate' ? 'bg-yellow-50 border-yellow-500' :
@@ -288,7 +274,10 @@ export default function WaterHeatersPage() {
       {/* Water Heater Types Comparison */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Find Your Perfect Water Heater</h2>
+          <div className="text-center">
+            <span className="eyebrow">Compare options</span>
+          </div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Find Your Perfect Water Heater</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Every home is different. We&apos;ll help you choose the right water heater for your family&apos;s needs, budget, and efficiency goals.
           </p>
@@ -297,7 +286,7 @@ export default function WaterHeatersPage() {
             <div key={index} className="mb-12 last:mb-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className={`${index % 2 === 0 ? 'order-1 lg:order-1' : 'order-1 lg:order-2'}`}>
-                  <div className="relative bg-gray-200 rounded-lg h-80 overflow-hidden">
+                  <div className="relative bg-gray-200 rounded-2xl h-80 overflow-hidden">
                     {heater.image ? (
                       <Image 
                         src={heater.image}
@@ -319,11 +308,11 @@ export default function WaterHeatersPage() {
                 </div>
                 <div className={`${index % 2 === 0 ? 'order-2 lg:order-2' : 'order-2 lg:order-1'}`}>
                   <div className="flex items-center mb-6">
-                    <div className="bg-orange-100 p-4 rounded-full mr-4">
-                      <heater.icon className="h-8 w-8 text-orange-600" />
+                    <div className="bg-blue-100 p-4 rounded-2xl mr-4">
+                      <heater.icon className="h-8 w-8 text-brand-dark" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold text-gray-900">{heater.type}</h3>
+                      <h3 className="text-2xl font-bold text-navy">{heater.type}</h3>
                       <p className="text-gray-600 italic">{heater.bestFor}</p>
                     </div>
                   </div>
@@ -391,43 +380,45 @@ export default function WaterHeatersPage() {
           />
         </div>
         {/* Green Overlay */}
-        <div className="absolute inset-0 bg-green-900/80"></div>
+        <div className="absolute inset-0 bg-navy/85"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">Your Energy Savings Potential</h2>
-            <p className="text-xl text-green-100">Calculate exactly how much you could save with a water heater upgrade</p>
+            <span className="eyebrow eyebrow-light">Energy savings</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-white mb-4">Your Energy Savings Potential</h2>
+            <p className="text-xl text-gray-200">Calculate exactly how much you could save with a water heater upgrade</p>
           </div>
           <EnergySavingsCalculator />
         </div>
       </section>
 
       {/* Savings Examples */}
-      <section className="py-16 bg-blue-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Real Savings Examples</h2>
-            <p className="text-blue-200 text-lg max-w-3xl mx-auto">
+            <span className="eyebrow eyebrow-light">Savings examples</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Real Savings Examples</h2>
+            <p className="text-gray-300 text-lg max-w-3xl mx-auto">
               See how much families like yours are saving with energy-efficient water heaters. These are actual savings from Pittsburgh area homes.
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {costCalculator.map((calc, index) => (
-              <div key={index} className="bg-blue-800 p-6 rounded-lg">
+              <div key={index} className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
                 <h3 className="font-bold text-xl mb-4 text-center">{calc.scenario}</h3>
-                <p className="text-blue-200 text-sm mb-4 text-center">{calc.usage}</p>
+                <p className="text-gray-300 text-sm mb-4 text-center">{calc.usage}</p>
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-4 text-center">
                     <div>
-                      <p className="text-blue-200 text-xs">Traditional Tank</p>
+                      <p className="text-brand-light text-xs">Traditional Tank</p>
                       <p className="font-bold">{calc.traditional.annual}/year</p>
                     </div>
                     <div>
-                      <p className="text-blue-200 text-xs">Tankless</p>
+                      <p className="text-brand-light text-xs">Tankless</p>
                       <p className="font-bold">{calc.tankless.annual}/year</p>
                     </div>
                   </div>
-                  <div className="text-center border-t border-blue-700 pt-4">
+                  <div className="text-center border-t border-white/15 pt-4">
                     <p className="text-green-300 text-sm">10-Year Savings</p>
                     <p className="font-bold text-green-400 text-2xl">{calc.savings}</p>
                     <p className="text-green-300 text-xs">Plus longer equipment life</p>
@@ -438,7 +429,7 @@ export default function WaterHeatersPage() {
           </div>
           
           <div className="text-center mt-8">
-            <p className="text-blue-200 text-sm">*Savings based on Pittsburgh area energy costs and average usage patterns</p>
+            <p className="text-gray-400 text-sm">*Savings based on Pittsburgh area energy costs and average usage patterns</p>
           </div>
         </div>
       </section>
@@ -446,7 +437,10 @@ export default function WaterHeatersPage() {
       {/* Customer Success Stories */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-            <h2 className='text-black'>Real Families, Real Results</h2>
+            <div className="text-center mb-12">
+              <span className="eyebrow">Reviews</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Real Families, Real Results</h2>
+            </div>
             <ReviewsWidget/>
         </div>
       </section>
@@ -456,15 +450,16 @@ export default function WaterHeatersPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-1 lg:order-1">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Extend Your Water Heater&apos;s Life</h2>
+              <span className="eyebrow">Maintenance</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Extend Your Water Heater&apos;s Life</h2>
               <p className="text-gray-700 mb-8">
                 Simple maintenance can double your water heater&apos;s lifespan and keep it running efficiently. Here&apos;s what every homeowner should know:
               </p>
               <div className="space-y-6">
                 {maintenanceTips.map((tip, index) => (
                   <div key={index} className="flex items-start space-x-4">
-                    <div className="bg-orange-100 p-3 rounded-full flex-shrink-0">
-                      <Wrench className="h-6 w-6 text-orange-600" />
+                    <div className="bg-blue-100 p-3 rounded-xl flex-shrink-0">
+                      <Wrench className="h-6 w-6 text-brand-dark" />
                     </div>
                     <div>
                       <div className="flex items-center mb-2">
@@ -476,14 +471,14 @@ export default function WaterHeatersPage() {
                   </div>
                 ))}
               </div>
-              <div className="mt-8 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+              <div className="mt-8 p-4 bg-blue-50 rounded-2xl border-l-4 border-brand">
                 <p className="text-blue-800 font-medium text-sm">
                   💡 Pro Tip: We offer annual maintenance plans that handle all of this for you, plus priority service when you need repairs.
                 </p>
               </div>
             </div>
             <div className="order-2 lg:order-2">
-              <div className="relative bg-gray-200 rounded-lg h-96 overflow-hidden">
+              <div className="relative bg-gray-200 rounded-2xl h-96 overflow-hidden">
                 <Image 
                   src="/images/svc/maintenance.webp"
                   alt="Water heater maintenance and service schedule"
@@ -500,32 +495,35 @@ export default function WaterHeatersPage() {
       {/* Installation Process */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Our Installation Process</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Our process</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Our Installation Process</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="bg-orange-100 p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
-                <span className="text-orange-600 font-bold text-2xl">1</span>
+              <div className="bg-navy p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
+                <span className="text-white font-bold text-2xl">1</span>
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">Assessment</h3>
               <p className="text-gray-600 text-sm">We evaluate your current system, usage patterns, and recommend the best solution for your needs and budget.</p>
             </div>
             <div className="text-center">
-              <div className="bg-orange-100 p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
-                <span className="text-orange-600 font-bold text-2xl">2</span>
+              <div className="bg-navy p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
+                <span className="text-white font-bold text-2xl">2</span>
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">Transparent Pricing</h3>
               <p className="text-gray-600 text-sm">Upfront pricing with no hidden fees. We explain all options, rebates, and financing available to you.</p>
             </div>
             <div className="text-center">
-              <div className="bg-orange-100 p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
-                <span className="text-orange-600 font-bold text-2xl">3</span>
+              <div className="bg-navy p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
+                <span className="text-white font-bold text-2xl">3</span>
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">Professional Installation</h3>
               <p className="text-gray-600 text-sm">Expert installation with proper permits, code compliance, and thorough testing of your new system.</p>
             </div>
             <div className="text-center">
-              <div className="bg-orange-100 p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
-                <span className="text-orange-600 font-bold text-2xl">4</span>
+              <div className="bg-navy p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
+                <span className="text-white font-bold text-2xl">4</span>
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">Ongoing Support</h3>
               <p className="text-gray-600 text-sm">System walkthrough, maintenance scheduling, and warranty registration. We&apos;re here for the long haul.</p>
@@ -539,7 +537,7 @@ export default function WaterHeatersPage() {
         {/* Background Image */}
         <div className="absolute inset-0">
           <Image 
-            src="/images/svc/technician.webp"
+            src="/images/redesign/tech-kitchen-sink-2.webp"
             alt="Professional water heater technician ready to help"
             fill
             className="object-cover"
@@ -547,27 +545,28 @@ export default function WaterHeatersPage() {
           />
         </div>
         {/* Gray Overlay */}
-        <div className="absolute inset-0 bg-blue-950/90"></div>
+        <div className="absolute inset-0 bg-navy/90"></div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready for Reliable Hot Water?</h2>
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Ready for Reliable Hot Water?</h2>
           <p className="text-xl mb-8">
             Whether you need emergency replacement or want to upgrade for efficiency, we&apos;ll find the perfect water heater solution for your home.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-white text-orange-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call Today: {globals.business_phone}
             </a>
             <Link 
               href="/contact"
-              className="bg-orange-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-orange-400 transition-colors"
+              className="btn btn-ghost text-lg"
             >
               Schedule a Consultation
             </Link>
           </div>
-          <p className="text-sm mt-6 text-orange-200">
+          <p className="text-sm mt-6 text-gray-300">
             Same-Day Emergency Service • Licensed & Insured • Manufacturer Warranties • Financing Available
           </p>
         </div>

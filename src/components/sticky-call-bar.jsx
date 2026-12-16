@@ -12,18 +12,18 @@ import BookOnlineButton from '@/components/book-online-button';
  */
 export default function StickyCallBar() {
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gray-200 bg-white/95 backdrop-blur-sm pb-[env(safe-area-inset-bottom)]">
+    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-navy-deep/95 backdrop-blur-sm shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.5)] pb-[env(safe-area-inset-bottom)]">
       <div className="flex items-center gap-2 px-4 py-3">
         <a
           href={`tel:${globals.business_phone}`}
-          className="flex-[3] flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-3.5 text-white font-semibold shadow-lg active:bg-red-700 transition-colors"
+          className="btn btn-call flex-[3] !px-4 !py-3.5"
         >
           <Phone className="h-5 w-5 shrink-0" />
           <span>Call Now</span>
         </a>
         <BookOnlineButton
           label="Book Online"
-          className="flex-[2] flex items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-3.5 text-white font-semibold shadow-lg active:bg-green-700 transition-colors"
+          className="btn btn-brand flex-[2] !px-4 !py-3.5"
         />
       </div>
     </div>

@@ -132,7 +132,7 @@ const EnergySavingsCalculator = () => {
     <div className="bg-white rounded-lg shadow-lg p-6">
       <div className="text-center mb-6">
         <div className="flex items-center justify-center mb-4">
-          <Thermometer className="h-8 w-8 text-orange-600 mr-3" />
+          <Thermometer className="h-8 w-8 text-blue-600 mr-3" />
           <h3 className="text-2xl font-bold text-gray-900">Energy Savings Calculator</h3>
         </div>
         <p className="text-gray-600">Calculate your potential savings with a water heater upgrade</p>
@@ -144,7 +144,7 @@ const EnergySavingsCalculator = () => {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Current Water Heater</label>
             <select 
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               value={inputs.currentType}
               onChange={(e) => setInputs({...inputs, currentType: e.target.value})}
             >
@@ -158,7 +158,7 @@ const EnergySavingsCalculator = () => {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Fuel Type</label>
             <select 
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               value={inputs.fuelType}
               onChange={(e) => setInputs({...inputs, fuelType: e.target.value})}
             >
@@ -171,7 +171,7 @@ const EnergySavingsCalculator = () => {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Household Hot Water Usage</label>
             <select 
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               value={inputs.monthlyUsage}
               onChange={(e) => setInputs({...inputs, monthlyUsage: e.target.value})}
             >
@@ -184,7 +184,7 @@ const EnergySavingsCalculator = () => {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Unit Age</label>
             <select 
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               value={inputs.unitAge}
               onChange={(e) => setInputs({...inputs, unitAge: e.target.value})}
             >
@@ -197,7 +197,7 @@ const EnergySavingsCalculator = () => {
 
           <button 
             onClick={calculateSavings}
-            className="w-full bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors flex items-center justify-center"
+            className="w-full bg-brand text-white px-6 py-3 rounded-lg font-semibold hover:bg-brand-dark transition-colors flex items-center justify-center"
           >
             <Calculator className="h-5 w-5 mr-2" />
             Calculate My Savings
@@ -268,7 +268,7 @@ const EnergySavingsCalculator = () => {
                 <p className="text-sm text-gray-600 mb-3">Ready to start saving?</p>
                 <a 
                   href="/contact"
-                  className="bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-700 transition-colors"
+                  className="bg-brand text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-brand-dark transition-colors"
                 >
                   Get Your Assessment
                 </a>

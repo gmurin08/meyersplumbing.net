@@ -5,7 +5,7 @@ import Link from 'next/link';
 import ExcavationProcessCarousel from '@/components/ui/ExcavationProcessCarousel';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from 'globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Professional Excavation Services - Pittsburgh & Oakdale PA | Licensed Plumbing Excavation',
@@ -26,7 +26,7 @@ export default function ExcavationPage() {
     {
       type: "Traditional Open Excavation",
       icon: Shovel,
-      image: "/images/svc/excavation.webp",
+      image: "/images/redesign/sewer-hero.webp",
       bestFor: "Major pipe replacement, new installations, accessible areas",
       process: "Full excavation with proper shoring and safety protocols",
       advantages: ["Complete access to work area", "Cost-effective for large jobs", "Allows for thorough inspection", "Can address multiple issues"],
@@ -126,7 +126,7 @@ export default function ExcavationPage() {
       step: 3,
       title: "Precise Excavation",
       description: "Careful digging with continuous monitoring",
-      image: "/images/svc/excavation.webp", // Add your image URL here
+      image: "/images/redesign/sewer-hero.webp",
       activities: [
         "Hand digging near utilities",
         "Proper trench shoring",
@@ -287,43 +287,26 @@ export default function ExcavationPage() {
       ]} />
       <ServiceSchema serviceName="Plumbing Excavation Services" serviceDescription="Professional plumbing excavation for pipe replacement, sewer line repair, and underground utility work." serviceUrl="/services/excavation" />
       {/* Hero Section */}
-      <section className="relative h-129 bg-[url('/images/hero/wrench-bg.webp')] bg-gradient-to-r from-amber-900 to-orange-700 text-white">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Shovel className="h-12 w-12 text-amber-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Professional Excavation Services</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              When pipes fail beyond repair, we dig smart, work safe, and restore completely. Your property is in expert hands.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={`tel:${globals.business_phone}`}
-                className="bg-amber-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-amber-600 transition-colors"
-              >
-                Emergency Service: {globals.business_phone}
-              </a>
-              <Link 
-                href="/contact"
-                className="bg-white text-amber-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Site Assessment
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Plumbing Excavation"
+        title="Professional"
+        highlight="Excavation Services"
+        subtitle="When pipes fail beyond repair, we dig smart, work safe, and restore completely. Your property is in expert hands."
+        icon={Shovel}
+        image="/images/redesign/sewer-detail.webp"
+        imageAlt="Professional plumbing excavation"
+        callLabel="Emergency Service:"
+        secondary={{ href: '/contact', label: 'Site Assessment' }}
+        showBook
+      />
 
       {/* Safety First Banner */}
-      <section className="py-6 bg-red-600 text-white">
+      <section className="py-6 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <div className="flex items-center justify-center space-x-4">
-            <Shield className="h-6 w-6 text-yellow-300" />
+            <Shield className="h-6 w-6 text-brand" />
             <p className="font-bold">SAFETY FIRST: Licensed • Insured • OSHA Compliant • Call Before You Dig Certified</p>
-            <Shield className="h-6 w-6 text-yellow-300" />
+            <Shield className="h-6 w-6 text-brand" />
           </div>
         </div>
       </section>
@@ -331,13 +314,14 @@ export default function ExcavationPage() {
       {/* When Excavation is Needed */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">When is Excavation the Right Solution?</h2>
+          <div className="text-center"><span className="eyebrow">Is it right for you</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">When is Excavation the Right Solution?</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Excavation is serious work, but sometimes it&apos;s the only way to permanently solve underground problems. Here&apos;s when it makes sense.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {whenToExcavate.map((situation, index) => (
-              <div key={index} className={`p-6 rounded-lg border-l-4 ${
+              <div key={index} className={`p-6 rounded-2xl border-l-4 ${
                 situation.severity === 'Critical' ? 'bg-red-50 border-red-500' :
                 situation.severity === 'Moderate' ? 'bg-yellow-50 border-yellow-500' :
                 'bg-blue-50 border-blue-500'
@@ -383,13 +367,14 @@ export default function ExcavationPage() {
       {/* Excavation Methods */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Smart Excavation Approaches</h2>
+          <div className="text-center"><span className="eyebrow">Our methods</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Smart Excavation Approaches</h2>
           
           {excavationTypes.map((method, index) => (
             <div key={index} className="mb-16 last:mb-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className={`${index % 2 === 0 ? 'order-1 lg:order-1' : 'order-1 lg:order-2'}`}>
-                  <div className="relative bg-gray-200 rounded-lg h-80 overflow-hidden">
+                  <div className="relative bg-gray-200 rounded-2xl h-80 overflow-hidden shadow-xl ring-1 ring-black/5">
                     {method.image ? (
                       <Image 
                         src={method.image}
@@ -411,8 +396,8 @@ export default function ExcavationPage() {
                 </div>
                 <div className={`${index % 2 === 0 ? 'order-2 lg:order-2' : 'order-2 lg:order-1'}`}>
                   <div className="flex items-center mb-6">
-                    <div className="bg-amber-100 p-4 rounded-full mr-4">
-                      <method.icon className="h-8 w-8 text-amber-600" />
+                    <div className="bg-blue-50 ring-1 ring-blue-100 p-4 rounded-full mr-4">
+                      <method.icon className="h-8 w-8 text-blue-600" />
                     </div>
                     <div>
                       <h3 className="text-2xl font-bold text-gray-900">{method.type}</h3>
@@ -435,11 +420,11 @@ export default function ExcavationPage() {
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-amber-600 mb-3">Considerations:</h4>
+                      <h4 className="font-semibold text-orange-600 mb-3">Considerations:</h4>
                       <ul className="space-y-2">
                         {method.considerations.map((consideration, considerationIndex) => (
                           <li key={considerationIndex} className="flex items-start">
-                            <AlertTriangle className="h-4 w-4 text-amber-500 mr-2 mt-0.5 flex-shrink-0" />
+                            <AlertTriangle className="h-4 w-4 text-orange-500 mr-2 mt-0.5 flex-shrink-0" />
                             <span className="text-gray-700 text-sm">{consideration}</span>
                           </li>
                         ))}
@@ -447,14 +432,14 @@ export default function ExcavationPage() {
                     </div>
                   </div>
                   
-                  <div className="bg-white p-4 rounded-lg border border-amber-200">
+                  <div className="bg-white p-4 rounded-2xl ring-1 ring-gray-200">
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div>
-                        <p className="font-medium text-amber-700">Typical Timeframe:</p>
+                        <p className="font-medium text-navy">Typical Timeframe:</p>
                         <p className="text-gray-700">{method.timeframe}</p>
                       </div>
                       <div>
-                        <p className="font-medium text-amber-700">Restoration:</p>
+                        <p className="font-medium text-navy">Restoration:</p>
                         <p className="text-gray-700">{method.restoration}</p>
                       </div>
                     </div>
@@ -470,7 +455,8 @@ export default function ExcavationPage() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Excavation Process</h2>
+            <span className="eyebrow">Our process</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy mb-4">Our Excavation Process</h2>
             <p className="text-xl text-gray-600">Experience our systematic approach to safe and efficient excavation</p>
           </div>
           <ExcavationProcessCarousel steps={processSteps} />
@@ -483,11 +469,11 @@ export default function ExcavationPage() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: "url('/images/svc/site-prep.webp')" }}
         />
-        <div className="absolute inset-0 bg-blue-800/80" />
+        <div className="absolute inset-0 bg-navy-deep/85" />
         <div className="relative z-10 max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
-              <div className="relative bg-gray-200 rounded-lg h-96 overflow-hidden">
+              <div className="relative bg-gray-200 rounded-2xl h-96 overflow-hidden shadow-2xl ring-1 ring-white/10">
                 <Image 
                   src="/images/svc/ppe.webp"
                   alt="Safety equipment and personal protective gear"
@@ -498,15 +484,16 @@ export default function ExcavationPage() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="text-3xl font-bold mb-6 text-white">Safety is Non-Negotiable</h2>
+              <span className="eyebrow eyebrow-light">Safety first</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-white">Safety is Non-Negotiable</h2>
               <p className="text-gray-200 mb-8">
                 Excavation work carries serious risks. We follow strict safety protocols to protect our workers, your property, and your family.
               </p>
               <div className="space-y-6">
                 {safetyMeasures.map((safety, index) => (
                   <div key={index} className="flex items-start space-x-4">
-                    <div className="bg-red-100 p-3 rounded-full flex-shrink-0">
-                      <safety.icon className="h-6 w-6 text-red-600" />
+                    <div className="bg-brand/15 ring-1 ring-brand/40 p-3 rounded-full flex-shrink-0">
+                      <safety.icon className="h-6 w-6 text-brand-light" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-white mb-2">{safety.category}</h3>
@@ -530,7 +517,7 @@ export default function ExcavationPage() {
       {/* Project Examples */}
       {/* <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Real Projects, Real Solutions</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Real Projects, Real Solutions</h2>
           <div className="space-y-12">
             {projectExamples.map((project, index) => (
               <div key={index} className="bg-gradient-to-r from-amber-50 to-white p-8 rounded-lg border border-amber-100">
@@ -553,7 +540,7 @@ export default function ExcavationPage() {
                     <p className="text-gray-700 text-sm">{project.outcome}</p>
                   </div>
                   <div>
-                    <div className="bg-white p-4 rounded-lg border border-gray-200 h-full flex flex-col justify-center">
+                    <div className="bg-white p-4 rounded-2xl border border-gray-200 h-full flex flex-col justify-center">
                       <p className="text-gray-700 italic text-sm mb-3">&quot;{project.quote}&quot;</p>
                       <p className="font-medium text-gray-900 text-sm">— {project.customer}</p>
                     </div>
@@ -570,13 +557,14 @@ export default function ExcavationPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-1 lg:order-1">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Understanding Excavation Costs</h2>
+              <span className="eyebrow">Pricing</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Understanding Excavation Costs</h2>
               <p className="text-gray-700 mb-8">
                 Every excavation project is unique. Here are the key factors that influence pricing so you can understand what goes into your estimate.
               </p>
               <div className="space-y-6">
                 {costFactors.map((factor, index) => (
-                  <div key={index} className="bg-white p-4 rounded-lg border border-gray-200">
+                  <div key={index} className="bg-white p-4 rounded-2xl ring-1 ring-gray-200">
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-semibold text-gray-900">{factor.factor}</h3>
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${
@@ -594,7 +582,7 @@ export default function ExcavationPage() {
               </div>
             </div>
             <div className="order-2 lg:order-2">
-              <div className="bg-amber-900 text-white p-8 rounded-lg">
+              <div className="bg-navy text-white p-8 rounded-2xl shadow-xl">
                 <h3 className="text-2xl font-bold mb-6 text-center">Our Pricing Promise</h3>
                 <div className="space-y-4">
                   <div className="flex items-center">
@@ -618,8 +606,8 @@ export default function ExcavationPage() {
                     <span>1-year warranty on all work</span>
                   </div>
                 </div>
-                <div className="mt-6 pt-6 border-t border-amber-700">
-                  <p className="text-amber-200 text-sm text-center">
+                <div className="mt-6 pt-6 border-t border-white/15">
+                  <p className="text-blue-200 text-sm text-center">
                     We believe in transparency. You&apos;ll know exactly what you&apos;re paying for and why.
                   </p>
                 </div>
@@ -635,37 +623,37 @@ export default function ExcavationPage() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: "url('/images/svc/installation.webp')" }}
         />
-        <div className="absolute inset-0 bg-blue-700/75" />
+        <div className="absolute inset-0 bg-navy-deep/85" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 text-center text-white">
           <div className="mb-8">
             <AlertTriangle className="h-16 w-16 mx-auto mb-4 text-yellow-300" />
-            <h2 className="text-3xl font-bold mb-4">Excavation Emergency?</h2>
-            <p className="text-xl text-red-100">
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Excavation Emergency?</h2>
+            <p className="text-xl text-blue-100">
               Collapsed pipes and sinkholes can&apos;t wait. Our emergency excavation team is ready to respond immediately.
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div className="bg-red-700/75 p-6 rounded-lg">
+            <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
               <Clock className="h-12 w-12 mx-auto mb-4 text-yellow-300" />
               <h3 className="text-xl font-bold mb-2">24/7 Response</h3>
-              <p className="text-red-100">Emergency excavation team ready to mobilize immediately</p>
+              <p className="text-blue-100">Emergency excavation team ready to mobilize immediately</p>
             </div>
-            <div className="bg-red-700/75 p-6 rounded-lg">
+            <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
               <Shield className="h-12 w-12 mx-auto mb-4 text-yellow-300" />
               <h3 className="text-xl font-bold mb-2">Property Protection</h3>
-              <p className="text-red-100">Prevent further damage with immediate containment</p>
+              <p className="text-blue-100">Prevent further damage with immediate containment</p>
             </div>
-            <div className="bg-red-700/75 p-6 rounded-lg">
+            <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
               <Shovel className="h-12 w-12 mx-auto mb-4 text-yellow-300" />
               <h3 className="text-xl font-bold mb-2">Permanent Solutions</h3>
-              <p className="text-red-100">Fix the root cause, not just the symptoms</p>
+              <p className="text-blue-100">Fix the root cause, not just the symptoms</p>
             </div>
           </div>
 
           <a 
             href={`tel:${globals.business_phone}`}
-            className="bg-yellow-500 text-black px-8 py-4 rounded-lg text-xl font-bold hover:bg-yellow-400 transition-colors inline-flex items-center space-x-3"
+            className="btn btn-call text-xl"
           >
             <Shovel className="h-6 w-6" />
             <span>EMERGENCY: {globals.business_phone}</span>
@@ -674,27 +662,28 @@ export default function ExcavationPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-blue-950 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Solve Your Underground Problems?</h2>
+          <span className="eyebrow eyebrow-light">Get on the schedule</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Ready to Solve Your Underground Problems?</h2>
           <p className="text-xl mb-8">
             From emergency repairs to planned upgrades, we handle excavation projects with precision, safety, and care for your property.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               href="/contact"
-              className="bg-white text-amber-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
+              className="btn btn-ghost text-lg"
             >
               Get a Site Assessment
             </Link>
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-amber-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-amber-400 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </a>
           </div>
-          <p className="text-sm mt-6 text-amber-200">
+          <p className="text-sm mt-6 text-blue-200">
             Licensed & Insured • OSHA Compliant • Complete Restoration Included • 1-Year Warranty
           </p>
         </div>

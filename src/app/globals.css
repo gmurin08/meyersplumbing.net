@@ -1,36 +1,187 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+/*
+ * M. Meyers Plumbing — brand system
+ *
+ * The site was built with Tailwind's stock `blue-*` and `gray-*` scales. Rather
+ * than touch every page, those scales are re-pointed at the brand here:
+ *   blue-*  → MMP cyan (#19a9d8, the logo/van-wrap blue) deepening to navy
+ *   gray-*  → cool, navy-tinted neutrals so body text and panels sit with the navy
+ * New work should prefer the semantic names (brand, navy, ink).
+ */
+@theme {
+  --color-blue-50: #ecf8fd;
+  --color-blue-100: #d3effa;
+  --color-blue-200: #a8dff4;
+  --color-blue-300: #6fcbec;
+  --color-blue-400: #3bb8e2;
+  --color-blue-500: #19a9d8;
+  --color-blue-600: #1189b4;
+  --color-blue-700: #0d6e92;
+  --color-blue-800: #0d4c6a;
+  --color-blue-900: #0b2537;
+  --color-blue-950: #061722;
+
+  --color-gray-50: #f4f7fa;
+  --color-gray-100: #e9eff4;
+  --color-gray-200: #d5dfe7;
+  --color-gray-300: #b4c3cf;
+  --color-gray-400: #8798a8;
+  --color-gray-500: #627589;
+  --color-gray-600: #48596b;
+  --color-gray-700: #334454;
+  --color-gray-800: #1e2e3c;
+  --color-gray-900: #0e1c27;
+  --color-gray-950: #07121a;
+
+  --color-brand: #19a9d8;
+  --color-brand-dark: #1189b4;
+  --color-brand-light: #8bcee9;
+  --color-navy: #0b2537;
+  --color-navy-deep: #071824;
+  --color-navy-light: #12344b;
+  --color-ink: #0e1c27;
+  --color-alert: #e02b2b;
+  --color-alert-dark: #b91f1f;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, sans-serif;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #0e1c27;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Every heading on the site picks up the display face — this alone carries most
+   of the new look onto the long-form service and area pages. */
+h1, h2, h3, .font-display {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  letter-spacing: -0.02em;
+}
+h1, h2 { font-weight: 800; line-height: 1.1; }
+h3 { font-weight: 700; }
 
 input, select, textarea {
-  color: #111827; /* text-gray-900 */
+  color: #0e1c27;
 }
 
-/* Optional: Keep placeholders light */
 ::placeholder {
-  color: #9ca3af; /* text-gray-400 */
+  color: #8798a8;
+}
+
+::selection {
+  background: #19a9d8;
+  color: #fff;
+}
+
+@layer components {
+  /* Small uppercase label above section headings, with the van-wrap slashes. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brand-dark);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 0.7rem;
+    flex-shrink: 0;
+    background: repeating-linear-gradient(
+      -60deg,
+      currentColor 0 3px,
+      transparent 3px 7px
+    );
+  }
+  .eyebrow-light { color: var(--color-brand-light); }
+
+  /* Diagonal stripe texture lifted from the vehicle wrap. */
+  .wrap-stripes {
+    background-image: repeating-linear-gradient(
+      -60deg,
+      rgba(25, 169, 216, 0.9) 0 14px,
+      transparent 14px 30px
+    );
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0.95rem 1.6rem;
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-call {
+    background: var(--color-alert);
+    color: #fff;
+    box-shadow: 0 10px 24px -10px rgba(224, 43, 43, 0.7);
+  }
+  .btn-call:hover { background: var(--color-alert-dark); }
+  .btn-brand {
+    background: var(--color-brand);
+    color: #fff;
+    box-shadow: 0 10px 24px -10px rgba(25, 169, 216, 0.8);
+  }
+  .btn-brand:hover { background: var(--color-brand-dark); }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+  }
+  .btn-ghost:hover { background: #fff; color: var(--color-navy); }
+  .btn-navy {
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .btn-navy:hover { background: var(--color-navy-light); }
+
+  /* Angled section edge, echoing the lower-third and wrap geometry. */
+  .edge-angle-b { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5vw), 0 100%); }
+  .edge-angle-t { clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes mmp-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(224, 43, 43, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(224, 43, 43, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 43, 43, 0); }
+}
+.live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #ff4b4b;
+  animation: mmp-pulse 1.8s infinite;
+}
+
+@keyframes mmp-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: mmp-marquee 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .marquee-track { animation: none; }
+  .btn:hover { transform: none; }
 }

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from 'globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Trenchless Pipe Repair - No-Dig Sewer Solutions Pittsburgh',
@@ -37,7 +37,7 @@ export default function TrenchlessPipeRepairPage() {
     {
       method: "Pipe Lining (CIPP)",
       icon: Shield,
-      image: "/images/svc/cipp.webp",
+      image: "/images/redesign/trenchless-detail.webp",
       bestFor: "Structural repairs, root intrusion, minor cracks",
       process: "Resin-saturated liner cures inside existing pipe",
       advantages: ["Preserves existing pipe", "Seamless interior surface", "Resistant to root intrusion", "Cost-effective solution"],
@@ -262,43 +262,26 @@ export default function TrenchlessPipeRepairPage() {
       ]} />
       <ServiceSchema serviceName="Trenchless Pipe Repair" serviceDescription="No-dig trenchless pipe repair and sewer line replacement using pipe bursting and CIPP lining technology." serviceUrl="/services/trenchless" />
       {/* Hero Section */}
-      <section className="relative h-96 bg-gradient-to-r from-green-900 to-teal-700 text-white">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Zap className="h-12 w-12 text-green-300 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Trenchless Pipe Repair</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              Fix your pipes without destroying your property. Modern technology delivers permanent solutions with minimal disruption.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={`tel:${globals.business_phone}`}
-                className="bg-green-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-600 transition-colors"
-              >
-                Schedule Inspection: {globals.business_phone}
-              </a>
-              <Link 
-                href="/contact"
-                className="bg-white text-green-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule Trenchless Service
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="No-Dig Sewer Solutions"
+        title="Trenchless"
+        highlight="Pipe Repair"
+        subtitle="Fix your pipes without destroying your property. Modern technology delivers permanent solutions with minimal disruption."
+        icon={Zap}
+        image="/images/redesign/trenchless-hero.webp"
+        imageAlt="Trenchless pipe repair with minimal yard disruption"
+        callLabel="Schedule Inspection:"
+        secondary={{ href: '/contact', label: 'Schedule Trenchless Service' }}
+        showBook
+      />
 
       {/* Innovation Banner */}
-      <section className="py-6 bg-green-600 text-white">
+      <section className="py-6 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <div className="flex items-center justify-center space-x-4">
-            <Award className="h-6 w-6 text-green-300" />
+            <Award className="h-6 w-6 text-brand" />
             <p className="font-bold">CUTTING-EDGE TECHNOLOGY: No-Dig Solutions • Minimal Disruption • Maximum Results</p>
-            <Award className="h-6 w-6 text-green-300" />
+            <Award className="h-6 w-6 text-brand" />
           </div>
         </div>
       </section>
@@ -306,7 +289,7 @@ export default function TrenchlessPipeRepairPage() {
       {/* Trenchless vs Traditional Comparison */}
       {/* <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Trenchless vs. Traditional: The Clear Winner</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Trenchless vs. Traditional: The Clear Winner</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             See why smart property owners choose trenchless technology for pipe repairs. The benefits go far beyond just convenience.
           </p>
@@ -344,13 +327,14 @@ export default function TrenchlessPipeRepairPage() {
       {/* Trenchless Methods */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Our Trenchless Repair Arsenal</h2>
+          <div className="text-center"><span className="eyebrow">Our methods</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Our Trenchless Repair Arsenal</h2>
           
           {trenchlessMethods.map((method, index) => (
             <div key={index} className="mb-16 last:mb-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className={`${index % 2 === 0 ? 'order-1 lg:order-1' : 'order-1 lg:order-2'}`}>
-                  <div className="relative bg-gray-200 rounded-lg h-80 overflow-hidden">
+                  <div className="relative bg-gray-200 rounded-2xl h-80 overflow-hidden shadow-xl ring-1 ring-black/5">
                     {method.image ? (
                       <Image 
                         src={method.image}
@@ -372,8 +356,8 @@ export default function TrenchlessPipeRepairPage() {
                 </div>
                 <div className={`${index % 2 === 0 ? 'order-2 lg:order-2' : 'order-2 lg:order-1'}`}>
                   <div className="flex items-center mb-6">
-                    <div className="bg-green-100 p-4 rounded-full mr-4">
-                      <method.icon className="h-8 w-8 text-green-600" />
+                    <div className="bg-blue-50 ring-1 ring-blue-100 p-4 rounded-full mr-4">
+                      <method.icon className="h-8 w-8 text-blue-600" />
                     </div>
                     <div>
                       <h3 className="text-2xl font-bold text-gray-900">{method.method}</h3>
@@ -385,7 +369,7 @@ export default function TrenchlessPipeRepairPage() {
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
-                      <h4 className="font-semibold text-green-600 mb-3">Key Advantages:</h4>
+                      <h4 className="font-semibold text-navy mb-3">Key Advantages:</h4>
                       <ul className="space-y-2">
                         {method.advantages.map((advantage, advantageIndex) => (
                           <li key={advantageIndex} className="flex items-start">
@@ -396,7 +380,7 @@ export default function TrenchlessPipeRepairPage() {
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-blue-600 mb-3">Ideal Conditions:</h4>
+                      <h4 className="font-semibold text-navy mb-3">Ideal Conditions:</h4>
                       <ul className="space-y-2">
                         {method.idealConditions.map((condition, conditionIndex) => (
                           <li key={conditionIndex} className="flex items-start">
@@ -408,18 +392,18 @@ export default function TrenchlessPipeRepairPage() {
                     </div>
                   </div>
                   
-                  <div className="bg-white p-4 rounded-lg border border-green-200">
+                  <div className="bg-white p-4 rounded-2xl ring-1 ring-gray-200">
                     <div className="grid grid-cols-3 gap-4 text-sm">
                       <div>
-                        <p className="font-medium text-green-700">Timeline:</p>
+                        <p className="font-medium text-navy">Timeline:</p>
                         <p className="text-gray-700">{method.timeframe}</p>
                       </div>
                       <div>
-                        <p className="font-medium text-green-700">Disruption:</p>
+                        <p className="font-medium text-navy">Disruption:</p>
                         <p className="text-gray-700">{method.disruption}</p>
                       </div>
                       <div>
-                        <p className="font-medium text-green-700">Expected Life:</p>
+                        <p className="font-medium text-navy">Expected Life:</p>
                         <p className="text-gray-700">{method.lifespan}</p>
                       </div>
                     </div>
@@ -434,13 +418,14 @@ export default function TrenchlessPipeRepairPage() {
       {/* Candidate Assessment */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">Is Your Pipe a Good Candidate?</h2>
+          <div className="text-center"><span className="eyebrow">Candidate assessment</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-4 text-navy">Is Your Pipe a Good Candidate?</h2>
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Not every pipe problem can be solved with trenchless technology. Here&apos;s how we assess whether your situation is ideal for our no-dig solutions.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {candidateAssessment.map((category, index) => (
-              <div key={index} className={`p-6 rounded-lg border-l-4 ${
+              <div key={index} className={`p-6 rounded-2xl border-l-4 ${
                 category.color === 'green' ? 'bg-green-50 border-green-500' :
                 category.color === 'blue' ? 'bg-blue-50 border-blue-500' :
                 category.color === 'yellow' ? 'bg-yellow-50 border-yellow-500' :
@@ -480,15 +465,16 @@ export default function TrenchlessPipeRepairPage() {
       </section>
 
       {/* Process Steps */}
-      <section className="py-16 bg-green-50">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Our Precision Repair Process</h2>
+          <div className="text-center"><span className="eyebrow">Our process</span></div>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Our Precision Repair Process</h2>
           <div className="space-y-8">
             {processSteps.map((step, index) => (
               <div key={index} className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-center">
                 <div className="lg:col-span-1">
-                  <div className="bg-green-100 p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto lg:mx-0">
-                    <span className="text-green-600 font-bold text-2xl">{step.step}</span>
+                  <div className="bg-navy p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto lg:mx-0 ring-4 ring-brand/30">
+                    <span className="text-white font-extrabold text-2xl">{step.step}</span>
                   </div>
                 </div>
                 <div className="lg:col-span-3">
@@ -504,8 +490,8 @@ export default function TrenchlessPipeRepairPage() {
                   </ul>
                 </div>
                 <div className="lg:col-span-1">
-                  <div className="bg-white p-4 rounded-lg border border-green-200 text-center">
-                    <TrendingUp className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                  <div className="bg-white p-4 rounded-2xl ring-1 ring-gray-200 text-center">
+                    <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                     <p className="font-medium text-gray-900 text-sm">{step.technology}</p>
                   </div>
                 </div>
@@ -518,24 +504,24 @@ export default function TrenchlessPipeRepairPage() {
       {/* Cost-Benefit Analysis */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Real-World Cost Comparisons</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-navy">Real-World Cost Comparisons</h2>
           <div className="space-y-8">
             {costBenefitScenarios.map((scenario, index) => (
-              <div key={index} className="bg-gradient-to-r from-green-50 to-white p-8 rounded-lg border border-green-100">
+              <div key={index} className="bg-white p-8 rounded-2xl ring-1 ring-gray-200 shadow-sm">
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{scenario.scenario}</h3>
                 <p className="text-gray-700 mb-6">{scenario.description}</p>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                  <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                  <div className="bg-orange-50 p-4 rounded-xl border border-orange-200">
                     <h4 className="font-semibold text-orange-700 mb-2">Traditional Excavation</h4>
                     <p className="text-2xl font-bold text-orange-600 mb-2">{scenario.traditionalCost}</p>
                     <p className="text-orange-700 text-sm">{scenario.traditionalBreakdown}</p>
                   </div>
-                  <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+                  <div className="bg-green-50 p-4 rounded-xl border border-green-200">
                     <h4 className="font-semibold text-green-700 mb-2">Trenchless Repair</h4>
                     <p className="text-2xl font-bold text-green-600 mb-2">{scenario.trenchlessCost}</p>
                     <p className="text-green-700 text-sm">{scenario.trenchlessBreakdown}</p>
                   </div>
-                  <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                  <div className="bg-blue-50 p-4 rounded-xl border border-blue-200">
                     <h4 className="font-semibold text-blue-700 mb-2">Your Savings</h4>
                     <p className="text-2xl font-bold text-blue-600 mb-2">{scenario.savings}</p>
                     <p className="text-blue-700 text-sm">{scenario.additionalBenefits}</p>
@@ -552,7 +538,7 @@ export default function TrenchlessPipeRepairPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
-              <div className="relative bg-green-100 rounded-lg h-96 overflow-hidden">
+              <div className="relative bg-gray-200 rounded-2xl h-96 overflow-hidden shadow-xl ring-1 ring-black/5">
                 <Image 
                   src="/images/svc/technology.webp"
                   alt="Advanced trenchless pipe repair technology equipment"
@@ -563,19 +549,20 @@ export default function TrenchlessPipeRepairPage() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Why Our Technology Makes the Difference</h2>
+              <span className="eyebrow">Our technology</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Why Our Technology Makes the Difference</h2>
               <p className="text-gray-700 mb-8">
                 Trenchless repair isn&apos;t just about avoiding excavation - it&apos;s about using cutting-edge technology to deliver superior, longer-lasting results.
               </p>
               <div className="space-y-6">
                 {technologyAdvantages.map((tech, index) => (
                   <div key={index} className="flex items-start space-x-4">
-                    <div className="bg-green-100 p-3 rounded-full flex-shrink-0">
-                      <tech.icon className="h-6 w-6 text-green-600" />
+                    <div className="bg-blue-50 ring-1 ring-blue-100 p-3 rounded-full flex-shrink-0">
+                      <tech.icon className="h-6 w-6 text-blue-600" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-1">{tech.tech}</h3>
-                      <p className="font-medium text-green-600 text-sm mb-2">{tech.benefit}</p>
+                      <p className="font-medium text-blue-600 text-sm mb-2">{tech.benefit}</p>
                       <p className="text-gray-700 text-sm">{tech.description}</p>
                     </div>
                   </div>
@@ -589,18 +576,19 @@ export default function TrenchlessPipeRepairPage() {
 
 
       {/* Environmental Benefits */}
-      <section className="py-16 bg-green-50">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-1 lg:order-1">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Environmentally Responsible Choice</h2>
+              <span className="eyebrow">Environmental benefits</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6 text-navy">Environmentally Responsible Choice</h2>
               <p className="text-gray-700 mb-8">
                 Trenchless technology isn&apos;t just better for your property - it&apos;s better for the environment. Here&apos;s how we&apos;re helping protect our planet.
               </p>
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="bg-green-100 p-3 rounded-full flex-shrink-0">
-                    <TreePine className="h-6 w-6 text-green-600" />
+                  <div className="bg-blue-50 ring-1 ring-blue-100 p-3 rounded-full flex-shrink-0">
+                    <TreePine className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Zero Landscape Destruction</h3>
@@ -608,8 +596,8 @@ export default function TrenchlessPipeRepairPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-green-100 p-3 rounded-full flex-shrink-0">
-                    <Leaf className="h-6 w-6 text-green-600" />
+                  <div className="bg-blue-50 ring-1 ring-blue-100 p-3 rounded-full flex-shrink-0">
+                    <Leaf className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Reduced Carbon Footprint</h3>
@@ -617,8 +605,8 @@ export default function TrenchlessPipeRepairPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-green-100 p-3 rounded-full flex-shrink-0">
-                    <Shield className="h-6 w-6 text-green-600" />
+                  <div className="bg-blue-50 ring-1 ring-blue-100 p-3 rounded-full flex-shrink-0">
+                    <Shield className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Soil Preservation</h3>
@@ -626,8 +614,8 @@ export default function TrenchlessPipeRepairPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="bg-green-100 p-3 rounded-full flex-shrink-0">
-                    <DollarSign className="h-6 w-6 text-green-600" />
+                  <div className="bg-blue-50 ring-1 ring-blue-100 p-3 rounded-full flex-shrink-0">
+                    <DollarSign className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Sustainable Materials</h3>
@@ -637,7 +625,7 @@ export default function TrenchlessPipeRepairPage() {
               </div>
             </div>
             <div className="order-2 lg:order-2">
-              <div className="relative bg-green-100 rounded-lg h-96 overflow-hidden">
+              <div className="relative bg-gray-200 rounded-2xl h-96 overflow-hidden shadow-xl ring-1 ring-black/5">
                 <Image 
                   src="/images/svc/environment.webp"
                   alt="Environmental protection through trenchless technology"
@@ -654,10 +642,11 @@ export default function TrenchlessPipeRepairPage() {
       {/* When to Choose Trenchless */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-8 text-gray-900">Is Trenchless Right for Your Project?</h2>
+          <span className="eyebrow">Is it right for you</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-8 text-navy">Is Trenchless Right for Your Project?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-            <div className="bg-green-50 p-6 rounded-lg border border-green-200">
-              <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
+              <CheckCircle className="h-12 w-12 text-blue-600 mx-auto mb-4" />
               <h3 className="font-semibold text-gray-900 mb-2">Perfect For</h3>
               <ul className="text-sm text-gray-700 space-y-1">
                 <li>• Mature landscaping</li>
@@ -666,7 +655,7 @@ export default function TrenchlessPipeRepairPage() {
                 <li>• Quick turnaround</li>
               </ul>
             </div>
-            <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
               <Clock className="h-12 w-12 text-blue-600 mx-auto mb-4" />
               <h3 className="font-semibold text-gray-900 mb-2">Time Savings</h3>
               <ul className="text-sm text-gray-700 space-y-1">
@@ -676,8 +665,8 @@ export default function TrenchlessPipeRepairPage() {
                 <li>• Immediate use</li>
               </ul>
             </div>
-            <div className="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
-              <DollarSign className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
+              <DollarSign className="h-12 w-12 text-blue-600 mx-auto mb-4" />
               <h3 className="font-semibold text-gray-900 mb-2">Cost Effective</h3>
               <ul className="text-sm text-gray-700 space-y-1">
                 <li>• Lower total cost</li>
@@ -686,8 +675,8 @@ export default function TrenchlessPipeRepairPage() {
                 <li>• Long-term savings</li>
               </ul>
             </div>
-            <div className="bg-purple-50 p-6 rounded-lg border border-purple-200">
-              <Award className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+            <div className="bg-white p-6 rounded-2xl ring-1 ring-gray-200 shadow-sm">
+              <Award className="h-12 w-12 text-blue-600 mx-auto mb-4" />
               <h3 className="font-semibold text-gray-900 mb-2">Quality Results</h3>
               <ul className="text-sm text-gray-700 space-y-1">
                 <li>• 50+ year lifespan</li>
@@ -703,13 +692,13 @@ export default function TrenchlessPipeRepairPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors"
+              className="btn btn-call text-lg"
             >
               Schedule an Assessment: {globals.business_phone}
             </a>
             <Link 
               href="/contact"
-              className="bg-white border-2 border-green-600 text-green-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-50 transition-colors"
+              className="btn btn-navy text-lg"
             >
               Schedule Service
             </Link>
@@ -718,27 +707,28 @@ export default function TrenchlessPipeRepairPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-blue-950 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Experience the Future of Pipe Repair</h2>
+          <span className="eyebrow eyebrow-light">Get on the schedule</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Experience the Future of Pipe Repair</h2>
           <p className="text-xl mb-8">
             Don&apos;t let pipe problems destroy your beautiful property. Our trenchless technology delivers permanent solutions with minimal disruption.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               href="/contact"
-              className="bg-white text-green-600 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
+              className="btn btn-ghost text-lg"
             >
               Get a Trenchless Assessment
             </Link>
             <a 
               href={`tel:${globals.business_phone}`}
-              className="bg-green-500 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-400 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </a>
           </div>
-          <p className="text-sm mt-6 text-green-200">
+          <p className="text-sm mt-6 text-blue-200">
             Advanced Technology • Minimal Disruption • 50+ Year Solutions • Environmental Friendly
           </p>
         </div>

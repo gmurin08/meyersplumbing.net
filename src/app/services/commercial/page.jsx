@@ -5,7 +5,7 @@ import Link from 'next/link';
 import MaintenanceROICalculator from '@/components/ui/MaintenanceROICalculator';
 import ServiceSchema from '@/components/seo/ServiceSchema';
 import globals from 'globals.json';
-import BookOnlineButton from '@/components/book-online-button';
+import PageHero from '@/components/sections/PageHero';
 
 export const metadata = {
   title: 'Commercial Plumbing Services - Pittsburgh & Oakdale PA | 24/7 Emergency',
@@ -26,7 +26,7 @@ export default function CommercialPlumbingPage() {
     {
       icon: Building,
       title: "Office Buildings",
-      image: "/images/svc/office-building.webp",
+      image: "/images/redesign/commercial-detail.webp",
       challenges: ["High tenant turnover", "Aging infrastructure", "Water pressure issues", "ADA compliance"],
       solutions: ["Preventive maintenance programs", "Rapid response for tenant issues", "System upgrades", "Compliance audits"]
     },
@@ -141,50 +141,33 @@ export default function CommercialPlumbingPage() {
       ]} />
       <ServiceSchema serviceName="Commercial Plumbing Services" serviceDescription="Professional commercial plumbing for businesses including preventive maintenance, emergency repairs, and new construction." serviceUrl="/services/commercial" />
       {/* Hero Section */}
-      <section className="relative h-130 bg-[url('/images/hero/wrench-bg.webp')] bg-gradient-to-r from-gray-900 to-gray-700 text-white">
-        <div className="absolute inset-0 bg-black/30"></div>
-        <div className="relative z-10 flex items-center justify-center h-full">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Building className="h-12 w-12 text-blue-400 mr-4" />
-              <h1 className="text-4xl md:text-5xl font-bold">Commercial Plumbing Services</h1>
-            </div>
-            <p className="text-xl max-w-2xl mx-auto mb-6">
-              Protect your business operations with reliable commercial plumbing solutions. We understand that downtime costs money.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href={`tel:${globals.business_phone}`}
-                className="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-blue-700 transition-colors"
-              >
-                Emergency Service: {globals.business_phone}
-              </a>
-              <Link 
-                href="/contact"
-                className="bg-white text-gray-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
-              >
-                Schedule Service
-              </Link>
-              <BookOnlineButton className="hidden lg:inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pittsburgh Commercial Plumbing"
+        title="Commercial"
+        highlight="Plumbing Services"
+        subtitle="Protect your business operations with reliable commercial plumbing solutions. We understand that downtime costs money."
+        icon={Building}
+        callLabel="Emergency Service:"
+        secondary={{ href: '/contact', label: 'Schedule Service' }}
+        showBook
+        image="/images/redesign/commercial-hero.webp"
+        imageAlt="M. Meyers Plumbing commercial plumbing service"
+      />
 
       {/* Business Credentials */}
-      <section className="py-8 bg-blue-900 text-white">
+      <section className="py-8 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             <div className="flex items-center justify-center space-x-2">
-              <Shield className="h-6 w-6 text-blue-300" />
+              <Shield className="h-6 w-6 text-brand" />
               <span className="font-medium">Licensed & Bonded</span>
             </div>
             <div className="flex items-center justify-center space-x-2">
-              <Clock className="h-6 w-6 text-blue-300" />
+              <Clock className="h-6 w-6 text-brand" />
               <span className="font-medium">24/7 Emergency Service</span>
             </div>
             <div className="flex items-center justify-center space-x-2">
-              <Award className="h-6 w-6 text-blue-300" />
+              <Award className="h-6 w-6 text-brand" />
               <span className="font-medium">Commercial Certified</span>
             </div>
 
@@ -198,16 +181,17 @@ export default function CommercialPlumbingPage() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: "url('/images/svc/bills.webp')" }}
         />
-        <div className="absolute inset-0 bg-linear-to-r from-red-700/75 to-red-700" />
+        <div className="absolute inset-0 bg-linear-to-r from-navy-deep/80 to-navy" />
         <div className="relative z-10 max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">The True Cost of Plumbing Problems</h2>
+            <span className="eyebrow eyebrow-light">Why it matters</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-white mb-4">The True Cost of Plumbing Problems</h2>
             <p className="text-xl text-gray-200">Don't let plumbing issues drain your profits</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {businessImpacts.map((impact, index) => (
-              <div key={index} className="bg-white/90 p-6 rounded-lg shadow-md border-l-4 border-red-500">
-                <h3 className="font-bold text-gray-900 mb-2">{impact.problem}</h3>
+              <div key={index} className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-red-500">
+                <h3 className="font-bold text-navy mb-2">{impact.problem}</h3>
                 <div className="text-2xl font-bold text-red-600 mb-1">{impact.cost}</div>
                 <p className="text-sm text-gray-600 mb-4">{impact.description}</p>
                 <div className="border-t pt-4">
@@ -223,13 +207,16 @@ export default function CommercialPlumbingPage() {
       {/* Industry Solutions */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Industry-Specific Solutions</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Industries we serve</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Industry-Specific Solutions</h2>
+          </div>
           
           {businessTypes.map((business, index) => (
             <div key={index} className="mb-16 last:mb-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className={`${index % 2 === 0 ? 'order-1 lg:order-1' : 'order-1 lg:order-2'}`}>
-                  <div className="relative bg-gray-200 rounded-lg h-80 overflow-hidden">
+                  <div className="relative bg-gray-200 rounded-2xl h-80 overflow-hidden">
                     {business.image ? (
                       <Image 
                         src={business.image}
@@ -251,10 +238,10 @@ export default function CommercialPlumbingPage() {
                 </div>
                 <div className={`${index % 2 === 0 ? 'order-2 lg:order-2' : 'order-2 lg:order-1'}`}>
                   <div className="flex items-center mb-6">
-                    <div className="bg-blue-100 p-4 rounded-full mr-4">
+                    <div className="bg-blue-100 p-4 rounded-2xl mr-4">
                       <business.icon className="h-8 w-8 text-blue-600" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">{business.title}</h3>
+                    <h3 className="text-2xl font-bold text-navy">{business.title}</h3>
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -291,16 +278,19 @@ export default function CommercialPlumbingPage() {
       {/* Service Offerings */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Comprehensive Commercial Services</h2>
+          <div className="text-center mb-12">
+            <span className="eyebrow">Our services</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy">Comprehensive Commercial Services</h2>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {services.map((service, index) => (
-              <div key={index} className="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+              <div key={index} className="bg-white p-8 rounded-2xl ring-1 ring-gray-200 hover:shadow-lg transition-shadow">
                 <div className="flex items-center mb-6">
-                  <div className="bg-blue-100 p-3 rounded-lg mr-4">
+                  <div className="bg-blue-100 p-3 rounded-xl mr-4">
                     <service.icon className="h-8 w-8 text-blue-600" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900">{service.category}</h3>
+                    <h3 className="text-xl font-bold text-navy">{service.category}</h3>
                     <p className="text-gray-600">{service.description}</p>
                   </div>
                 </div>
@@ -324,7 +314,8 @@ export default function CommercialPlumbingPage() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Calculate Your Maintenance ROI</h2>
+            <span className="eyebrow">Maintenance ROI</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy mb-4">Calculate Your Maintenance ROI</h2>
             <p className="text-xl text-gray-600">See how much your business could save with preventive maintenance</p>
           </div>
           <MaintenanceROICalculator />
@@ -332,11 +323,12 @@ export default function CommercialPlumbingPage() {
       </section>
 
       {/* Maintenance Programs */}
-      <section className="py-16 bg-blue-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-6">Preventive Maintenance Programs</h2>
-            <p className="text-blue-200 text-lg max-w-3xl mx-auto">
+            <span className="eyebrow eyebrow-light">Maintenance programs</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-6">Preventive Maintenance Programs</h2>
+            <p className="text-gray-300 text-lg max-w-3xl mx-auto">
               Smart businesses invest in prevention. Our maintenance programs typically save clients 3-5x their investment by preventing costly emergencies.
             </p>
           </div>
@@ -364,23 +356,23 @@ export default function CommercialPlumbingPage() {
               </div>
             </div>
 
-            <div className="bg-blue-800 p-6 rounded-lg">
+            <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
               <h3 className="font-bold mb-4">Proven Results:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="font-medium text-blue-200">Cost Savings:</p>
+                  <p className="font-medium text-brand-light">Cost Savings:</p>
                   <p>15-30% reduction in annual plumbing costs</p>
                 </div>
                 <div>
-                  <p className="font-medium text-blue-200">Downtime Prevention:</p>
+                  <p className="font-medium text-brand-light">Downtime Prevention:</p>
                   <p>90% fewer emergency shutdowns</p>
                 </div>
                 <div>
-                  <p className="font-medium text-blue-200">Extended Lifespan:</p>
+                  <p className="font-medium text-brand-light">Extended Lifespan:</p>
                   <p>2-3x longer equipment life</p>
                 </div>
                 <div>
-                  <p className="font-medium text-blue-200">Peace of Mind:</p>
+                  <p className="font-medium text-brand-light">Peace of Mind:</p>
                   <p>24/7 priority emergency response</p>
                 </div>
               </div>
@@ -393,31 +385,31 @@ export default function CommercialPlumbingPage() {
       <section className="relative py-16 overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/images/svc/office-building.webp')" }}
+          style={{ backgroundImage: "url('/images/redesign/emergency-detail.webp')" }}
         />
-        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }} />
+        <div className="absolute inset-0 bg-navy-deep/80" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 text-center text-white">
           <div className="mb-8">
             <AlertTriangle className="h-16 w-16 mx-auto mb-4 text-yellow-300" />
-            <h2 className="text-3xl font-bold mb-4">Commercial Emergency Response</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Commercial Emergency Response</h2>
             <p className="text-xl text-white">
               When your business is at risk, every minute counts. Our commercial emergency team is standing by.
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div className="bg-red-700/50 bg-opacity-80 p-6 rounded-lg">
-              <Clock className="h-12 w-12 mx-auto mb-4 text-yellow-300" />
+            <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
+              <Clock className="h-12 w-12 mx-auto mb-4 text-brand" />
               <h3 className="text-xl font-bold mb-2">Rapid Response</h3>
               <p className="text-white">Average 30-minute response time for commercial emergencies</p>
             </div>
-            <div className="bg-red-700/50 bg-opacity-80 p-6 rounded-lg">
-              <Users className="h-12 w-12 mx-auto mb-4 text-yellow-300" />
+            <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
+              <Users className="h-12 w-12 mx-auto mb-4 text-brand" />
               <h3 className="text-xl font-bold mb-2">Dedicated Team</h3>
               <p className="text-white">Commercial-certified plumbers with mobile service units</p>
             </div>
-            <div className="bg-red-700/50 bg-opacity-80 p-6 rounded-lg">
-              <Shield className="h-12 w-12 mx-auto mb-4 text-yellow-300" />
+            <div className="bg-white/5 ring-1 ring-white/10 p-6 rounded-2xl">
+              <Shield className="h-12 w-12 mx-auto mb-4 text-brand" />
               <h3 className="text-xl font-bold mb-2">Business Protection</h3>
               <p className="text-white">Minimize downtime with temporary solutions and rapid repairs</p>
             </div>
@@ -425,7 +417,7 @@ export default function CommercialPlumbingPage() {
 
           <a 
             href={`tel:${globals.business_phone}`}
-            className="bg-yellow-500 text-black px-8 py-4 rounded-lg text-xl font-bold hover:bg-yellow-400 transition-colors inline-flex items-center space-x-3"
+            className="btn btn-call text-xl"
           >
             <Phone className="h-6 w-6" />
             <span>EMERGENCY: {globals.business_phone}</span>
@@ -434,22 +426,23 @@ export default function CommercialPlumbingPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-gray-900 text-white">
+      <section className="py-16 bg-navy text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Partner with Pittsburgh's Commercial Plumbing Experts</h2>
+          <span className="eyebrow eyebrow-light">Get started</span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-extrabold mb-4">Partner with Pittsburgh's Commercial Plumbing Experts</h2>
           <p className="text-xl mb-8 text-gray-300">
             Protect your business operations with reliable plumbing solutions. Let's discuss how we can keep your business running smoothly.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               href="/contact"
-              className="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-blue-700 transition-colors"
+              className="btn btn-brand text-lg"
             >
               Schedule Commercial Service
             </Link>
             <Link 
               href={`tel:${globals.business_phone}`}
-              className="bg-white text-gray-900 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition-colors"
+              className="btn btn-call text-lg"
             >
               Call: {globals.business_phone}
             </Link>
