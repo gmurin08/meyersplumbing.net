@@ -1,7 +1,7 @@
 {
   "aggregate": {
     "ratingValue": "5.0",
-    "reviewCount": 263,
+    "reviewCount": 480,
     "bestRating": "5"
   },
   "writeReviewUrl": "https://search.google.com/local/writereview?placeid=REPLACE_WITH_PLACE_ID",

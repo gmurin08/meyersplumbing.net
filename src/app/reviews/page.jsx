@@ -55,7 +55,7 @@ export default function ReviewsPage() {
             </div>
             <div className="sm:border-l sm:border-gray-200 sm:pl-8">
               <p className="text-2xl font-extrabold text-navy">
-                {aggregate.reviewCount} Verified Google Reviews
+                {aggregate.reviewCount}+ Verified Google Reviews
               </p>
               <p className="text-gray-600 mt-1">
                 A {aggregate.ratingValue}-star average from homeowners and businesses across the
