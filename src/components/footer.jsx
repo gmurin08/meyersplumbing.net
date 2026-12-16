@@ -17,9 +17,7 @@ const quickLinks = [
   { name: 'About Us', href: '/about' },
   { name: 'Service Areas', href: '/service-areas' },
   { name: 'Customer Reviews', href: '/reviews' },
-  { name: 'Before & After Gallery', href: '/gallery' },
   { name: 'FAQ', href: '/faq' },
-  { name: 'Financing Options', href: '/financing' },
   { name: 'Careers', href: '/careers' },
 ];
 
