@@ -1,4 +1,4 @@
-import { Inter, Montserrat } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import './globals.css'
 import Header from '@/components/header'
@@ -11,8 +11,10 @@ import StickyCallBar from '@/components/sticky-call-bar'
 import { HCP_TOKEN, HCP_ORG_NAME } from '@/lib/gtag'
 import { Analytics } from "@vercel/analytics/next"
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['600', '700', '800', '900'], variable: '--font-heading', display: 'swap' })
+// Self-hosted (variable, Latin subset) so builds don't depend on fetching from
+// Google Fonts, which intermittently failed the Vercel build.
+const inter = localFont({ src: '../fonts/Inter-latin-var.woff2', weight: '100 900', variable: '--font-body', display: 'swap' })
+const montserrat = localFont({ src: '../fonts/Montserrat-latin-var.woff2', weight: '100 900', variable: '--font-heading', display: 'swap' })
 
 export const metadata = {
   title: {
